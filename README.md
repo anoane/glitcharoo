@@ -134,7 +134,7 @@ The [capability reference](board-a/firmware/README.md) gives electrical and timi
 | [qualification/](qualification/) | Physical readbacks, older captures, simulations and quality logs |
 | [releases/](releases/) | Archived release images and checksums |
 
-The installed Board A image is recorded in the [12 December qualification folder](qualification/development-20261212/). Its no-output COMMIT regression admitted 88 settings across 16 sweep fields and issued zero RUN commands. Earlier V7.8 captures independently measured selected targetless LINE timing, but those captures do not qualify the current image or a target regulator. Review the [publication checklist](PUBLICATION_REVIEW.md) before creating the GitHub repository.
+The installed Board A image is recorded in the [12 December qualification folder](qualification/development-20261212/). Its no-output COMMIT regression admitted 88 settings across 16 sweep fields and issued zero RUN commands. Earlier V7.8 captures independently measured selected targetless LINE timing, but those captures do not qualify the current image or a target regulator. The [publication review](PUBLICATION_REVIEW.md) records the first public push and remaining evidence limits.
 
 ## License
 
