@@ -140,13 +140,15 @@ static char sent[4096];
 static unsigned last_device;
 #if defined(PICO_V61_CONNECTED_DUAL_B)
 static unsigned local_last_action;
+static uint32_t local_last_a;
+static uint32_t local_last_b;
 static bool local_cb(void *context, unsigned action, uint32_t a, uint32_t c, char *answer,
                      size_t capacity)
 {
     (void)context;
-    (void)a;
-    (void)c;
     local_last_action = action;
+    local_last_a = a;
+    local_last_b = c;
     return snprintf(answer, capacity, "{\"ok\":true,\"local_action\":%u}", action) > 0;
 }
 #endif
@@ -203,6 +205,8 @@ static void init(void)
     bridge_init(&b, 42, 0, send_cb, NULL);
 #if defined(PICO_V61_CONNECTED_DUAL_B)
     local_last_action = 0u;
+    local_last_a = 0u;
+    local_last_b = 0u;
     bridge_set_local(&b, local_cb, NULL);
 #endif
     bridge_connect(&b, true, 0);
@@ -2191,7 +2195,7 @@ static void test_connected_development_no_output_ports(void)
     open_a_safe(20u);
     a_step(2u, "{\"op\":\"a_period_status\"}", "FI_PERIOD?\n",
            "OK mode=hrtim_dma_unwired_dev run_available=0 active=0 ready=0 steps=0 periods=0 "
-           "armed=0 out=0 unwired=0\n", 30u);
+           "prepare_cycles=0 armed=0 out=0 unwired=0\n", 30u);
     a_step(3u, "{\"op\":\"a_pmbus_status\"}", "FI_PMBUS?\n",
            "OK mode=unwired_preview target_profile=0 bus_open=0 run_available=0 "
            "clock_hz=170000000\n", 40u);
@@ -2213,14 +2217,17 @@ static void test_connected_development_no_output_ports(void)
            "\"end_period\":20,\"duty_code\":2500}",
            "FI_PERIOD_STEP 1 10 20 2500\n", "OK index=1 staged=2\n", 80u);
     a_step(8u, "{\"op\":\"a_period_commit\"}", "FI_PERIOD_COMMIT\n",
-           "OK ready=1 periods=20 transfer=21\n", 90u);
+           "OK ready=1 periods=20 transfer=21 prepare_cycles=3000\n", 90u);
     a_step(9u, "{\"op\":\"a_period_status\"}", "FI_PERIOD?\n",
            "OK mode=hrtim_dma_unwired_dev run_available=0 active=0 ready=1 steps=2 periods=20 "
-           "armed=0 out=0 unwired=0\n", 100u);
+           "prepare_cycles=3000 armed=0 out=0 unwired=0\n", 100u);
     sent[0] = 0;
     feed(202u, 10u, "{\"op\":\"a_period_run_unwired\"}", 110u);
     assert(!*sent && strstr(reply(), "unsupported"));
     drain();
+    a_step(11u, "{\"op\":\"a_timing_status\"}", "CNT?\n",
+           "OK up=100 cmds=2 errs=0 unknown=0 rx_err=0 loop_max_ns=2500 "
+           "cmd_max_us=35 tick_max_ns=1800\n", 120u);
 
     init();
     open_a_safe(20u);
@@ -5085,6 +5092,57 @@ static void test_dual_local_ops(void)
     feed(0, 8, "{\"op\":\"pico_pwm\",\"mode\":\"high\",\"lease_ms\":100}", 120);
     assert(strstr(reply(), "unsupported") && local_last_action == BRIDGE_LOCAL_PWM_OFF);
 }
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+static void test_development_passive_observer_ops(void)
+{
+    init();
+    feed(0, 0, "{\"op\":\"pico_observer_arm\",\"rate_mhz\":75,\"duration_us\":13981}",
+         10);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_ARM && local_last_a == 75u &&
+           local_last_b == 13981u);
+    drain();
+    feed(0, 1, "{\"op\":\"pico_observer_status\"}", 20);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_STATUS);
+    drain();
+    feed(0, 2, "{\"op\":\"pico_observer_raw\",\"offset\":12,\"count\":16}", 30);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_RAW_PAGE && local_last_a == 12u &&
+           local_last_b == 16u);
+    drain();
+    feed(0, 3, "{\"op\":\"pico_observer_edges\",\"offset\":24,\"count\":8}", 40);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_EDGE_PAGE && local_last_a == 24u &&
+           local_last_b == 8u);
+    drain();
+    feed(0, 4, "{\"op\":\"pico_observer_arm\",\"rate_mhz\":150,\"duration_us\":13981}",
+         50);
+    assert(strstr(reply(), "unsupported") &&
+           local_last_action == BRIDGE_LOCAL_OBSERVER_EDGE_PAGE);
+    drain();
+    feed(0, 5, "{\"op\":\"pico_observer_arm\",\"rate_mhz\":100,\"duration_us\":100}",
+         60);
+    assert(strstr(reply(), "unsupported") &&
+           local_last_action == BRIDGE_LOCAL_OBSERVER_EDGE_PAGE);
+    drain();
+    feed(0, 6, "{\"op\":\"pico_observer_cancel\"}", 70);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_CANCEL);
+    drain();
+    feed(0, 7, "{\"op\":\"pico_observer_snapshot\",\"rate_mhz\":150,\"duration_us\":6990}", 80);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_SNAPSHOT && local_last_a == 150u &&
+           local_last_b == 6990u);
+    drain();
+    feed(0, 8, "{\"op\":\"pico_observer_snapshot\",\"rate_mhz\":150,\"duration_us\":6991}", 90);
+    assert(strstr(reply(), "unsupported") &&
+           local_last_action == BRIDGE_LOCAL_OBSERVER_SNAPSHOT);
+    drain();
+    feed(0, 9, "{\"op\":\"pico_observer_snapshot\",\"rate_mhz\":100,\"duration_us\":100}", 100);
+    assert(strstr(reply(), "unsupported") &&
+           local_last_action == BRIDGE_LOCAL_OBSERVER_SNAPSHOT);
+    drain();
+    feed(0, 10, "{\"op\":\"pico_observer_snapshot\",\"rate_mhz\":75,\"duration_us\":13981}",
+         110);
+    assert(local_last_action == BRIDGE_LOCAL_OBSERVER_SNAPSHOT && local_last_a == 75u &&
+           local_last_b == 13981u);
+}
+#endif
 static void test_dual_source_lease_validation(void)
 {
     init();
@@ -5159,6 +5217,9 @@ int main(void)
     test_dual_dac_s_program();
     test_dual_dac_s_early_completion();
     test_dual_local_ops();
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    test_development_passive_observer_ops();
+#endif
     test_dual_source_lease_validation();
 #endif
 #if defined(PICO_V61_CONNECTED_V61_A)

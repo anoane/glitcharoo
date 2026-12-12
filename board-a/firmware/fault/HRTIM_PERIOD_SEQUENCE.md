@@ -46,6 +46,19 @@ DMA trigger. These are source modules; the installed image and command path
 must be checked separately. Foreground 1 ms polling does not service
 carrier-period boundaries.
 
+The Board A command path validates all **1–1,025** comparison words at
+`COMMIT`, while normal interrupts remain enabled. `prepare` records the
+compiled plan's nonzero generation and fixed metadata. A later `arm` rejects a
+missing or stale preparation, checks the two tail words and live peripheral
+ownership under PRIMASK, and consumes the preparation. Its interrupt-masked
+work is therefore independent of the number of carrier periods. Recompiling
+the plan changes its generation; the only Board A writer of the static DMA
+buffer is the foreground command path, and no ISR mutates it between
+preparation and arm. This removes the prior up-to-1,025-word scan from the
+interrupt-masked interval. It does **not** make UART command dispatch or the
+first LINE edge instantaneous, and there is no measured trigger-to-LINE cycle
+count for this image.
+
 At most **1,024 programmed carrier periods** are accepted, about **1.52 ms**
 at `PER=8059` and the nominal 5.44 GHz internal count rate. The compiler
 expands one 32-bit compare per period into ordinary SRAM. DMA cannot read

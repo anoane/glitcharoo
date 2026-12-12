@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #define FI_PMBUS_BOARD_A_CLOCK_READ_TRIES 3u
+#define FI_PMBUS_BOARD_A_CLOCK_FAST_MS 24000u
 #define FI_PMBUS_BOARD_A_CLOCK_WRAP ((uint64_t)1u << 32u)
 #define FI_PMBUS_BOARD_A_CLOCK_INVALID_TICKS (~(uint64_t)0u)
 
@@ -16,6 +17,8 @@ struct fi_pmbus_board_a_raw_sample
 #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
 _Static_assert(FI_PMBUS_BOARD_A_CLOCK_HZ == 170u * 1000000u,
                "The PMBus fine clock must match the Board A HCLK");
+_Static_assert(FI_PMBUS_BOARD_A_CLOCK_FAST_MS <= (UINT32_MAX / FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS),
+               "The short-attempt cycle count must fit in 32 bits");
 #endif
 
 static int fi_pmbus_board_a_clock_read(const struct fi_pmbus_board_a_clock_source *source,
@@ -80,6 +83,8 @@ fi_pmbus_board_a_clock_sample(struct fi_pmbus_board_a_clock *clock,
     struct fi_pmbus_board_a_raw_sample raw;
     uint32_t elapsed_ms;
     uint32_t residue;
+    uint32_t expected_fast;
+    uint32_t error_fast;
     uint64_t expected;
     uint64_t wraps;
     uint64_t candidate;
@@ -106,8 +111,27 @@ fi_pmbus_board_a_clock_sample(struct fi_pmbus_board_a_clock *clock,
         clock->fault = 1u;
         return FI_PMBUS_BOARD_A_CLOCK_FAULT;
     }
-    expected = ((uint64_t)elapsed_ms) * FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS;
     residue = (uint32_t)(raw.cycles - clock->base_cycles);
+    /* A 24-second burst cannot span one full relative CYCCNT wrap at
+       170 MHz. Keep the common short-attempt path in 32-bit arithmetic;
+       the independent SysTick plausibility check is still applied. */
+    if (elapsed_ms <= FI_PMBUS_BOARD_A_CLOCK_FAST_MS)
+    {
+        expected_fast = elapsed_ms * FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS;
+        error_fast = residue >= expected_fast ? residue - expected_fast : expected_fast - residue;
+        if ((error_fast > FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS) ||
+            ((uint64_t)residue < clock->last_ticks))
+        {
+            clock->fault = 1u;
+            return FI_PMBUS_BOARD_A_CLOCK_FAULT;
+        }
+        clock->last_ms = raw.ms;
+        clock->last_ticks = residue;
+        sample->ticks = residue;
+        sample->now_us = clock->base_ms * 1000u + residue / 170u;
+        return FI_PMBUS_BOARD_A_CLOCK_OK;
+    }
+    expected = ((uint64_t)elapsed_ms) * FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS;
     wraps = expected / FI_PMBUS_BOARD_A_CLOCK_WRAP;
     candidate = wraps * FI_PMBUS_BOARD_A_CLOCK_WRAP + (uint64_t)residue;
     if (wraps != 0u)

@@ -158,6 +158,9 @@ int main(void)
     for (;;)
     {
         tud_task();
+#if defined(PICO_V61_CONNECTED_DUAL_B)
+        pico_ops_poll();
+#endif
         uint64_t now = time_us_64();
 #if defined(PICO_V61_CONNECTED_DUAL_B)
         if (bootloader_requested)

@@ -34,8 +34,8 @@ struct fi_i2c1_register
 /* PA15=SCL and PB7=SDA, AF4 open drain. External pull-ups and a common
    return are required. The caller supplies a TIMINGR value calculated for
    the measured bus rise/fall times and the 170 MHz PCLK1. This transport is
-   intentionally not linked into the connected V6.6 image: a target-specific
-   regulator profile must authorize every command before bus use. */
+   linked into the current combined image but is never opened by its preview
+   commands; a target-specific regulator profile must authorize bus use. */
 enum fi_i2c1_status fi_stm32_i2c1_open(struct fi_i2c1_bus *bus, uint32_t timingr,
                                        uint32_t poll_budget);
 void fi_stm32_i2c1_close(struct fi_i2c1_bus *bus);

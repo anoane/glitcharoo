@@ -1,0 +1,15 @@
+{
+  "application": "qualification/timing-20261212/board-a-low-latency-gated.bin",
+  "application_bytes": 132100,
+  "application_sha256": "36b8c40be48e93c8395d9084972b00fe854f4e24c201e134e515505735c38e28",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/timing-20261212/board-a-postflash-full.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/timing-20261212/board-a-final-full.bin",
+  "readback_sha256": "2390305405e3b0a37ff8133c06dd5b3c8fa1d0299b754ea10b11b2cdebd12e27"
+}

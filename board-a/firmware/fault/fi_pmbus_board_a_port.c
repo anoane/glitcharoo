@@ -67,7 +67,9 @@ fi_pmbus_board_a_port_prepare(struct fi_pmbus_board_a_port *port, struct fi_i2c1
     uint32_t actual_uv;
     uint32_t index;
     uint32_t approved_count;
+    uint32_t frame_length;
     uint16_t approved_codes[2];
+    uint16_t frame_code;
 
     if ((port == NULL) || (clock == NULL) || (plan == NULL))
     {
@@ -134,6 +136,18 @@ fi_pmbus_board_a_port_prepare(struct fi_pmbus_board_a_port *port, struct fi_i2c1
     port->approved_codes[0] = approved_codes[0];
     port->approved_codes[1] = approved_codes[1];
     port->approved_count = approved_count;
+    port->command_length = port->vid.use_pec != 0u ? 4u : 3u;
+    port->maximum_step_codes = (port->vid.maximum_step_mv * 1000u) / FI_MP2888B_UV_PER_CODE;
+    for (index = 0u; index <= approved_count; ++index)
+    {
+        frame_code = index == 0u ? nominal_code : approved_codes[index - 1u];
+        if ((fi_mp2888b_vid_write_command(&port->vid, frame_code, port->approved_frames[index],
+                                          &frame_length) != FI_MP2888B_VID_OK) ||
+            (frame_length != port->command_length))
+        {
+            return FI_PMBUS_BOARD_A_PORT_PLAN;
+        }
+    }
     port->read_worst_us = plan->profile.read_worst_us;
     port->write_worst_us = plan->profile.write_worst_us;
     port->trigger_context = NULL;
@@ -203,17 +217,16 @@ static enum fi_pmbus_us_bus_result fi_pmbus_board_a_port_write(void *context, ui
     struct fi_pmbus_board_a_clock_sample before;
     struct fi_pmbus_board_a_clock_sample after;
     enum fi_i2c1_status status;
-    uint8_t expected[4];
-    uint32_t expected_length;
     uint32_t index;
-    uint32_t actual_uv;
+    uint32_t frame_slot;
+    uint32_t distance_codes;
     uint16_t code;
     int clock_ok;
 
     port = (struct fi_pmbus_board_a_port *)context;
     if ((port == NULL) || (bytes == NULL) || (port->state != FI_PMBUS_BOARD_A_PORT_PROBED) ||
         (port->bus->active == 0u) || (address_7bit != port->vid.address_7bit) ||
-        (length != (port->vid.use_pec != 0u ? 4u : 3u)) || (bytes[0] != FI_MP2888B_VOUT_COMMAND))
+        (length != port->command_length) || (bytes[0] != FI_MP2888B_VOUT_COMMAND))
     {
         if (port != NULL)
         {
@@ -222,33 +235,35 @@ static enum fi_pmbus_us_bus_result fi_pmbus_board_a_port_write(void *context, ui
         return FI_PMBUS_US_BUS_FAULT;
     }
     code = (uint16_t)(((uint32_t)bytes[2] << 8u) | (uint32_t)bytes[1]);
-    if ((code != port->nominal_code) &&
-        ((port->approved_count == 0u) ||
-         ((code != port->approved_codes[0]) &&
-          ((port->approved_count < 2u) || (code != port->approved_codes[1])))))
+    frame_slot = 0u;
+    if (code != port->nominal_code)
     {
-        port->denied++;
-        return FI_PMBUS_US_BUS_FAULT;
-    }
-    if ((fi_mp2888b_vid_to_uv(&port->vid, code, &actual_uv) != FI_MP2888B_VID_OK) ||
-        (fi_mp2888b_vid_write_command(&port->vid, code, expected, &expected_length) !=
-         FI_MP2888B_VID_OK) ||
-        (expected_length != length))
-    {
-        port->denied++;
-        return FI_PMBUS_US_BUS_FAULT;
-    }
-    for (index = 0u; index < length; ++index)
-    {
-        if (expected[index] != bytes[index])
+        if ((port->approved_count > 0u) && (code == port->approved_codes[0]))
+        {
+            frame_slot = 1u;
+        }
+        else if ((port->approved_count > 1u) && (code == port->approved_codes[1]))
+        {
+            frame_slot = 2u;
+        }
+        else
         {
             port->denied++;
             return FI_PMBUS_US_BUS_FAULT;
         }
     }
-    if ((code != port->nominal_code) &&
-        ((port->uncertain != 0u) || (port->restore_only != 0u) ||
-         (fi_mp2888b_vid_check_step(&port->vid, port->last_code, code) != FI_MP2888B_VID_OK)))
+    for (index = 0u; index < length; ++index)
+    {
+        if (port->approved_frames[frame_slot][index] != bytes[index])
+        {
+            port->denied++;
+            return FI_PMBUS_US_BUS_FAULT;
+        }
+    }
+    distance_codes =
+        (uint32_t)(code > port->last_code ? code - port->last_code : port->last_code - code);
+    if ((code != port->nominal_code) && ((port->uncertain != 0u) || (port->restore_only != 0u) ||
+                                         (distance_codes > port->maximum_step_codes)))
     {
         port->denied++;
         return FI_PMBUS_US_BUS_FAULT;

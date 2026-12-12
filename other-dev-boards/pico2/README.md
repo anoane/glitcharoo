@@ -5,11 +5,12 @@ The [bench inventory](../../README.md#hardware-and-instruments) places the
 on breadboard 1. This RP2350 C firmware targets SDK board `pico2` and uses Pico SDK
 2.3.1 and TinyUSB. Earlier collector profiles remain documented below.
 
-The current installed [309,760-byte shape-preserving period/PMBus preview UF2](../../qualification/development-20261212/pico2-period-pmbus-preview-candidate.uf2)
-has SHA-256 `b6c9039cc15a315902a96c0ff7bfcb05ca247d66c1f05686358a63ded227c041`.
+The current installed [319,488-byte shape-enabled observer UF2](../../qualification/timing-20261212/pico2-shape-on-observer.uf2)
+has SHA-256 `705d7ecb7ae84e5f2e88acc895cc1fba0bf23d6d91ad56418d878e0c1ada4bd4`.
 It was `picotool` verified on the identified RP2350 A2 chip. Paired with the
-installed Board A live-port image, it passed [two no-output period-plan COMMITs and a synthetic PMBus dry run](../../qualification/development-20261212/physical-live-port-preview-only.json)
-under Python 3.9 and 3.15 and a [four-candidate RAM shape-grid COMMIT](../../qualification/development-20261212/physical-shape-grid-after-live-port.json).
+installed Board A image, it passed [maximum-length input-only snapshots](../../qualification/timing-20261212/physical-observer-snapshot-py39.json),
+[two no-output period-plan COMMITs and a synthetic PMBus dry run](../../qualification/timing-20261212/physical-timing-py39.json)
+under Python 3.9 and 3.15, and a [four-candidate RAM shape-grid COMMIT](../../qualification/timing-20261212/physical-shape-grid-final.json).
 The preceding [303,616-byte shape-grid bridge](../../qualification/development-20261212/pico2-shape-grid-source-candidate.uf2)
 passed six no-output COMMIT cases on the preceding Board A image. The earlier
 [270,848-byte WATCH bridge](../../qualification/development-20261212/pico2-watch-line-candidate.uf2)
@@ -59,7 +60,7 @@ The collector does not provide generic UART forwarding. The optional `connected-
 
 The WeAct development profile advertises `a_profile=weact_stm32g474ceu6_fi_dev` in `hello`. It rejects the historical V7.8 Board A identity and keeps the V7.8 build selector unchanged. Build it with `PICO_SDK_PATH` and `PICO_TOOLCHAIN_PATH` set, then run `sh build.sh /tmp/pico-weact-fi-dev-build weact-fi-dev-dual`. `test_native_fi_dev.sh` exercises the identity gate and inherited bridge command set under address and undefined-behavior sanitizers. The current Board B target simulator was installed and checked by its resident loader; see the [development evidence](../../qualification/development-20261212/). The earlier Pico rule bridge was [pico-node-kind-reviewed.uf2](../../qualification/development-20261212/pico-node-kind-reviewed.uf2); the current reviewed UF2 is linked above.
 
-The development profile also has typed, no-output `a_period_status`, `a_period_begin`, `a_period_step`, `a_period_commit`, `a_pmbus_status`, and `a_pmbus_dry_run` operations. They stage a finite HRTIM DMA comparison sequence and check a synthetic PMBus plan and fail-closed port. Pico exposes no period DMA RUN or PMBus transaction operation; the installed Board A build advertises `run_available=0`. The current UF2 and its no-output physical checks are linked above. See [the exact request bounds](PROTOCOL.md#period-dma-and-pmbus-preview-bridge).
+The development profile also has typed, no-output `a_period_status`, `a_period_begin`, `a_period_step`, `a_period_commit`, `a_pmbus_status`, and `a_pmbus_dry_run` operations. They stage a finite HRTIM DMA comparison sequence and check a synthetic PMBus plan and fail-closed port. `a_timing_status` reads Board A's loop, command, and SysTick maximum durations without starting output. The installed UF2 supports these commands and Pico exposes no period DMA RUN or PMBus transaction operation; the installed Board A build advertises `run_available=0`. See [the exact request bounds](PROTOCOL.md#period-dma-and-pmbus-preview-bridge).
 
 This profile adds typed A requests. `clone_sweep_predicate_mode` takes `mode` (`inside`, `outside`, `at_least`, `at_most`), `sense_min_mv` and `sense_max_mv` from 0 to 6600 with minimum at most maximum, and `cooldown_ms` from 10 to 5000. `a_campaign_axis` also accepts `lease_ms` as a sweep field; Pico admits 0–4000 ms inputs and Board A validates each candidate against its 100–4000 ms lease limit. `a_campaign_trigger_pwm_pattern` takes `steps` from 1 to 16 in the current source and `timeout_ms` from 1 to 5000. The current bridge passed a 16-step high-only physical match with independent Board B LINE capture; varied period bounds at 16 steps remain untested. Pico verifies Board A’s returned `trig_steps` count before accepting step edits. After its accepted reply, `a_campaign_trigger_pwm_step` takes an `index` smaller than the selected step count and a `minimum_ticks`/`maximum_ticks` range from 1 to 2046 with minimum at most maximum. `a_campaign_trigger_pwm_period_step` takes an accepted high-time step's `index`, `minimum_period_ticks` and `maximum_period_ticks` from 8 to 2046 with minimum at most maximum and high-time minimum below period maximum. The period-step reply must confirm the new `trig_period_steps` count. `a_campaign_trigger_pwm_step_readback` queries one configured step and verifies Board A's index and all four high-time/period bounds against Pico's saved values. A high-time-only step must report period bounds `0`/`0`. Before `a_campaign_run_unwired`, every configured step must pass this readback; a successful step overwrite clears its earlier verification. A fresh campaign plan or pattern resets all step verification. These requests retain the existing disarmed status and exact Board A reply checks. A rejected A readback in this development profile includes the full offending UART line as hex and the pending command kind in the error packet.
 
@@ -120,6 +121,24 @@ and `-DPICO_WEACT_FI_SHAPE_DEV=ON`, then build target
 `pico_weact_stm32g474ceu6_fi_dev_dual` and run `verify_artifacts.py`.
 The convenience `build.sh` uses the shape-disabled default unless this option
 is set in its build directory; its default artifact is not the installed profile.
+
+### Passive high-resolution observer
+
+The development profile also has an input-only PIO/DMA observer for GP10
+(documented Board A PA9 gate lead) and GP11 (LINE). It can wait for GP10 to fall
+or take an immediate input snapshot, then records up
+to 256 KiB of paired digital samples at a configured 150 MHz (6.667 ns grid,
+up to 6.99 ms) or 75 MHz (13.333 ns grid, up to 13.981 ms). The fixed 5 s arm
+deadline and bounded capture deadline release PIO/DMA resources if no gate or
+complete sample arrives. `pico_observer_status`, `pico_observer_raw`, and
+`pico_observer_edges` expose results without changing either signal. Analysis
+runs in bounded chunks; the first 16,384 transitions are indexed and all raw
+words remain readable if the index fills. A configured
+sample grid is not a measured trigger-to-LINE latency or analog rail waveform.
+The full-buffer snapshots passed at both rates with input levels low. Board A
+reports PA9 high while Pico GP10 reads low on the current wiring, so an active
+gate-to-LINE delay is not established.
+See the [observer contract](PIO_OBSERVER.md) and [typed protocol](PROTOCOL.md#passive-pio-observer).
 
 ## Build and verification
 

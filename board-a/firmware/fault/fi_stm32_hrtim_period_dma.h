@@ -23,6 +23,13 @@ enum fi_stm32_hrtim_period_dma_result
 struct fi_stm32_hrtim_period_dma
 {
     struct fi_hrtim_period_dma *burst;
+    struct fi_hrtim_period_dma *prepared_burst;
+    uint32_t prepared_generation;
+    uint32_t prepared_transfer_count;
+    uint32_t prepared_final_period;
+    uint32_t prepared_first_compare;
+    uint32_t prepared_post_compare;
+    uint32_t prepared_carrier_period;
     uint32_t started_ms;
     uint32_t saved_cmp2;
     uint32_t saved_dier;
@@ -30,12 +37,21 @@ struct fi_stm32_hrtim_period_dma
     enum fi_stm32_hrtim_period_dma_result result;
 };
 
+/* Validate all compare words outside PRIMASK before the trigger-critical arm.
+ * After prepare, the caller must keep the static burst immutable until arm or
+ * explicitly prepare again. No ISR may write this burst. A successful compile
+ * changes its generation, so a recompile cannot reuse stale preparation. */
+int fi_stm32_hrtim_period_dma_prepare(struct fi_stm32_hrtim_period_dma *adapter,
+                                      struct fi_hrtim_period_dma *burst);
+
 /* Board A only. The caller must guarantee exclusive ownership of Timer A
  * CMP1, PA8, PA9, and DMA1 Channel 4 until completion. The adapter checks
- * register state, but it cannot prevent another command from writing CMP1.
+ * live register state under PRIMASK, but it cannot prevent another command
+ * from writing CMP1 or a prepared DMA buffer after the guard.
  * The burst object must remain in ordinary 0x20000000..0x20017fff SRAM.
  * Arming is conditional on the existing PA9 gate being high and TA1 disabled.
- * First/last carrier phase is provisional until measured on the rig. */
+ * Preparation is single-use. First/last carrier phase is provisional until
+ * measured on the rig. */
 int fi_stm32_hrtim_period_dma_arm(struct fi_stm32_hrtim_period_dma *adapter,
                                   struct fi_hrtim_period_dma *burst, uint32_t now_ms);
 

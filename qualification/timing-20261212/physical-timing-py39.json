@@ -1,0 +1,1677 @@
+{
+  "artifacts": {
+    "board_a": {
+      "bytes": 132100,
+      "path": "/Users/anon/Desktop/SideProjects/glitcharoo/glitcharoo/qualification/timing-20261212/board-a-low-latency-gated.bin",
+      "sha256": "36b8c40be48e93c8395d9084972b00fe854f4e24c201e134e515505735c38e28"
+    },
+    "pico2": {
+      "bytes": 319488,
+      "path": "/Users/anon/Desktop/SideProjects/glitcharoo/glitcharoo/qualification/timing-20261212/pico2-shape-on-observer.uf2",
+      "sha256": "705d7ecb7ae84e5f2e88acc895cc1fba0bf23d6d91ad56418d878e0c1ada4bd4"
+    }
+  },
+  "board_a_output_start_requests": 0,
+  "cases": [
+    {
+      "commit_host_roundtrip_ns": 53317166,
+      "name": "two_step",
+      "periods": 20,
+      "prepare_cycles": 4834,
+      "prepare_ns_at_170mhz": 28435,
+      "steps": 2
+    },
+    {
+      "commit_host_roundtrip_ns": 54317750,
+      "name": "max_1024_periods_32_steps",
+      "periods": 1024,
+      "prepare_cycles": 38242,
+      "prepare_ns_at_170mhz": 224952,
+      "steps": 32
+    }
+  ],
+  "flash_after": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "flash_before": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "hello": {
+    "a_baud": 921600,
+    "a_control": true,
+    "a_expected": "dutbus",
+    "a_identity_tokens": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+    "a_profile": "weact_stm32g474ceu6_fi_dev",
+    "a_version": 3,
+    "b_baud": 921600,
+    "b_expected": "tester",
+    "b_identity_tokens": "fw=tester ver=3 ext=weact_stm32g474ceu6_target_sim_dev profile=dual_mode acq=1",
+    "b_profile": "weact_stm32g474ceu6_target_sim_dev",
+    "boot_id": "48b68a483ab74385",
+    "firmware": "pico_v61",
+    "lease_ms": 5000,
+    "max_payload": 2048,
+    "measurement_only": false,
+    "ok": true,
+    "protocol": 1,
+    "queue_capacity": 32,
+    "session_limit": 128,
+    "timestamp_kind": "pico_line_processing_us",
+    "version": 61
+  },
+  "opened": {
+    "device": "A",
+    "ok": true,
+    "pico_us": 91346289,
+    "queue_dropped": 0,
+    "uart_crc_valid": null,
+    "uart_hex": "4f4b2066773d647574627573207665723d33206578743d77656163745f73746d333267343734636575365f66695f6465762070726f66696c653d636f6e6e65637465645f687274696d20636c6b3d4853452068636c6b3d313730303030303030207273743d535720646c6c3d3120626175643d3932313630302066696c743d300a",
+    "uart_len": 129
+  },
+  "operations": [
+    {
+      "host_roundtrip_ns": 50438667,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 52051042,
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "host_roundtrip_ns": 50667333,
+      "operation": "a_timing_status",
+      "params": {},
+      "response": {
+        "cmd_max_us": 7423,
+        "cmds": 368,
+        "errs": 0,
+        "kind": "OK",
+        "loop_max_ns": 7000,
+        "rx_err": 0,
+        "tick_max_ns": 1988,
+        "unknown": 0,
+        "up": 951606
+      }
+    },
+    {
+      "host_roundtrip_ns": 51539541,
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 1024,
+        "prepare_cycles": 38636,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 32,
+        "transfer": 1025,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57456750,
+      "operation": "a_pmbus_status",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "clock_hz": 170000000,
+        "kind": "OK",
+        "mode": "unwired_preview",
+        "pins": "pa15_pb7",
+        "run_available": 0,
+        "target_profile": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60299042,
+      "operation": "a_pmbus_dry_run",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "events": 3,
+        "first_us": 100,
+        "kind": "OK",
+        "last_us": 250,
+        "mode": "synthetic_only",
+        "nominal_code": 96,
+        "run_available": 0,
+        "unwired_refused": 1
+      }
+    },
+    {
+      "host_roundtrip_ns": 51029166,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 53270333,
+      "operation": "a_period_begin",
+      "params": {
+        "background_code": 2048,
+        "lease_periods": 22,
+        "maximum_code": 2200,
+        "minimum_code": 1800,
+        "post_code": 2048,
+        "step_count": 2
+      },
+      "response": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 2
+      }
+    },
+    {
+      "host_roundtrip_ns": 50706875,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 59315916,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2048,
+        "end_period": 10,
+        "index": 0,
+        "start_period": 0
+      },
+      "response": {
+        "index": 0,
+        "kind": "OK",
+        "staged": 1
+      }
+    },
+    {
+      "host_roundtrip_ns": 50549125,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60250666,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2200,
+        "end_period": 20,
+        "index": 1,
+        "start_period": 10
+      },
+      "response": {
+        "index": 1,
+        "kind": "OK",
+        "staged": 2
+      }
+    },
+    {
+      "host_roundtrip_ns": 60278000,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 53317166,
+      "operation": "a_period_commit",
+      "params": {},
+      "response": {
+        "kind": "OK",
+        "periods": 20,
+        "prepare_cycles": 4834,
+        "ready": 1,
+        "transfer": 21
+      }
+    },
+    {
+      "host_roundtrip_ns": 59525125,
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 20,
+        "prepare_cycles": 4834,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 2,
+        "transfer": 21,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57907750,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51227750,
+      "operation": "a_period_begin",
+      "params": {
+        "background_code": 2048,
+        "lease_periods": 1026,
+        "maximum_code": 2200,
+        "minimum_code": 1800,
+        "post_code": 2048,
+        "step_count": 32
+      },
+      "response": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 32
+      }
+    },
+    {
+      "host_roundtrip_ns": 59473250,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51087167,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2000,
+        "end_period": 32,
+        "index": 0,
+        "start_period": 0
+      },
+      "response": {
+        "index": 0,
+        "kind": "OK",
+        "staged": 1
+      }
+    },
+    {
+      "host_roundtrip_ns": 51963708,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51910875,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2001,
+        "end_period": 64,
+        "index": 1,
+        "start_period": 32
+      },
+      "response": {
+        "index": 1,
+        "kind": "OK",
+        "staged": 2
+      }
+    },
+    {
+      "host_roundtrip_ns": 60140334,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57867417,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2002,
+        "end_period": 96,
+        "index": 2,
+        "start_period": 64
+      },
+      "response": {
+        "index": 2,
+        "kind": "OK",
+        "staged": 3
+      }
+    },
+    {
+      "host_roundtrip_ns": 58375625,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60310959,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2003,
+        "end_period": 128,
+        "index": 3,
+        "start_period": 96
+      },
+      "response": {
+        "index": 3,
+        "kind": "OK",
+        "staged": 4
+      }
+    },
+    {
+      "host_roundtrip_ns": 60225375,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 56411792,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2004,
+        "end_period": 160,
+        "index": 4,
+        "start_period": 128
+      },
+      "response": {
+        "index": 4,
+        "kind": "OK",
+        "staged": 5
+      }
+    },
+    {
+      "host_roundtrip_ns": 53869416,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 58593458,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2005,
+        "end_period": 192,
+        "index": 5,
+        "start_period": 160
+      },
+      "response": {
+        "index": 5,
+        "kind": "OK",
+        "staged": 6
+      }
+    },
+    {
+      "host_roundtrip_ns": 52017042,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60107208,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2006,
+        "end_period": 224,
+        "index": 6,
+        "start_period": 192
+      },
+      "response": {
+        "index": 6,
+        "kind": "OK",
+        "staged": 7
+      }
+    },
+    {
+      "host_roundtrip_ns": 55275916,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57583250,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2007,
+        "end_period": 256,
+        "index": 7,
+        "start_period": 224
+      },
+      "response": {
+        "index": 7,
+        "kind": "OK",
+        "staged": 8
+      }
+    },
+    {
+      "host_roundtrip_ns": 52154208,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 52202167,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2008,
+        "end_period": 288,
+        "index": 8,
+        "start_period": 256
+      },
+      "response": {
+        "index": 8,
+        "kind": "OK",
+        "staged": 9
+      }
+    },
+    {
+      "host_roundtrip_ns": 57967083,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 56921292,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2009,
+        "end_period": 320,
+        "index": 9,
+        "start_period": 288
+      },
+      "response": {
+        "index": 9,
+        "kind": "OK",
+        "staged": 10
+      }
+    },
+    {
+      "host_roundtrip_ns": 58783916,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51293500,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2010,
+        "end_period": 352,
+        "index": 10,
+        "start_period": 320
+      },
+      "response": {
+        "index": 10,
+        "kind": "OK",
+        "staged": 11
+      }
+    },
+    {
+      "host_roundtrip_ns": 52005792,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 50685417,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2011,
+        "end_period": 384,
+        "index": 11,
+        "start_period": 352
+      },
+      "response": {
+        "index": 11,
+        "kind": "OK",
+        "staged": 12
+      }
+    },
+    {
+      "host_roundtrip_ns": 52040042,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 54686792,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2012,
+        "end_period": 416,
+        "index": 12,
+        "start_period": 384
+      },
+      "response": {
+        "index": 12,
+        "kind": "OK",
+        "staged": 13
+      }
+    },
+    {
+      "host_roundtrip_ns": 51765959,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57714916,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2013,
+        "end_period": 448,
+        "index": 13,
+        "start_period": 416
+      },
+      "response": {
+        "index": 13,
+        "kind": "OK",
+        "staged": 14
+      }
+    },
+    {
+      "host_roundtrip_ns": 52969125,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51658916,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2014,
+        "end_period": 480,
+        "index": 14,
+        "start_period": 448
+      },
+      "response": {
+        "index": 14,
+        "kind": "OK",
+        "staged": 15
+      }
+    },
+    {
+      "host_roundtrip_ns": 52258000,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60215667,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2015,
+        "end_period": 512,
+        "index": 15,
+        "start_period": 480
+      },
+      "response": {
+        "index": 15,
+        "kind": "OK",
+        "staged": 16
+      }
+    },
+    {
+      "host_roundtrip_ns": 59554375,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 56739041,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2016,
+        "end_period": 544,
+        "index": 16,
+        "start_period": 512
+      },
+      "response": {
+        "index": 16,
+        "kind": "OK",
+        "staged": 17
+      }
+    },
+    {
+      "host_roundtrip_ns": 52049792,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51700542,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2017,
+        "end_period": 576,
+        "index": 17,
+        "start_period": 544
+      },
+      "response": {
+        "index": 17,
+        "kind": "OK",
+        "staged": 18
+      }
+    },
+    {
+      "host_roundtrip_ns": 58605542,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 58248584,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2018,
+        "end_period": 608,
+        "index": 18,
+        "start_period": 576
+      },
+      "response": {
+        "index": 18,
+        "kind": "OK",
+        "staged": 19
+      }
+    },
+    {
+      "host_roundtrip_ns": 52665542,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 53563375,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2019,
+        "end_period": 640,
+        "index": 19,
+        "start_period": 608
+      },
+      "response": {
+        "index": 19,
+        "kind": "OK",
+        "staged": 20
+      }
+    },
+    {
+      "host_roundtrip_ns": 50577042,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 59727250,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2020,
+        "end_period": 672,
+        "index": 20,
+        "start_period": 640
+      },
+      "response": {
+        "index": 20,
+        "kind": "OK",
+        "staged": 21
+      }
+    },
+    {
+      "host_roundtrip_ns": 60255292,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 52514375,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2021,
+        "end_period": 704,
+        "index": 21,
+        "start_period": 672
+      },
+      "response": {
+        "index": 21,
+        "kind": "OK",
+        "staged": 22
+      }
+    },
+    {
+      "host_roundtrip_ns": 57873208,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51620667,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2022,
+        "end_period": 736,
+        "index": 22,
+        "start_period": 704
+      },
+      "response": {
+        "index": 22,
+        "kind": "OK",
+        "staged": 23
+      }
+    },
+    {
+      "host_roundtrip_ns": 52429208,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 50411500,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2023,
+        "end_period": 768,
+        "index": 23,
+        "start_period": 736
+      },
+      "response": {
+        "index": 23,
+        "kind": "OK",
+        "staged": 24
+      }
+    },
+    {
+      "host_roundtrip_ns": 56832750,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 50967584,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2024,
+        "end_period": 800,
+        "index": 24,
+        "start_period": 768
+      },
+      "response": {
+        "index": 24,
+        "kind": "OK",
+        "staged": 25
+      }
+    },
+    {
+      "host_roundtrip_ns": 56277375,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 56838208,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2025,
+        "end_period": 832,
+        "index": 25,
+        "start_period": 800
+      },
+      "response": {
+        "index": 25,
+        "kind": "OK",
+        "staged": 26
+      }
+    },
+    {
+      "host_roundtrip_ns": 51267584,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 57942042,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2026,
+        "end_period": 864,
+        "index": 26,
+        "start_period": 832
+      },
+      "response": {
+        "index": 26,
+        "kind": "OK",
+        "staged": 27
+      }
+    },
+    {
+      "host_roundtrip_ns": 58748917,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 53283209,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2027,
+        "end_period": 896,
+        "index": 27,
+        "start_period": 864
+      },
+      "response": {
+        "index": 27,
+        "kind": "OK",
+        "staged": 28
+      }
+    },
+    {
+      "host_roundtrip_ns": 55685000,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 54133916,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2028,
+        "end_period": 928,
+        "index": 28,
+        "start_period": 896
+      },
+      "response": {
+        "index": 28,
+        "kind": "OK",
+        "staged": 29
+      }
+    },
+    {
+      "host_roundtrip_ns": 60169875,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 50821542,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2029,
+        "end_period": 960,
+        "index": 29,
+        "start_period": 928
+      },
+      "response": {
+        "index": 29,
+        "kind": "OK",
+        "staged": 30
+      }
+    },
+    {
+      "host_roundtrip_ns": 51273875,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 51441625,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2030,
+        "end_period": 992,
+        "index": 30,
+        "start_period": 960
+      },
+      "response": {
+        "index": 30,
+        "kind": "OK",
+        "staged": 31
+      }
+    },
+    {
+      "host_roundtrip_ns": 50990833,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 52033917,
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2031,
+        "end_period": 1024,
+        "index": 31,
+        "start_period": 992
+      },
+      "response": {
+        "index": 31,
+        "kind": "OK",
+        "staged": 32
+      }
+    },
+    {
+      "host_roundtrip_ns": 60010250,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 54317750,
+      "operation": "a_period_commit",
+      "params": {},
+      "response": {
+        "kind": "OK",
+        "periods": 1024,
+        "prepare_cycles": 38242,
+        "ready": 1,
+        "transfer": 1025
+      }
+    },
+    {
+      "host_roundtrip_ns": 58896208,
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 1024,
+        "prepare_cycles": 38242,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 32,
+        "transfer": 1025,
+        "unwired": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 59816416,
+      "operation": "a_pmbus_status",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "clock_hz": 170000000,
+        "kind": "OK",
+        "mode": "unwired_preview",
+        "pins": "pa15_pb7",
+        "run_available": 0,
+        "target_profile": 0
+      }
+    },
+    {
+      "host_roundtrip_ns": 60218875,
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "host_roundtrip_ns": 51847250,
+      "operation": "a_timing_status",
+      "params": {},
+      "response": {
+        "cmd_max_us": 7423,
+        "cmds": 452,
+        "errs": 0,
+        "kind": "OK",
+        "loop_max_ns": 7000,
+        "rx_err": 0,
+        "tick_max_ns": 1988,
+        "unknown": 0,
+        "up": 956245
+      }
+    },
+    {
+      "host_roundtrip_ns": 50434417,
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    }
+  ],
+  "passed": true,
+  "pico_usb": {
+    "pid": 10,
+    "port": "/dev/cu.usbmodem12401",
+    "serial": "B182FB16D12053F4",
+    "vid": 11914
+  },
+  "pmbus_after": {
+    "bus_open": 0,
+    "clock_hz": 170000000,
+    "kind": "OK",
+    "mode": "unwired_preview",
+    "pins": "pa15_pb7",
+    "run_available": 0,
+    "target_profile": 0
+  },
+  "safe_after": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "safe_before": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "time_utc": "2026-12-12T17:12:43.196504+00:00",
+  "timing_after": {
+    "cmd_max_us": 7423,
+    "cmds": 452,
+    "errs": 0,
+    "kind": "OK",
+    "loop_max_ns": 7000,
+    "rx_err": 0,
+    "tick_max_ns": 1988,
+    "unknown": 0,
+    "up": 956245
+  },
+  "timing_before": {
+    "cmd_max_us": 7423,
+    "cmds": 368,
+    "errs": 0,
+    "kind": "OK",
+    "loop_max_ns": 7000,
+    "rx_err": 0,
+    "tick_max_ns": 1988,
+    "unknown": 0,
+    "up": 951606
+  },
+  "trigger_to_line_latency_ns": null
+}

@@ -1,0 +1,13 @@
+; GP10 is Board A PA9 gate. GP11 is LINE. This program only reads pins.
+.program pico_observer
+wait 1 gpio 10
+wait 0 gpio 10
+.wrap_target
+in pins, 2
+.wrap
+
+; Immediate snapshot uses the same input-only sample instruction and DMA path.
+.program pico_observer_snapshot
+.wrap_target
+in pins, 2
+.wrap

@@ -70,6 +70,14 @@ executor cancels and restores. A DWT fault likewise blocks nonnominal writes; th
 clock remains available for best-effort restore accounting. A controlled
 trigger callback is optional; the application must own and characterize it.
 
+Plan admission now precomputes the exact nominal and at most two nonnominal
+VOUT_COMMAND frames, including PEC. The time-critical callback compares a
+bounded three- or four-byte frame and a precomputed code-step limit before
+starting I²C1. It no longer reruns voltage-profile validation or PEC
+generation for each scheduled write. An invalid frame still cannot reach the
+bus. The common first 24 seconds of a train use 32-bit cycle arithmetic and
+the Cortex-M4's 32-bit divide; long leases retain the wrap-aware 64-bit path.
+
 ## Precision and limits
 
 - The 170 MHz grid is **5.882 ns per tick**. It schedules callback entry,
@@ -92,6 +100,11 @@ trigger callback is optional; the application must own and characterize it.
   deadline. A NACK or BUSY can leave the actual regulator register uncertain;
   the executor reports restoration as verified only after an exact readback.
   A register readback still does not prove a physical rail transition.
+- The I²C1 flag-polling loop keeps its remaining iteration budget in a
+  register and checks normal readiness before decoding rare error flags. Its
+  budget is still an iteration count, not a time deadline. The faster loop
+  changes the wall time represented by any fixed budget, so a target profile
+  must measure transfer and timeout behavior before active use.
 - Physical `RUN` additionally needs an independent rail guard and a
   measured target-specific profile. No current-cabling PMBus run qualifies.
 

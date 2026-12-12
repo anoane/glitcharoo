@@ -91,8 +91,10 @@ static void error_paths_are_bounded(void)
     GPIOB->IDR = 1u << 7u;
     assert(fi_stm32_i2c1_open(&bus, TIMING_FIELDS_TEST, 1000u) == FI_I2C1_OK);
     message[0] = 0xAAu;
-    I2C1->ISR = I2C_ISR_NACKF | I2C_ISR_STOPF;
+    I2C1->ISR = I2C_ISR_NACKF | I2C_ISR_TXIS | I2C_ISR_STOPF;
     assert(fi_stm32_i2c1_write(&bus, 0x40u, message, 1u) == FI_I2C1_NACK);
+    I2C1->ISR = I2C_ISR_BERR | I2C_ISR_TXIS | I2C_ISR_STOPF;
+    assert(fi_stm32_i2c1_write(&bus, 0x40u, message, 1u) == FI_I2C1_BUS_ERROR);
     I2C1->ISR = 0u;
     assert(fi_stm32_i2c1_write(&bus, 0x40u, message, 1u) == FI_I2C1_TIMEOUT);
     I2C1->ISR = I2C_ISR_BUSY;

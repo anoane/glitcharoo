@@ -151,6 +151,7 @@ static struct fi_stm32_hrtim_period_dma fi_period_dev;
 static struct fi_hrtim_period_plan fi_period_plan;
 static struct fi_hrtim_period_sequence fi_period_sequence;
 static uint32_t fi_period_step_mask;
+static uint32_t fi_period_prepare_cycles;
 static uint32_t fi_period_started_cycles;
 static volatile int fi_period_active;
 static volatile int fi_period_restore_pending;
@@ -6133,7 +6134,7 @@ static void fi_period_report(void)
     kvs("mode", "hrtim_dma_unwired_dev");
     kv("active", fi_period_active);
     kv("ready", fi_period_ready);
-#if defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN)
+#if defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN) && (BOARD_A_FI_PERIOD_DMA_ALLOW_RUN == 1)
     kv("run_available", 1);
 #else
     kv("run_available", 0);
@@ -6141,6 +6142,7 @@ static void fi_period_report(void)
     kvu("steps", fi_period_plan.step_count);
     kvu("periods", periods);
     kvu("transfer", transfers);
+    kvu("prepare_cycles", fi_period_prepare_cycles);
     kvu("result", (uint32_t)fi_period_dev.result);
     kv("armed", armed);
     kv("out", pwm.out);
@@ -6155,6 +6157,7 @@ static int fi_period_command(char **args, int count)
     uint32_t required;
     uint32_t staged;
     uint32_t i;
+    uint32_t started_cycles;
 
     if (eq(args[0], "FI_PERIOD?"))
     {
@@ -6211,6 +6214,7 @@ static int fi_period_command(char **args, int count)
         fi_period_plan.minimum_code = (uint32_t)values[4];
         fi_period_plan.maximum_code = (uint32_t)values[5];
         fi_period_step_mask = 0u;
+        fi_period_prepare_cycles = 0u;
         fi_period_ready = 0;
         ok();
         kv("ready", 0);
@@ -6245,6 +6249,7 @@ static int fi_period_command(char **args, int count)
         fi_period_plan.steps[index].duty_code = (uint32_t)values[3];
         fi_period_step_mask |= 1u << index;
         fi_period_ready = 0;
+        fi_period_prepare_cycles = 0u;
         staged = 0u;
         for (i = 0u; i < fi_period_plan.step_count; ++i)
             if ((fi_period_step_mask & (1u << i)) != 0u)
@@ -6267,27 +6272,32 @@ static int fi_period_command(char **args, int count)
         }
         required =
             fi_period_plan.step_count == 32u ? 0xffffffffu : (1u << fi_period_plan.step_count) - 1u;
+        started_cycles = DWT->CYCCNT;
         if (fi_period_step_mask != required ||
             !fi_hrtim_period_sequence_prepare(&fi_period_sequence, &fi_period_plan) ||
             !fi_hrtim_period_dma_compile(&fi_period_dma, &fi_period_sequence) ||
             (uint64_t)fi_period_dma.final_period * fi_period_dma.carrier_period >
-                FI_PERIOD_MAX_BURST_COUNTS)
+                FI_PERIOD_MAX_BURST_COUNTS ||
+            !fi_stm32_hrtim_period_dma_prepare(&fi_period_dev, &fi_period_dma))
         {
+            fi_period_prepare_cycles = 0u;
             fi_period_ready = 0;
             err("FI_PERIOD_COMMIT_PLAN");
             return 1;
         }
+        fi_period_prepare_cycles = DWT->CYCCNT - started_cycles;
         fi_period_ready = 1;
         ok();
         kv("ready", 1);
         kvu("periods", fi_period_dma.final_period);
         kvu("transfer", fi_period_dma.transfer_count);
+        kvu("prepare_cycles", fi_period_prepare_cycles);
         done();
         return 1;
     }
     if (!eq(args[0], "FI_PERIOD_RUN_UNWIRED"))
         return 0;
-#if !defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN)
+#if !defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN) || (BOARD_A_FI_PERIOD_DMA_ALLOW_RUN != 1)
     err("FI_PERIOD_NOT_QUALIFIED");
     return 1;
 #else

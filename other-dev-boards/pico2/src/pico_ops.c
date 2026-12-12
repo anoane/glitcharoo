@@ -1,5 +1,8 @@
 #include "pico_ops.h"
 #include "bridge.h"
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+#include "pico_observer.h"
+#endif
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
 #include "hardware/gpio.h"
@@ -77,6 +80,16 @@ void pico_ops_init(void)
     adc_gpio_init(26u);
     adc_gpio_init(27u);
     adc_gpio_init(28u);
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    pico_observer_init();
+#endif
+}
+
+void pico_ops_poll(void)
+{
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    pico_observer_poll();
+#endif
 }
 
 static bool gpio_snapshot(char *answer, size_t capacity)
@@ -134,7 +147,6 @@ bool pico_ops_dispatch(void *context, unsigned action, uint32_t a, uint32_t b, c
                        size_t capacity)
 {
     (void)context;
-    (void)b;
     if (action == BRIDGE_LOCAL_GPIO)
     {
         return gpio_snapshot(answer, capacity);
@@ -149,5 +161,34 @@ bool pico_ops_dispatch(void *context, unsigned action, uint32_t a, uint32_t b, c
         pwm_off();
         return fits(snprintf(answer, capacity, "{\"ok\":true,\"pwm\":\"off\"}"), capacity);
     }
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    if (action == BRIDGE_LOCAL_OBSERVER_ARM)
+    {
+        return pico_observer_arm(a, b) && pico_observer_status_json(answer, capacity);
+    }
+    if (action == BRIDGE_LOCAL_OBSERVER_SNAPSHOT)
+    {
+        return pico_observer_snapshot(a, b) && pico_observer_status_json(answer, capacity);
+    }
+    if (action == BRIDGE_LOCAL_OBSERVER_STATUS)
+    {
+        return pico_observer_status_json(answer, capacity);
+    }
+    if (action == BRIDGE_LOCAL_OBSERVER_CANCEL)
+    {
+        pico_observer_cancel();
+        return pico_observer_status_json(answer, capacity);
+    }
+    if (action == BRIDGE_LOCAL_OBSERVER_RAW_PAGE)
+    {
+        return pico_observer_raw_page_json(a, b, answer, capacity);
+    }
+    if (action == BRIDGE_LOCAL_OBSERVER_EDGE_PAGE)
+    {
+        return pico_observer_edge_page_json(a, b, answer, capacity);
+    }
+#else
+    (void)b;
+#endif
     return false;
 }

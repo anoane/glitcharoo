@@ -8,6 +8,8 @@
 #define FI_I2C1_SCL_PIN 15u
 #define FI_I2C1_SDA_PIN 7u
 #define FI_I2C1_MAX_BYTES 32u
+#define FI_I2C1_ERROR_FLAGS                                                                        \
+    (I2C_ISR_BERR | I2C_ISR_ARLO | I2C_ISR_OVR | I2C_ISR_TIMEOUT | I2C_ISR_NACKF)
 #define FI_I2C1_CLEAR_FLAGS                                                                        \
     (I2C_ICR_NACKCF | I2C_ICR_STOPCF | I2C_ICR_BERRCF | I2C_ICR_ARLOCF | I2C_ICR_OVRCF |           \
      I2C_ICR_TIMOUTCF)
@@ -23,37 +25,50 @@ static void fi_i2c1_release_pins(void)
 static enum fi_i2c1_status fi_i2c1_wait(struct fi_i2c1_bus *bus, uint32_t flag, uint32_t *remaining)
 {
     uint32_t isr;
+    uint32_t budget;
 
-    while (*remaining != 0u)
+    budget = *remaining;
+    while (budget != 0u)
     {
         isr = I2C1->ISR;
-        bus->last_isr = isr;
-        if ((isr & I2C_ISR_BERR) != 0u)
+        /* Success is common and the hardware flag is polled repeatedly. Keep
+           the shared budget and diagnostic ISR out of that inner loop while
+           still giving every error flag priority over the requested flag. */
+        if ((isr & FI_I2C1_ERROR_FLAGS) == 0u)
         {
-            return FI_I2C1_BUS_ERROR;
+            if ((isr & flag) != 0u)
+            {
+                *remaining = budget;
+                bus->last_isr = isr;
+                return FI_I2C1_OK;
+            }
         }
-        if ((isr & I2C_ISR_ARLO) != 0u)
+        else
         {
-            return FI_I2C1_ARBITRATION;
-        }
-        if ((isr & I2C_ISR_OVR) != 0u)
-        {
-            return FI_I2C1_OVERRUN;
-        }
-        if ((isr & I2C_ISR_TIMEOUT) != 0u)
-        {
-            return FI_I2C1_TIMEOUT;
-        }
-        if ((isr & I2C_ISR_NACKF) != 0u)
-        {
+            *remaining = budget;
+            bus->last_isr = isr;
+            if ((isr & I2C_ISR_BERR) != 0u)
+            {
+                return FI_I2C1_BUS_ERROR;
+            }
+            if ((isr & I2C_ISR_ARLO) != 0u)
+            {
+                return FI_I2C1_ARBITRATION;
+            }
+            if ((isr & I2C_ISR_OVR) != 0u)
+            {
+                return FI_I2C1_OVERRUN;
+            }
+            if ((isr & I2C_ISR_TIMEOUT) != 0u)
+            {
+                return FI_I2C1_TIMEOUT;
+            }
             return FI_I2C1_NACK;
         }
-        if ((isr & flag) != 0u)
-        {
-            return FI_I2C1_OK;
-        }
-        *remaining -= 1u;
+        budget--;
     }
+    *remaining = 0u;
+    bus->last_isr = I2C1->ISR;
     return FI_I2C1_TIMEOUT;
 }
 

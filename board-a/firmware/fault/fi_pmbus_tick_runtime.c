@@ -63,7 +63,17 @@ static uint32_t fi_pmbus_tick_runtime_now_us(void *context)
     {
         shifted_ticks = elapsed_ticks + (uint64_t)(-(int64_t)fine_ticks);
     }
-    elapsed_us = shifted_ticks / FI_PMBUS_TICK_PLAN_TICKS_PER_US;
+    /* A short command train stays inside 32-bit relative ticks. Cortex-M4
+       has 32-bit divide in hardware, while the 64-bit path calls libgcc.
+       Keep the latter for long leases and restoration. */
+    if (shifted_ticks <= (uint64_t)UINT32_MAX)
+    {
+        elapsed_us = (uint32_t)shifted_ticks / FI_PMBUS_TICK_PLAN_TICKS_PER_US;
+    }
+    else
+    {
+        elapsed_us = shifted_ticks / FI_PMBUS_TICK_PLAN_TICKS_PER_US;
+    }
     if (elapsed_us > FI_PMBUS_TICK_RUNTIME_MAX_ELAPSED_US)
     {
         runtime->clock_fault = 1u;

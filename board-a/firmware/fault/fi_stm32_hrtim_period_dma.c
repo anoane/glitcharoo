@@ -41,14 +41,11 @@ static int fi_stm32_hrtim_dma_sram_ok(const struct fi_hrtim_period_dma *burst)
 #endif
 }
 
-static int fi_stm32_hrtim_dma_ready(const struct fi_hrtim_period_dma *burst)
+static int fi_stm32_hrtim_dma_plan_ready(const struct fi_hrtim_period_dma *burst)
 {
-    uint32_t timer_config;
-    uint32_t pin_modes;
-    uint32_t pin_functions;
     uint32_t index;
 
-    if ((burst->state != FI_HRTIM_DMA_READY) ||
+    if ((burst == NULL) || (burst->state != FI_HRTIM_DMA_READY) || (burst->generation == 0u) ||
         (burst->transfer_count != burst->final_period + 1u) || (burst->final_period == 0u) ||
         (burst->final_period > FI_HRTIM_PERIOD_DMA_MAX_PERIODS) ||
         (burst->carrier_period < FI_STM32_HRTIM_DMA_MIN_PER) ||
@@ -73,6 +70,17 @@ static int fi_stm32_hrtim_dma_ready(const struct fi_hrtim_period_dma *burst)
             return 0;
         }
     }
+    return 1;
+}
+
+/* Fixed-size live owner checks stay under PRIMASK; the O(periods) compare
+ * scan runs in prepare, before the trigger-critical interval. */
+static int fi_stm32_hrtim_dma_peripheral_ready(const struct fi_hrtim_period_dma *burst)
+{
+    uint32_t timer_config;
+    uint32_t pin_modes;
+    uint32_t pin_functions;
+
     if (((RCC->APB2ENR & RCC_APB2ENR_HRTIM1EN) == 0u) ||
         ((RCC->AHB1ENR & (RCC_AHB1ENR_DMA1EN | RCC_AHB1ENR_DMAMUX1EN)) !=
          (RCC_AHB1ENR_DMA1EN | RCC_AHB1ENR_DMAMUX1EN)) ||
@@ -113,6 +121,47 @@ static int fi_stm32_hrtim_dma_ready(const struct fi_hrtim_period_dma *burst)
     return 1;
 }
 
+int fi_stm32_hrtim_period_dma_prepare(struct fi_stm32_hrtim_period_dma *adapter,
+                                      struct fi_hrtim_period_dma *burst)
+{
+    if ((adapter == NULL) || (adapter->result == FI_STM32_HRTIM_DMA_RUNNING))
+    {
+        return 0;
+    }
+    adapter->prepared_generation = 0u;
+    adapter->prepared_burst = NULL;
+    if (fi_stm32_hrtim_dma_plan_ready(burst) == 0)
+    {
+        return 0;
+    }
+    adapter->prepared_burst = burst;
+    adapter->prepared_transfer_count = burst->transfer_count;
+    adapter->prepared_final_period = burst->final_period;
+    adapter->prepared_first_compare = burst->first_compare;
+    adapter->prepared_post_compare = burst->post_compare;
+    adapter->prepared_carrier_period = burst->carrier_period;
+    adapter->prepared_generation = burst->generation;
+    return 1;
+}
+
+static int fi_stm32_hrtim_dma_prepared(const struct fi_stm32_hrtim_period_dma *adapter,
+                                       const struct fi_hrtim_period_dma *burst)
+{
+    if ((adapter->prepared_generation == 0u) || (adapter->prepared_burst != burst) ||
+        (burst->state != FI_HRTIM_DMA_READY) ||
+        (burst->generation != adapter->prepared_generation) ||
+        (burst->transfer_count != adapter->prepared_transfer_count) ||
+        (burst->final_period != adapter->prepared_final_period) ||
+        (burst->first_compare != adapter->prepared_first_compare) ||
+        (burst->post_compare != adapter->prepared_post_compare) ||
+        (burst->carrier_period != adapter->prepared_carrier_period))
+    {
+        return 0;
+    }
+    return (burst->dma_compares[burst->final_period - 1u] == burst->post_compare) &&
+           (burst->dma_compares[burst->final_period] == burst->post_compare);
+}
+
 static void fi_stm32_hrtim_dma_finish(struct fi_stm32_hrtim_period_dma *adapter,
                                       enum fi_stm32_hrtim_period_dma_result result)
 {
@@ -150,6 +199,8 @@ static void fi_stm32_hrtim_dma_finish(struct fi_stm32_hrtim_period_dma *adapter,
     {
         burst->state = FI_HRTIM_DMA_FAULT;
     }
+    adapter->prepared_generation = 0u;
+    adapter->prepared_burst = NULL;
     adapter->result = result;
 }
 
@@ -159,13 +210,15 @@ int fi_stm32_hrtim_period_dma_arm(struct fi_stm32_hrtim_period_dma *adapter,
     uint32_t interrupt_state;
     uint32_t dma_config;
 
-    if ((adapter == NULL) || (burst == NULL) || (adapter->result == FI_STM32_HRTIM_DMA_RUNNING))
+    if ((adapter == NULL) || (burst == NULL) || (fi_stm32_hrtim_dma_prepared(adapter, burst) == 0))
     {
         return 0;
     }
     interrupt_state = __get_PRIMASK();
     __disable_irq();
-    if (fi_stm32_hrtim_dma_ready(burst) == 0)
+    if ((adapter->result == FI_STM32_HRTIM_DMA_RUNNING) ||
+        (fi_stm32_hrtim_dma_prepared(adapter, burst) == 0) ||
+        (fi_stm32_hrtim_dma_peripheral_ready(burst) == 0))
     {
         __set_PRIMASK(interrupt_state);
         return 0;
@@ -198,6 +251,8 @@ int fi_stm32_hrtim_period_dma_arm(struct fi_stm32_hrtim_period_dma *adapter,
     __DSB();
     DMA1_Channel4->CCR = dma_config | DMA_CCR_EN;
     adapter->result = FI_STM32_HRTIM_DMA_RUNNING;
+    adapter->prepared_generation = 0u;
+    adapter->prepared_burst = NULL;
     burst->state = FI_HRTIM_DMA_ACTIVE;
     HRTIM1->sCommonRegs.CR1 &= ~HRTIM_CR1_TAUDIS;
     HRTIM1->sCommonRegs.OENR |= HRTIM_OENR_TA1OEN;

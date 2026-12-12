@@ -950,6 +950,7 @@ enum connected_a_pending
     A_PENDING_PERIOD_COMMIT,
     A_PENDING_PMBUS_STATUS,
     A_PENDING_PMBUS_DRY_RUN,
+    A_PENDING_TIMING_STATUS,
 #endif
     A_PENDING_CAMP_CANCEL,
     A_PENDING_CAMP_LOG,
@@ -1631,6 +1632,12 @@ static bool connected_a_command(struct bridge *b, struct bridge_device *d, const
     {
         strcpy(command, "FI_PMBUS?\n");
         d->a_pending_kind = A_PENDING_PMBUS_STATUS;
+        return true;
+    }
+    if (!strcmp(op, "a_timing_status") && o->n == 1u)
+    {
+        strcpy(command, "CNT?\n");
+        d->a_pending_kind = A_PENDING_TIMING_STATUS;
         return true;
     }
     if (!d->running && !d->a_campaign_active && !d->a_diag_running && d->a_status_safe &&
@@ -3631,9 +3638,18 @@ static bool local_request(struct bridge *b, const struct object *o, const char *
     char answer[256];
     unsigned action = 0u;
     uint32_t a = 0u;
+    uint32_t b_arg = 0u;
     const char *channel = str(o, "channel");
     const char *mode = str(o, "mode");
-    if (strcmp(op, "pico_gpio") != 0 && strcmp(op, "pico_adc") != 0 && strcmp(op, "pico_pwm") != 0)
+    if (strcmp(op, "pico_gpio") != 0 && strcmp(op, "pico_adc") != 0 && strcmp(op, "pico_pwm") != 0
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+        && strcmp(op, "pico_observer_arm") != 0 &&
+        strcmp(op, "pico_observer_snapshot") != 0 &&
+        strcmp(op, "pico_observer_status") != 0 &&
+        strcmp(op, "pico_observer_cancel") != 0 && strcmp(op, "pico_observer_raw") != 0 &&
+        strcmp(op, "pico_observer_edges") != 0
+#endif
+    )
     {
         return false;
     }
@@ -3668,12 +3684,44 @@ static bool local_request(struct bridge *b, const struct object *o, const char *
             action = BRIDGE_LOCAL_PWM_OFF;
         }
     }
+#if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    else if (!strcmp(op, "pico_observer_arm") && o->n == 3u &&
+             num(o, "rate_mhz", 75u, 150u, &a) && (a == 75u || a == 150u) &&
+             num(o, "duration_us", 1u, a == 75u ? 13981u : 6990u, &b_arg))
+    {
+        action = BRIDGE_LOCAL_OBSERVER_ARM;
+    }
+    else if (!strcmp(op, "pico_observer_snapshot") && o->n == 3u &&
+             num(o, "rate_mhz", 75u, 150u, &a) && (a == 75u || a == 150u) &&
+             num(o, "duration_us", 1u, a == 75u ? 13981u : 6990u, &b_arg))
+    {
+        action = BRIDGE_LOCAL_OBSERVER_SNAPSHOT;
+    }
+    else if (!strcmp(op, "pico_observer_status") && o->n == 1u)
+    {
+        action = BRIDGE_LOCAL_OBSERVER_STATUS;
+    }
+    else if (!strcmp(op, "pico_observer_cancel") && o->n == 1u)
+    {
+        action = BRIDGE_LOCAL_OBSERVER_CANCEL;
+    }
+    else if (!strcmp(op, "pico_observer_raw") && o->n == 3u &&
+             num(o, "offset", 0u, 65535u, &a) && num(o, "count", 1u, 16u, &b_arg))
+    {
+        action = BRIDGE_LOCAL_OBSERVER_RAW_PAGE;
+    }
+    else if (!strcmp(op, "pico_observer_edges") && o->n == 3u &&
+             num(o, "offset", 0u, 1048575u, &a) && num(o, "count", 1u, 8u, &b_arg))
+    {
+        action = BRIDGE_LOCAL_OBSERVER_EDGE_PAGE;
+    }
+#endif
     if (action == 0u)
     {
         error(b, session, sequence, "unsupported_or_invalid_operation");
         return true;
     }
-    if (!b->local_op(b->local_context, action, a, 0u, answer, sizeof answer))
+    if (!b->local_op(b->local_context, action, a, b_arg, answer, sizeof answer))
     {
         error(b, session, sequence, "local_hardware_error");
         return true;
@@ -5953,6 +6001,7 @@ static bool connected_a_reply(struct bridge_device *d, const char *line, uint64_
             uint32_t ready;
             uint32_t steps;
             uint32_t periods;
+            uint32_t prepare_cycles;
             uint32_t armed_now;
             uint32_t output_on;
             uint32_t unwired;
@@ -5963,6 +6012,8 @@ static bool connected_a_reply(struct bridge_device *d, const char *line, uint64_
                 !connected_u32_token(line, "ready=", &ready) || ready > 1u ||
                 !connected_u32_token(line, "steps=", &steps) || steps > 32u ||
                 !connected_u32_token(line, "periods=", &periods) || periods > 1024u ||
+                !connected_u32_token(line, "prepare_cycles=", &prepare_cycles) ||
+                prepare_cycles > 17000000u ||
                 !connected_u32_token(line, "armed=", &armed_now) || armed_now > 1u ||
                 !connected_u32_token(line, "out=", &output_on) || output_on > 1u ||
                 !connected_u32_token(line, "unwired=", &unwired) || unwired > 1u ||
@@ -6005,7 +6056,8 @@ static bool connected_a_reply(struct bridge_device *d, const char *line, uint64_
         case A_PENDING_PERIOD_COMMIT:
             if (!token_matches(line, "ready=1") || !connected_u32_token(line, "periods=", &a) ||
                 a != d->a_period_last_end || !connected_u32_token(line, "transfer=", &c) ||
-                c != a + 1u)
+                c != a + 1u || !connected_u32_token(line, "prepare_cycles=", &a) ||
+                a == 0u || a > 17000000u)
                 return false;
             d->a_period_ready = true;
             return true;
@@ -6019,6 +6071,19 @@ static bool connected_a_reply(struct bridge_device *d, const char *line, uint64_
                    token_matches(line, "bus_open=0") && token_matches(line, "run_available=0") &&
                    token_matches(line, "unwired_refused=1") &&
                    connected_u32_token(line, "events=", &a) && a >= 1u && a <= 128u;
+        case A_PENDING_TIMING_STATUS:
+        {
+            uint32_t up;
+            uint32_t loop_max_ns;
+            uint32_t command_max_us;
+            uint32_t tick_max_ns;
+
+            return connected_u32_token(line, "up=", &up) &&
+                   connected_u32_token(line, "loop_max_ns=", &loop_max_ns) &&
+                   connected_u32_token(line, "cmd_max_us=", &command_max_us) &&
+                   connected_u32_token(line, "tick_max_ns=", &tick_max_ns) &&
+                   loop_max_ns <= 1000000000u && tick_max_ns <= 1000000000u;
+        }
 #if defined(PICO_WEACT_FI_SHAPE_DEV_CONNECTED_A)
         case A_PENDING_CAMP_SHAPE_PLAN:
         case A_PENDING_CAMP_SHAPE_TIMING:

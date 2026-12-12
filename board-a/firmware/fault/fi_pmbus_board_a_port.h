@@ -40,7 +40,10 @@ struct fi_pmbus_board_a_port
     uint16_t nominal_code;
     uint16_t last_code;
     uint16_t approved_codes[2];
+    uint8_t approved_frames[3][4];
     uint32_t approved_count;
+    uint32_t command_length;
+    uint32_t maximum_step_codes;
     uint32_t read_worst_us;
     uint32_t write_worst_us;
     uint32_t state;

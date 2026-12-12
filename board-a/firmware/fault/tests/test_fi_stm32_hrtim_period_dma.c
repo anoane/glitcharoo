@@ -13,6 +13,7 @@ struct fi_fake_dma_channel fi_test_dma1_channel4;
 struct fi_fake_dmamux_channel fi_test_dmamux1_channel3;
 static uint32_t fi_test_primask;
 static uint32_t fi_test_irq_enabled;
+static uint32_t fi_test_disable_calls;
 
 uint32_t __get_PRIMASK(void)
 {
@@ -20,6 +21,7 @@ uint32_t __get_PRIMASK(void)
 }
 void __disable_irq(void)
 {
+    fi_test_disable_calls++;
     fi_test_primask = 1u;
 }
 void __set_PRIMASK(uint32_t value)
@@ -59,6 +61,7 @@ static void reset_hardware(void)
     (void)memset(&fi_test_dmamux1_channel3, 0, sizeof(fi_test_dmamux1_channel3));
     fi_test_primask = 0u;
     fi_test_irq_enabled = 0u;
+    fi_test_disable_calls = 0u;
     fi_test_rcc.APB2ENR = RCC_APB2ENR_HRTIM1EN;
     fi_test_rcc.AHB1ENR = RCC_AHB1ENR_DMA1EN | RCC_AHB1ENR_DMAMUX1EN;
     fi_test_hrtim.sCommonRegs.ISR = HRTIM_ISR_DLLRDY;
@@ -106,7 +109,11 @@ static void test_arm_and_complete(void)
     reset_hardware();
     prepare_burst(&burst);
     (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 123u) == 0);
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
+    assert(fi_test_disable_calls == 0u);
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 123u) == 1);
+    assert(fi_test_disable_calls == 1u);
     assert(adapter.result == FI_STM32_HRTIM_DMA_RUNNING);
     assert(burst.state == FI_HRTIM_DMA_ACTIVE);
     assert(fi_test_dma1_channel4.CNDTR == burst.transfer_count);
@@ -130,6 +137,7 @@ static void test_arm_and_complete(void)
     assert(fi_test_dma1_channel4.CCR == 0u);
     assert(fi_test_dmamux1_channel3.CCR == 0u);
     assert(fi_test_irq_enabled == 0u);
+    assert(adapter.prepared_generation == 0u);
 }
 
 static void test_refuse_other_owners(void)
@@ -140,6 +148,7 @@ static void test_refuse_other_owners(void)
     reset_hardware();
     prepare_burst(&burst);
     (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
     fi_test_dma1_channel4.CCR = DMA_CCR_EN;
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 0u) == 0);
     fi_test_dma1_channel4.CCR = 0u;
@@ -162,10 +171,34 @@ static void test_refuse_other_owners(void)
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 0u) == 0);
     fi_test_hrtim.sTimerxRegs[0].SETx1R = HRTIM_SET1R_PER;
     burst.dma_compares[0] = 0u;
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 0);
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 0u) == 0);
     assert(adapter.result == FI_STM32_HRTIM_DMA_IDLE);
     assert(burst.state == FI_HRTIM_DMA_READY);
     assert(fi_test_primask == 0u);
+}
+
+static void test_stale_preparation(void)
+{
+    struct fi_hrtim_period_dma burst;
+    struct fi_stm32_hrtim_period_dma adapter;
+    uint32_t first_generation;
+
+    reset_hardware();
+    prepare_burst(&burst);
+    (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
+    first_generation = burst.generation;
+    prepare_burst(&burst);
+    assert(burst.generation != first_generation);
+    assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 0u) == 0);
+    assert(fi_test_hrtim.sCommonRegs.OENR == HRTIM_OENR_TA2OEN);
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
+    burst.dma_compares[burst.final_period] = 0u;
+    assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 0u) == 0);
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 0);
+    assert(adapter.prepared_generation == 0u);
+    assert(fi_test_hrtim.sCommonRegs.OENR == HRTIM_OENR_TA2OEN);
 }
 
 static void test_fault_and_cancel(void)
@@ -176,6 +209,7 @@ static void test_fault_and_cancel(void)
     reset_hardware();
     prepare_burst(&burst);
     (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 100u) == 1);
     fi_test_dma1.ISR = DMA_ISR_TEIF4;
     fi_stm32_hrtim_period_dma_irq(&adapter);
@@ -185,6 +219,7 @@ static void test_fault_and_cancel(void)
     reset_hardware();
     prepare_burst(&burst);
     (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 100u) == 1);
     fi_stm32_hrtim_period_dma_cancel(&adapter);
     assert(adapter.result == FI_STM32_HRTIM_DMA_CANCELLED);
@@ -193,6 +228,7 @@ static void test_fault_and_cancel(void)
     reset_hardware();
     prepare_burst(&burst);
     (void)memset(&adapter, 0, sizeof(adapter));
+    assert(fi_stm32_hrtim_period_dma_prepare(&adapter, &burst) == 1);
     assert(fi_stm32_hrtim_period_dma_arm(&adapter, &burst, 100u) == 1);
     fi_stm32_hrtim_period_dma_watchdog(&adapter, 109u);
     assert(adapter.result == FI_STM32_HRTIM_DMA_RUNNING);
@@ -204,6 +240,7 @@ int main(void)
 {
     test_arm_and_complete();
     test_refuse_other_owners();
+    test_stale_preparation();
     test_fault_and_cancel();
     return 0;
 }

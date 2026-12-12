@@ -1,0 +1,666 @@
+{
+  "artifacts": {
+    "board_a": {
+      "bytes": 132100,
+      "path": "/Users/anon/Desktop/SideProjects/glitcharoo/glitcharoo/qualification/timing-20261212/board-a-low-latency-gated.bin",
+      "sha256": "36b8c40be48e93c8395d9084972b00fe854f4e24c201e134e515505735c38e28"
+    },
+    "pico2": {
+      "bytes": 319488,
+      "path": "/Users/anon/Desktop/SideProjects/glitcharoo/glitcharoo/qualification/timing-20261212/pico2-shape-on-observer.uf2",
+      "sha256": "705d7ecb7ae84e5f2e88acc895cc1fba0bf23d6d91ad56418d878e0c1ada4bd4"
+    }
+  },
+  "board_a_output_start_requests": 0,
+  "captures": [
+    {
+      "arm_reply": {
+        "duration_us": 6990,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 150,
+        "received": 62,
+        "samples": 0,
+        "state": "capturing",
+        "transitions": 0,
+        "words": 65532
+      },
+      "board_a_reported_pa9": 1,
+      "configured_grid_ns": 6.666666666666667,
+      "duration_us": 6990,
+      "expected_words": 65532,
+      "first_edges": {
+        "edges": [],
+        "next": 0,
+        "offset": 0,
+        "ok": true,
+        "total": 0,
+        "truncated": 0
+      },
+      "first_raw_words": [
+        "00000000",
+        "00000000"
+      ],
+      "gate_readback_mismatch": true,
+      "gpio_after": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      },
+      "gpio_before": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      },
+      "last_raw_words": [
+        "00000000",
+        "00000000"
+      ],
+      "pico_gp10_baseline": 0,
+      "rate_mhz": 150,
+      "status": {
+        "duration_us": 6990,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 150,
+        "received": 65532,
+        "samples": 1048512,
+        "state": "complete",
+        "transitions": 0,
+        "words": 65532
+      }
+    },
+    {
+      "arm_reply": {
+        "duration_us": 13981,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 75,
+        "received": 23,
+        "samples": 0,
+        "state": "capturing",
+        "transitions": 0,
+        "words": 65536
+      },
+      "board_a_reported_pa9": 1,
+      "configured_grid_ns": 13.333333333333334,
+      "duration_us": 13981,
+      "expected_words": 65536,
+      "first_edges": {
+        "edges": [],
+        "next": 0,
+        "offset": 0,
+        "ok": true,
+        "total": 0,
+        "truncated": 0
+      },
+      "first_raw_words": [
+        "00000000",
+        "00000000"
+      ],
+      "gate_readback_mismatch": true,
+      "gpio_after": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      },
+      "gpio_before": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      },
+      "last_raw_words": [
+        "00000000",
+        "00000000"
+      ],
+      "pico_gp10_baseline": 0,
+      "rate_mhz": 75,
+      "status": {
+        "duration_us": 13981,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 75,
+        "received": 65536,
+        "samples": 1048576,
+        "state": "complete",
+        "transitions": 0,
+        "words": 65536
+      }
+    }
+  ],
+  "flash_after": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "flash_before": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "hello": {
+    "a_baud": 921600,
+    "a_control": true,
+    "a_expected": "dutbus",
+    "a_identity_tokens": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+    "a_profile": "weact_stm32g474ceu6_fi_dev",
+    "a_version": 3,
+    "b_baud": 921600,
+    "b_expected": "tester",
+    "b_identity_tokens": "fw=tester ver=3 ext=weact_stm32g474ceu6_target_sim_dev profile=dual_mode acq=1",
+    "b_profile": "weact_stm32g474ceu6_target_sim_dev",
+    "boot_id": "48b68a483ab74385",
+    "firmware": "pico_v61",
+    "lease_ms": 5000,
+    "max_payload": 2048,
+    "measurement_only": false,
+    "ok": true,
+    "protocol": 1,
+    "queue_capacity": 32,
+    "session_limit": 128,
+    "timestamp_kind": "pico_line_processing_us",
+    "version": 61
+  },
+  "opened": {
+    "device": "A",
+    "ok": true,
+    "pico_us": 72807995,
+    "queue_dropped": 0,
+    "uart_crc_valid": null,
+    "uart_hex": "4f4b2066773d647574627573207665723d33206578743d77656163745f73746d333267343734636575365f66695f6465762070726f66696c653d636f6e6e65637465645f687274696d20636c6b3d4853452068636c6b3d313730303030303030207273743d535720646c6c3d3120626175643d3932313630302066696c743d300a",
+    "uart_len": 129
+  },
+  "operations": [
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "pico_gpio",
+      "params": {},
+      "response": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      }
+    },
+    {
+      "operation": "pico_observer_snapshot",
+      "params": {
+        "duration_us": 6990,
+        "rate_mhz": 150
+      },
+      "response": {
+        "duration_us": 6990,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 150,
+        "received": 62,
+        "samples": 0,
+        "state": "capturing",
+        "transitions": 0,
+        "words": 65532
+      }
+    },
+    {
+      "operation": "pico_observer_status",
+      "params": {},
+      "response": {
+        "duration_us": 6990,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 150,
+        "received": 65532,
+        "samples": 0,
+        "state": "analyzing",
+        "transitions": 0,
+        "words": 65532
+      }
+    },
+    {
+      "operation": "pico_observer_status",
+      "params": {},
+      "response": {
+        "duration_us": 6990,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 150,
+        "received": 65532,
+        "samples": 1048512,
+        "state": "complete",
+        "transitions": 0,
+        "words": 65532
+      }
+    },
+    {
+      "operation": "pico_observer_raw",
+      "params": {
+        "count": 2,
+        "offset": 0
+      },
+      "response": {
+        "next": 2,
+        "offset": 0,
+        "ok": true,
+        "words": [
+          "00000000",
+          "00000000"
+        ]
+      }
+    },
+    {
+      "operation": "pico_observer_raw",
+      "params": {
+        "count": 2,
+        "offset": 65530
+      },
+      "response": {
+        "next": 65532,
+        "offset": 65530,
+        "ok": true,
+        "words": [
+          "00000000",
+          "00000000"
+        ]
+      }
+    },
+    {
+      "operation": "pico_observer_edges",
+      "params": {
+        "count": 8,
+        "offset": 0
+      },
+      "response": {
+        "edges": [],
+        "next": 0,
+        "offset": 0,
+        "ok": true,
+        "total": 0,
+        "truncated": 0
+      }
+    },
+    {
+      "operation": "pico_gpio",
+      "params": {},
+      "response": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "pico_gpio",
+      "params": {},
+      "response": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      }
+    },
+    {
+      "operation": "pico_observer_snapshot",
+      "params": {
+        "duration_us": 13981,
+        "rate_mhz": 75
+      },
+      "response": {
+        "duration_us": 13981,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 75,
+        "received": 23,
+        "samples": 0,
+        "state": "capturing",
+        "transitions": 0,
+        "words": 65536
+      }
+    },
+    {
+      "operation": "pico_observer_status",
+      "params": {},
+      "response": {
+        "duration_us": 13981,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 75,
+        "received": 65536,
+        "samples": 0,
+        "state": "analyzing",
+        "transitions": 0,
+        "words": 65536
+      }
+    },
+    {
+      "operation": "pico_observer_status",
+      "params": {},
+      "response": {
+        "duration_us": 13981,
+        "edge_trunc": 0,
+        "error": 0,
+        "first_gate": -1,
+        "first_line": -1,
+        "gate_edges": 0,
+        "line_edges": 0,
+        "ok": true,
+        "rate_mhz": 75,
+        "received": 65536,
+        "samples": 1048576,
+        "state": "complete",
+        "transitions": 0,
+        "words": 65536
+      }
+    },
+    {
+      "operation": "pico_observer_raw",
+      "params": {
+        "count": 2,
+        "offset": 0
+      },
+      "response": {
+        "next": 2,
+        "offset": 0,
+        "ok": true,
+        "words": [
+          "00000000",
+          "00000000"
+        ]
+      }
+    },
+    {
+      "operation": "pico_observer_raw",
+      "params": {
+        "count": 2,
+        "offset": 65534
+      },
+      "response": {
+        "next": 65536,
+        "offset": 65534,
+        "ok": true,
+        "words": [
+          "00000000",
+          "00000000"
+        ]
+      }
+    },
+    {
+      "operation": "pico_observer_edges",
+      "params": {
+        "count": 8,
+        "offset": 0
+      },
+      "response": {
+        "edges": [],
+        "next": 0,
+        "offset": 0,
+        "ok": true,
+        "total": 0,
+        "truncated": 0
+      }
+    },
+    {
+      "operation": "pico_gpio",
+      "params": {},
+      "response": {
+        "hb_edges": 0,
+        "hb_first_ms": -1,
+        "line_edges": 0,
+        "ok": true,
+        "pa9": 0,
+        "pa9_falls": 0,
+        "scl": 0,
+        "sda": 0
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    }
+  ],
+  "passed": true,
+  "pico_usb": {
+    "pid": 10,
+    "port": "/dev/cu.usbmodem12401",
+    "serial": "B182FB16D12053F4",
+    "vid": 11914
+  },
+  "safe_after": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "safe_before": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "time_utc": "2026-12-12T17:12:24.648848+00:00",
+  "trigger_to_line_latency_ns": null
+}

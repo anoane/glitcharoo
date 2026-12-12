@@ -40,6 +40,7 @@ static void test_exact_periods(void)
     assert(fi_hrtim_period_sequence_prepare(&sequence, &plan) == 1);
     assert(fi_hrtim_period_dma_compile(&dma, &sequence) == 1);
     assert(dma.state == FI_HRTIM_DMA_READY);
+    assert(dma.generation != 0u);
     assert(dma.first_compare == sequence.step_compares[0]);
     assert(dma.transfer_count == 9u);
     assert(dma.final_period == 8u);
@@ -71,6 +72,7 @@ static void test_short_and_limit(void)
     assert(fi_hrtim_period_sequence_prepare(&sequence, &plan) == 1);
     assert(fi_hrtim_period_dma_compile(&dma, &sequence) == 1);
     assert(dma.transfer_count == 2u);
+    assert(dma.generation != 0u);
     assert(dma.dma_compares[0] == sequence.post_compare);
     assert(dma.dma_compares[1] == sequence.post_compare);
 
@@ -79,6 +81,7 @@ static void test_short_and_limit(void)
     assert(fi_hrtim_period_sequence_prepare(&sequence, &plan) == 1);
     assert(fi_hrtim_period_dma_compile(&dma, &sequence) == 1);
     assert(dma.transfer_count == FI_HRTIM_PERIOD_DMA_MAX_PERIODS + 1u);
+    assert(dma.generation != 0u);
     assert(dma.dma_compares[FI_HRTIM_PERIOD_DMA_MAX_PERIODS - 2u] == sequence.step_compares[0]);
     assert(dma.dma_compares[FI_HRTIM_PERIOD_DMA_MAX_PERIODS - 1u] == sequence.post_compare);
     assert(dma.dma_compares[FI_HRTIM_PERIOD_DMA_MAX_PERIODS] == sequence.post_compare);
@@ -88,6 +91,7 @@ static void test_short_and_limit(void)
     assert(fi_hrtim_period_sequence_prepare(&sequence, &plan) == 1);
     assert(fi_hrtim_period_dma_compile(&dma, &sequence) == 0);
     assert(dma.state == FI_HRTIM_DMA_EMPTY);
+    assert(dma.generation == 0u);
 }
 
 static void test_refusals(void)

@@ -83,6 +83,17 @@ static void wraps_and_microseconds(void)
     assert(fi_pmbus_board_a_clock_sample(&clock, &sample) == FI_PMBUS_BOARD_A_CLOCK_OK);
     assert(sample.ticks == fake.ticks);
     assert(sample.now_us == fake.base_ms * 1000u + 20u);
+    fake.ticks = ((uint64_t)FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS) * 23999u + 169u;
+    assert(fi_pmbus_board_a_clock_sample(&clock, &sample) == FI_PMBUS_BOARD_A_CLOCK_OK);
+    assert(sample.ticks == fake.ticks);
+    fake.ticks = ((uint64_t)FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS) * 24000u;
+    assert(fi_pmbus_board_a_clock_sample(&clock, &sample) == FI_PMBUS_BOARD_A_CLOCK_OK);
+    assert(sample.ticks == fake.ticks);
+    assert(sample.now_us == fake.base_ms * 1000u + 24000000u);
+    fake.ticks = ((uint64_t)FI_PMBUS_BOARD_A_CLOCK_TICKS_PER_MS) * 24001u;
+    assert(fi_pmbus_board_a_clock_sample(&clock, &sample) == FI_PMBUS_BOARD_A_CLOCK_OK);
+    assert(sample.ticks == fake.ticks);
+    assert(sample.now_us == fake.base_ms * 1000u + 24001000u);
     fake.ticks = ((uint64_t)1u << 32u) + 170u * 10u;
     assert(fi_pmbus_board_a_clock_sample(&clock, &sample) == FI_PMBUS_BOARD_A_CLOCK_OK);
     assert(sample.ticks == fake.ticks);

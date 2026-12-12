@@ -29,8 +29,9 @@ enum fi_pmbus_tick_runtime_result
     FI_PMBUS_TICK_RUNTIME_PLAN = 3
 };
 
-/* This is a source-only binder of the microsecond PMBus safety executor to
-   fine tick coordinates. It does not configure an STM32 timer or prove I2C
+/* This is a binder of the microsecond PMBus safety executor to fine tick
+   coordinates. It is linked but no installed command can actuate the bus.
+   It does not configure an STM32 timer or prove I2C
    START-edge latency. One shared fine offset shifts every write and the
    controlled trigger equally; pulse widths and gaps remain whole us.
 

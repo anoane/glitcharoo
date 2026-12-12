@@ -152,17 +152,42 @@ rejected by this bridge. Staging requires a verified, fresh, disarmed Board A
 
 | USB request JSON | Board A UART command | Guard and meaning |
 |---|---|---|
-| `{"op":"a_period_status"}` | `FI_PERIOD?` | Confirms `mode=hrtim_dma_unwired_dev`, `run_available=0`, active/ready flags, step and period counts, and output state. |
+| `{"op":"a_period_status"}` | `FI_PERIOD?` | Confirms `mode=hrtim_dma_unwired_dev`, `run_available=0`, active/ready flags, step and period counts, `prepare_cycles`, and output state. |
 | `{"op":"a_period_begin","background_code":2048,"post_code":2048,"lease_periods":22,"step_count":2,"minimum_code":1000,"maximum_code":3000}` | `FI_PERIOD_BEGIN 2048 2048 22 2 1000 3000` | Code fields 1–4094; post must equal background; minimum ≤ both codes ≤ maximum; lease 3–1026 carrier periods; steps 1–32. Clears earlier staging. |
 | `{"op":"a_period_step","index":0,"start_period":0,"end_period":10,"duty_code":2048}` | `FI_PERIOD_STEP 0 0 10 2048` | Indices must be consecutive from zero; intervals contiguous, increasing, and end by period 1024. Code stays in the admitted range. The last end needs at least two tail periods and `end_period × carrier_period ≤ 43,520,000` HRTIM counts. |
-| `{"op":"a_period_commit"}` | `FI_PERIOD_COMMIT` | Requires all declared steps and exact `ready=1 periods=<final> transfer=<final+1>` reply. Compiles a finite comparison sequence without enabling output. |
+| `{"op":"a_period_commit"}` | `FI_PERIOD_COMMIT` | Requires all declared steps and exact `ready=1 periods=<final> transfer=<final+1> prepare_cycles=<cycles>` reply. The DWT count covers COMMIT preparation, not trigger latency. Compiles a finite comparison sequence without enabling output. |
 | `{"op":"a_pmbus_status"}` | `FI_PMBUS?` | Confirms unwired preview, no target profile, closed bus, and 170 MHz clock. |
 | `{"op":"a_pmbus_dry_run"}` | `FI_PMBUS_DRYRUN` | Checks the synthetic PMBus plan and fail-closed Board A port while disarmed. It neither opens I²C1 nor drives PA15/PB7. |
+| `{"op":"a_timing_status"}` | `CNT?` | Reads Board A's uptime, maximum foreground-loop time, maximum command time, and maximum SysTick time. These are execution counters, not electrical trigger-to-LINE latency. |
 
 The period planner uses 12-bit duty codes and the configured HRTIM carrier,
 not rail millivolts. These commands do not verify electrical phase, LINE
 voltage, a regulator response, or PMBus timing. Physical DMA output remains
 gated until independent waveform timing is measured.
+
+### Passive PIO observer
+
+The development Pico 2 profile samples the existing input-only GP10 (Board A
+PA9 gate) and GP11 (LINE) leads. A capture waits for PA9 high then falling;
+its first sample is the falling-gate origin. It uses a 256 KiB PIO/DMA buffer
+and releases resources on a 5 s arm timeout or a bounded capture timeout.
+Only a completed capture permits raw or transition pages. See the
+[observer contract](PIO_OBSERVER.md) for sample ordering, bounds, and limits.
+An immediate snapshot uses the same input-only path without a GP10 trigger;
+its first sample has no external trigger timestamp.
+
+| USB request JSON | Meaning |
+|---|---|
+| `{"op":"pico_observer_arm","rate_mhz":150,"duration_us":6990}` | Arm a 150 MHz (6.667 ns grid) capture for 1–6990 µs, or use 75 MHz (13.333 ns grid) for 1–13981 µs. Does not drive the leads. |
+| `{"op":"pico_observer_snapshot","rate_mhz":150,"duration_us":6990}` | Start the same bounded input-only capture immediately, including when GP10 reads low. |
+| `{"op":"pico_observer_status"}` | Report idle, armed, capturing, analyzing, complete, timeout, error, or canceled; completed summary includes digital transition counts, first observed edges, and `edge_trunc`. Analysis runs in bounded chunks while USB/UART service continues. |
+| `{"op":"pico_observer_cancel"}` | Stop and release the capture hardware. |
+| `{"op":"pico_observer_raw","offset":0,"count":16}` | Read 1–16 packed 32-bit words from a completed capture; each holds 16 paired samples. |
+| `{"op":"pico_observer_edges","offset":0,"count":8}` | Read 1–8 indexed transitions with sample index and new two-bit level. The index retains the first 16,384 transitions; `truncated=1` means later transitions require raw-word decoding. |
+
+The sample grid is configured from the Pico clock; it is not an electrical
+calibration or a target-rail voltage measurement. An idle Board A with no PA9
+fall should produce a timeout and no captured waveform.
 
 ### Microsecond campaign development bridge
 

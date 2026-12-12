@@ -28,12 +28,15 @@ struct fi_hrtim_period_dma
     uint32_t final_period;
     uint32_t post_compare;
     uint32_t carrier_period;
+    /* Changes on every successful compile, including a recompile in place.
+     * Zero means no compiled plan is available for hardware preparation. */
+    uint32_t generation;
     enum fi_hrtim_period_dma_state state;
 };
 
 /* Zero-initialize the object before its first compile. The first compare
- * applies to period 0. DMA item i preloads period i+1 at
- * the update event beginning period i. The two final items are the post code
+ * applies to period 0. DMA item i preloads period i+1 at the CMP2 event
+ * during period i. The two final items are the post code
  * for periods final_period and final_period+1. A normal-mode DMA TC can then
  * disable the output after the final programmed period has ended. The exact
  * peripheral event ordering still requires a physical timing qualification. */

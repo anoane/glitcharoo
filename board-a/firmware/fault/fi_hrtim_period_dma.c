@@ -12,6 +12,8 @@
 _Static_assert(FI_HRTIM_PERIOD_DMA_MAX_PERIODS + 1u <= 65535u, "DMA transfer count exceeds CNDTR");
 #endif
 
+static uint32_t fi_hrtim_period_dma_next_generation;
+
 int fi_hrtim_period_dma_compile(struct fi_hrtim_period_dma *dma,
                                 const struct fi_hrtim_period_sequence *sequence)
 {
@@ -28,6 +30,7 @@ int fi_hrtim_period_dma_compile(struct fi_hrtim_period_dma *dma,
         return 0;
     }
     dma->state = FI_HRTIM_DMA_EMPTY;
+    dma->generation = 0u;
     plan = &sequence->plan;
     if ((plan->step_count == 0u) || (plan->step_count > FI_HRTIM_PERIOD_SEQUENCE_MAX_STEPS) ||
         (plan->carrier_period < FI_HRTIM_PERIOD_SEQUENCE_MIN_PER) ||
@@ -79,6 +82,12 @@ int fi_hrtim_period_dma_compile(struct fi_hrtim_period_dma *dma,
     dma->final_period = final_period;
     dma->post_compare = sequence->post_compare;
     dma->carrier_period = plan->carrier_period;
+    if (fi_hrtim_period_dma_next_generation == UINT32_MAX)
+    {
+        return 0;
+    }
+    fi_hrtim_period_dma_next_generation++;
+    dma->generation = fi_hrtim_period_dma_next_generation;
     dma->state = FI_HRTIM_DMA_READY;
     return 1;
 }

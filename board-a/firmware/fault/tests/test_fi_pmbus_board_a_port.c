@@ -1,5 +1,6 @@
 #include "fi_pmbus_board_a_port.h"
 #include "fi_pmbus_tick_runtime.h"
+#include "fi_pmbus.h"
 
 #include <assert.h>
 #include <stdint.h>
@@ -46,12 +47,13 @@ enum fi_i2c1_status fi_stm32_i2c1_read_register(struct fi_i2c1_bus *bus,
                                                 uint8_t *bytes, uint32_t length)
 {
     struct fake_target *target;
+    uint8_t pec_input[5];
 
     target = target_owner;
     assert(bus != NULL && bus->active != 0u);
     assert(register_target->address_7bit == 0x25u);
     assert(register_target->command == FI_MP2888B_VOUT_COMMAND);
-    assert(length == 2u);
+    assert((length == 2u) || (length == 3u));
     target->reads++;
     target->ticks += 170u * 5u;
     if (target->nack_read != 0u)
@@ -60,6 +62,15 @@ enum fi_i2c1_status fi_stm32_i2c1_read_register(struct fi_i2c1_bus *bus,
     }
     bytes[0] = (uint8_t)(target->code & 0xFFu);
     bytes[1] = (uint8_t)(target->code >> 8u);
+    if (length == 3u)
+    {
+        pec_input[0] = (uint8_t)(register_target->address_7bit << 1u);
+        pec_input[1] = register_target->command;
+        pec_input[2] = (uint8_t)((((uint32_t)register_target->address_7bit) << 1u) | 1u);
+        pec_input[3] = bytes[0];
+        pec_input[4] = bytes[1];
+        bytes[2] = fi_pmbus_pec(pec_input, 5u);
+    }
     return FI_I2C1_OK;
 }
 
@@ -67,12 +78,21 @@ enum fi_i2c1_status fi_stm32_i2c1_write(struct fi_i2c1_bus *bus, uint8_t address
                                         const uint8_t *bytes, uint32_t length)
 {
     struct fake_target *target;
+    uint8_t pec_input[4];
 
     target = target_owner;
     assert(bus != NULL && bus->active != 0u);
     assert(address_7bit == 0x25u);
     assert(bytes[0] == FI_MP2888B_VOUT_COMMAND);
-    assert(length == 3u);
+    assert((length == 3u) || (length == 4u));
+    if (length == 4u)
+    {
+        pec_input[0] = (uint8_t)(address_7bit << 1u);
+        pec_input[1] = bytes[0];
+        pec_input[2] = bytes[1];
+        pec_input[3] = bytes[2];
+        assert(bytes[3] == fi_pmbus_pec(pec_input, 4u));
+    }
     target->writes++;
     target->ticks += 170u * 10u;
     target->code = (uint16_t)(((uint16_t)bytes[2] << 8u) | bytes[1]);
@@ -268,6 +288,49 @@ static void uncertain_write_still_allows_nominal_restore(void)
     assert(io.write(io.context, 0x25u, nominal, length) == FI_PMBUS_US_BUS_OK);
 }
 
+static void prepared_pec_frames_and_second_code(void)
+{
+    struct fake_target target;
+    struct fi_i2c1_bus bus;
+    struct fi_pmbus_board_a_clock clock;
+    struct fi_pmbus_board_a_clock_source source;
+    struct fi_pmbus_board_a_port port;
+    struct fi_pmbus_us_profile profile;
+    struct fi_pmbus_us_train train;
+    struct fi_pmbus_us_plan plan;
+    struct fi_pmbus_us_io io;
+    struct fi_pmbus_board_a_target_qualification qualification;
+    uint8_t frame[4];
+    uint32_t length;
+
+    fixture(&target, &bus, &clock, &source, &port, &profile, &train, &plan);
+    profile.vid.use_pec = 1u;
+    train.v_restore_mv = 550u;
+    (void)memset(&plan, 0, sizeof(plan));
+    assert(fi_pmbus_board_a_dry_run(&plan, &profile, &train) == FI_PMBUS_US_PLAN_OK);
+    qualification = qualified_target();
+    bus.active = 1u;
+    assert(fi_pmbus_board_a_port_prepare(&port, &bus, &clock, &plan, &qualification) ==
+           FI_PMBUS_BOARD_A_PORT_OK);
+    assert(port.approved_count == 2u);
+    assert(port.command_length == 4u);
+    assert(port.maximum_step_codes == 16u);
+    assert(fi_pmbus_board_a_port_probe_nominal(&port) == FI_PMBUS_BOARD_A_PORT_OK);
+    assert(fi_pmbus_board_a_port_bind_io(&port, &io, NULL, NULL) == FI_PMBUS_BOARD_A_PORT_OK);
+    assert(fi_mp2888b_vid_write_command(&profile.vid, 80u, frame, &length) == FI_MP2888B_VID_OK);
+    assert(length == 4u);
+    frame[3] ^= 1u;
+    assert(io.write(io.context, 0x25u, frame, length) == FI_PMBUS_US_BUS_FAULT);
+    assert(target.writes == 0u);
+    frame[3] ^= 1u;
+    assert(io.write(io.context, 0x25u, frame, length) == FI_PMBUS_US_BUS_OK);
+    assert(fi_mp2888b_vid_write_command(&profile.vid, 88u, frame, &length) == FI_MP2888B_VID_OK);
+    assert(io.write(io.context, 0x25u, frame, length) == FI_PMBUS_US_BUS_OK);
+    assert(fi_mp2888b_vid_write_command(&profile.vid, 96u, frame, &length) == FI_MP2888B_VID_OK);
+    assert(io.write(io.context, 0x25u, frame, length) == FI_PMBUS_US_BUS_OK);
+    assert(target.writes == 3u && target.code == 96u);
+}
+
 static void complete_tick_executor_path(void)
 {
     struct fake_target target;
@@ -328,6 +391,7 @@ int main(void)
     targetless_refuses();
     probe_and_allowlisted_frames();
     uncertain_write_still_allows_nominal_restore();
+    prepared_pec_frames_and_second_code();
     complete_tick_executor_path();
     (void)puts("fi_pmbus_board_a_port tests passed");
     return 0;
