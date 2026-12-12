@@ -1,4 +1,4 @@
-# MP2888B GA100-style PMBus microsecond port · source only
+# MP2888B GA100-style PMBus microsecond port · installed preview
 
 `fi_pmbus_us.[ch]` compiles a bounded voltage-command train and executes its
 **VOUT_COMMAND** writes through caller-supplied clock, bus and controlled-trigger
@@ -11,22 +11,29 @@ target voltage bounds, accepted step, bus timing and rail lag still come from
 an explicit target profile. No Pico GPIO setup, regulator unlock/mode writes,
 GPU fuse control, PCIe control or hardcoded target voltage is copied here.
 
-This module is **not linked into the installed Board A application**. There
-is no verified PMBus cable to a target, no measured Board A I²C1 transaction
-duration, no regulator-specific approved mode-register table, and no
-independent target-rail trace. It does not claim that a 198 µs dip or any
-other microsecond rail waveform is achievable. The existing PA15/PB7 I²C1
-transport is a separate source-only component; its configured bus speed,
-rise time, target response and callback overhead must be measured before
-`write_worst_us` and `read_worst_us` can be set for a physical run.
-There is **no installed Board A PMBus loop**. The separate older
-`fi_pmbus_runtime` uses a 1–50 ms foreground poll gap; that source-only
-legacy adapter does not constrain this microsecond core. The
-[PMBus timing note](../../../docs/PMBUS_TIMING.md) gives the I²C wire-time
-floor and explains why HRTIM's 184 ps PWM edge increment does not apply to
-PMBus transfers. A separate [source-only tick-phase wrapper](PMBUS_TICK_PORT.md)
-can shift the whole command schedule on a 170 MHz grid; this core's width and
-gap fields remain whole microseconds.
+The [installed combined Board A image](../../../qualification/development-20261212/board-a-live-port-gated.bin)
+links this executor, the 170 MHz DWT/SysTick clock, the fail-closed
+[Board A port](PMBUS_BOARD_A_PORT.md), the tick-phase runtime and the PA15/PB7
+I²C1 source. Linking does not open I²C1. `FI_PMBUS?` reports
+`target_profile=0 bus_open=0 run_available=0`; `FI_PMBUS_DRYRUN` compiles a
+synthetic, targetless plan, and `FI_PMBUS_RUN` returns
+`FI_PMBUS_NO_TARGET_PROFILE`. The [Python 3.9](../../../qualification/development-20261212/physical-live-port-preview-only.json)
+and [Python 3.15](../../../qualification/development-20261212/physical-live-port-preview-only-py315.json)
+no-output checks saw three synthetic events, a closed bus, safe Board A
+status and no flash-journal change. There was no PMBus wire transaction.
+
+There is no verified PMBus cable to a target, measured Board A I²C1
+transaction duration, regulator-specific approved mode-register table, or
+independent target-rail trace. A requested 198 µs dip is not a measured rail
+waveform. The PA15/PB7 transport's configured bus speed, rise time, target
+response and callback overhead must be measured before `write_worst_us` and
+`read_worst_us` can be set for physical use. The separate older
+`fi_pmbus_runtime` uses a 1–50 ms foreground poll gap; that unlinked legacy
+adapter does not constrain this microsecond core. The [PMBus timing note](../../../docs/PMBUS_TIMING.md)
+gives the I²C wire-time floor and explains why HRTIM's 184 ps PWM edge
+increment does not apply to PMBus transfers. The linked
+[tick-phase wrapper](PMBUS_TICK_PORT.md) can shift a planned schedule on a
+170 MHz grid; width and gap fields remain whole microseconds.
 
 ## Units and bounds
 
@@ -85,10 +92,12 @@ attempt. A regulator's own readback does not establish physical rail voltage.
 `fi_pmbus_us_executor` is a public mutable C struct. After `prepare`, the
 caller must not modify its copied plan, profile, callbacks, counters or phase;
 a live binding needs exclusive ownership of the prepared fields and validation
-of every callback and return value. The object contains up to
-128 events and occupies several KiB. A Board A application must allocate it
-statically and measure ARM RAM and stack headroom; it must not create it as a
-local RUN stack object.
+of every callback and return value. The object contains up to 128 events and
+occupies several KiB. The installed Board A preview allocates its plan
+statically in CCM. Its link map places 28,616 bytes in CCM and leaves 17,608
+bytes of ordinary SRAM below the stack top, 11,464 bytes beyond the 6,144-byte
+linker reserve. Physical RUN still needs its own active-stack and bus-timing
+measurement; it must not create this object as a local RUN stack object.
 
 The native fake-bus test covers plan bounds, controlled and observed triggers,
 normal command readback, ambiguous accepted-write NACK, verified restore,

@@ -5,10 +5,13 @@ The [bench inventory](../../README.md#hardware-and-instruments) places the
 on breadboard 1. This RP2350 C firmware targets SDK board `pico2` and uses Pico SDK
 2.3.1 and TinyUSB. Earlier collector profiles remain documented below.
 
-The current installed [303,616-byte shape-grid bridge UF2](../../qualification/development-20261212/pico2-shape-grid-source-candidate.uf2)
-has SHA-256 `0a1c23f3e71304ab34b78b0ad20fcedbbbb32d463d3141dac58dd995fd52c5f1`.
-It was verified on the identified RP2350 A2 chip and passed six no-output
-Board A shape-grid COMMIT cases. The earlier
+The current installed [309,760-byte shape-preserving period/PMBus preview UF2](../../qualification/development-20261212/pico2-period-pmbus-preview-candidate.uf2)
+has SHA-256 `b6c9039cc15a315902a96c0ff7bfcb05ca247d66c1f05686358a63ded227c041`.
+It was `picotool` verified on the identified RP2350 A2 chip. Paired with the
+installed Board A live-port image, it passed [two no-output period-plan COMMITs and a synthetic PMBus dry run](../../qualification/development-20261212/physical-live-port-preview-only.json)
+under Python 3.9 and 3.15 and a [four-candidate RAM shape-grid COMMIT](../../qualification/development-20261212/physical-shape-grid-after-live-port.json).
+The preceding [303,616-byte shape-grid bridge](../../qualification/development-20261212/pico2-shape-grid-source-candidate.uf2)
+passed six no-output COMMIT cases on the preceding Board A image. The earlier
 [270,848-byte WATCH bridge](../../qualification/development-20261212/pico2-watch-line-candidate.uf2)
 had SHA-256 `96e7a53780a9284b6ab91425a52dcf5d3c628ccb458838f25aaeee3ea3d1f2a0`.
 With older bridge/application images, the 16-step high-only and post-action
@@ -56,6 +59,8 @@ The collector does not provide generic UART forwarding. The optional `connected-
 
 The WeAct development profile advertises `a_profile=weact_stm32g474ceu6_fi_dev` in `hello`. It rejects the historical V7.8 Board A identity and keeps the V7.8 build selector unchanged. Build it with `PICO_SDK_PATH` and `PICO_TOOLCHAIN_PATH` set, then run `sh build.sh /tmp/pico-weact-fi-dev-build weact-fi-dev-dual`. `test_native_fi_dev.sh` exercises the identity gate and inherited bridge command set under address and undefined-behavior sanitizers. The current Board B target simulator was installed and checked by its resident loader; see the [development evidence](../../qualification/development-20261212/). The earlier Pico rule bridge was [pico-node-kind-reviewed.uf2](../../qualification/development-20261212/pico-node-kind-reviewed.uf2); the current reviewed UF2 is linked above.
 
+The development profile also has typed, no-output `a_period_status`, `a_period_begin`, `a_period_step`, `a_period_commit`, `a_pmbus_status`, and `a_pmbus_dry_run` operations. They stage a finite HRTIM DMA comparison sequence and check a synthetic PMBus plan and fail-closed port. Pico exposes no period DMA RUN or PMBus transaction operation; the installed Board A build advertises `run_available=0`. The current UF2 and its no-output physical checks are linked above. See [the exact request bounds](PROTOCOL.md#period-dma-and-pmbus-preview-bridge).
+
 This profile adds typed A requests. `clone_sweep_predicate_mode` takes `mode` (`inside`, `outside`, `at_least`, `at_most`), `sense_min_mv` and `sense_max_mv` from 0 to 6600 with minimum at most maximum, and `cooldown_ms` from 10 to 5000. `a_campaign_axis` also accepts `lease_ms` as a sweep field; Pico admits 0–4000 ms inputs and Board A validates each candidate against its 100–4000 ms lease limit. `a_campaign_trigger_pwm_pattern` takes `steps` from 1 to 16 in the current source and `timeout_ms` from 1 to 5000. The current bridge passed a 16-step high-only physical match with independent Board B LINE capture; varied period bounds at 16 steps remain untested. Pico verifies Board A’s returned `trig_steps` count before accepting step edits. After its accepted reply, `a_campaign_trigger_pwm_step` takes an `index` smaller than the selected step count and a `minimum_ticks`/`maximum_ticks` range from 1 to 2046 with minimum at most maximum. `a_campaign_trigger_pwm_period_step` takes an accepted high-time step's `index`, `minimum_period_ticks` and `maximum_period_ticks` from 8 to 2046 with minimum at most maximum and high-time minimum below period maximum. The period-step reply must confirm the new `trig_period_steps` count. `a_campaign_trigger_pwm_step_readback` queries one configured step and verifies Board A's index and all four high-time/period bounds against Pico's saved values. A high-time-only step must report period bounds `0`/`0`. Before `a_campaign_run_unwired`, every configured step must pass this readback; a successful step overwrite clears its earlier verification. A fresh campaign plan or pattern resets all step verification. These requests retain the existing disarmed status and exact Board A reply checks. A rejected A readback in this development profile includes the full offending UART line as hex and the pending command kind in the error packet.
 
 The rule bridge adds `a_campaign_rule_begin` (`nodes` 1–32, `stages` 1–8, `timeout_ms` 1–5000), indexed `a_campaign_rule_node` and `a_campaign_rule_stage`, matching indexed readbacks, and `a_campaign_rule_readback`. It keeps exact expected values for every node and stage. The node query uses `node_kind` so the response's `kind=OK` remains unique. The final summary must match counts, masks, timeout and a canonical full 32-bit FNV-1a hash before RUN; an accepted overwrite clears the affected verification and summary. The connected rule mode uses 1 ms observations and admits PWM, SENSE, elapsed, Boolean, SENSE rise/fall, and `EVENT_MASK` node kinds. Connected event bits represent PA10 interlock high, COMP2 high on PWM-IN, and TIM4 counter change; the TIM4 bit physically matched on the archived rule/ADC image. Native tests and physical positive/reject mixed-rule cases passed on the installed bridge.
@@ -74,7 +79,7 @@ The optional dual profile also allows typed Board B GPU/DAC source commands and 
 
 The dual Pico allowlist includes bounded, typed Board B `ADC`, `SCOPE`/`SDUMP`, `MET`, `CAP`, `DLY`/`DUMP`, and health queries. The development profile also admits `v2_watch_line_start`, `v2_watch_line_finish` and `v2_watch_line_stop` while Board B sources PWM-IN, after either a fresh safe Board A status or a verified RAM campaign in state 2. WATCH is bounded by the Pico deadline and Board B source lease; a valid finish yields a trigger-centered 2,048-pair snapshot for typed `DUMP` reads. The [passing physical run](../../qualification/development-20261212/physical-ram-mixed-rule-match-watch.json) captured 1,153 raw LINE pairs with zero reported loss and retained one 273-tick handoff period; it did not measure a target rail or common electrical trigger-to-output latency. Full request bounds and error cleanup are in [PROTOCOL.md](PROTOCOL.md). Board B's other `WATCH` sources, `GL`, `LAT`, `SWEEP`, `LOG`, register writes, and reset commands remain outside the typed allowlist. Connected Board A retains V2 diagnostics in firmware, but the dual Pico does not expose them. The V2 ASCII host suite therefore does not run unchanged through this profile.
 
-The current source also has a typed bridge for the optional Board A TIM3 microsecond development image: `a_us_status`, `a_us_run_unwired`, and `a_us_cancel`. A finite run requires a live Board B LINE WATCH and source lease, fresh safe Board A status, explicit unwired acknowledgment, and a 100–1,000 ms Board A output lease. The [targetless three-pulse runner](../../qualification/development-20261212/physical-us-three-pulse.py) captures the full 2,048-pair WATCH snapshot after Board B is returned to passive. WATCH first sees Board A take over LINE at its baseline duty; the later three duty pulses are analyzed separately. The bridge sends paired A/B stop requests on active-shot transport failures, with each board's independent lease as the fallback. See [the exact command schema and limits](PROTOCOL.md#optional-targetless-tim3-microsecond-bridge). The [candidate UF2](../../qualification/development-20261212/pico2-us-watch-candidate.uf2) is 277,504 bytes, SHA-256 `e44256e9758635c6140021a1a07b5c7ce0d64a85dedbd9f040a721d447356494`. It remains a development candidate until installed and physically qualified.
+The current source also has a typed bridge for the optional Board A TIM3 microsecond development image: `a_us_status`, `a_us_run_unwired`, and `a_us_cancel`. A finite run requires a live Board B LINE WATCH and source lease, fresh safe Board A status, explicit unwired acknowledgment, and a 100–1,000 ms Board A output lease. The [targetless three-pulse runner](../../qualification/development-20261212/physical-us-three-pulse.py) captures the full 2,048-pair WATCH snapshot after Board B is returned to passive. WATCH first sees Board A take over LINE at its baseline duty; the later three duty pulses are analyzed separately. The bridge sends paired A/B stop requests on active-shot transport failures, with each board's independent lease as the fallback. See [the exact command schema and limits](PROTOCOL.md#optional-targetless-tim3-microsecond-bridge). The earlier [277,504-byte UF2](../../qualification/development-20261212/pico2-us-watch-candidate.uf2), SHA-256 `e44256e9758635c6140021a1a07b5c7ce0d64a85dedbd9f040a721d447356494`, belongs to the historical WATCH checkpoint; the current installed image is identified at the top of this README.
 
 The development profile adds `target_sim_config` with period bounds 8–4095 TIM2 ticks, high-time bounds 1–2046 ticks, match/release periods 1–1024, success attempt 1–64 and baseline/response 0–3300 mV. `target_sim_run` has a 100–30000 ms nonrenewing lease; `target_sim_status`, `target_sim_attempt` and `target_sim_stop` read its state, completed matched-window TIM2 measurements, and stop it. Target simulation requires the new B identity and a passive B status, and RUN also requires a fresh safe A status.
 
@@ -89,30 +94,32 @@ fields; `a_campaign_us_axis_readback` confirms each configured axis by index.
 The bridge requires exact Board A plan and axis replies, a configured RULE
 trigger, a SENSE based response rule, and complete readbacks before RAM commit
 or run. A plan or offset change invalidates the previous commit. The
-[pinned candidate UF2](../../qualification/development-20261212/pico2-us-campaign-bridge-candidate.uf2)
-is the currently installed Pico development image. See
+[earlier candidate UF2](../../qualification/development-20261212/pico2-us-campaign-bridge-candidate.uf2)
+was installed during the earlier microsecond-campaign checkpoint. See
 [the command schema](PROTOCOL.md#microsecond-campaign-development-bridge).
 
 ### Optional shaped campaign bridge
 
-The opt-in `PICO_WEACT_FI_SHAPE_DEV=ON` build adds typed staging, compilation,
+The `PICO_WEACT_FI_SHAPE_DEV=ON` build adds typed staging, compilation,
 readback, and all 16 sweep fields for Board A's rectangle, ramp, triangle,
 and piecewise microsecond duty shapes, including dormant anchor slots and
-exact committed-grid readback. It requires the source-only matching Board A
-`BOARD_A_FI_SHAPE_DEV=1` firmware. It is not part of the installed Pico image,
-whose pinned UF2 SHA-256 is
-`f278c4041fc6743697d74042dbbd0ba725d8568b4ca7994a2c4f620ab32659c3`.
+exact committed-grid readback. It requires a matching Board A image built with
+`BOARD_A_FI_SHAPE_DEV=1`; the current combined Board A image has this option.
+The option is enabled in the installed Pico image and passed the four-candidate
+no-output RAM grid COMMIT linked above.
 Only the selected development A profile accepts the option. The bridge keeps
 the existing exact identity, safe-status, RULE, SENSE-response, RAM campaign,
 and readback guards. The [protocol section](PROTOCOL.md#optional-shaped-microsecond-campaign-bridge)
 defines every request and bound. Native sanitizer tests are in
-`test_native_shape_dev.sh`; the [archived source-only shape-grid UF2 and build evidence](../../qualification/development-20261212/pico2-shape-grid-source-candidate.md)
-have no physical qualification.
+`test_native_shape_dev.sh`; the [archived earlier shape-grid UF2 and build evidence](../../qualification/development-20261212/pico2-shape-grid-source-candidate.md)
+belong to the preceding checkpoint.
 
-To build the opt-in source without installing it, configure a distinct build
+To reproduce the installed shape-enabled profile without flashing, configure a distinct build
 directory with `-DPICO_V61_A_PROFILE=weact-fi-dev-dual`
 and `-DPICO_WEACT_FI_SHAPE_DEV=ON`, then build target
 `pico_weact_stm32g474ceu6_fi_dev_dual` and run `verify_artifacts.py`.
+The convenience `build.sh` uses the shape-disabled default unless this option
+is set in its build directory; its default artifact is not the installed profile.
 
 ## Build and verification
 

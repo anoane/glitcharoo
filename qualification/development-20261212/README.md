@@ -3,18 +3,29 @@
 This directory records development images installed on the HRTIM PWM-VID
 V4.3 Board A after the separate [passive diagnostic trial](../../passive/BENCH.md).
 The operator authorized flashing all three development boards. Board A now
-runs the independently reviewed
-[100,680-byte connected shape-grid C89 image](board-a-connected-shape-grid-c89-source-only.bin),
+runs the [131,536-byte combined live-port C89 image](board-a-live-port-gated.bin),
+SHA-256 `22ebc3e56b7df4f4da2e41884039fa4130ace60895967da80c86f66027be4bc3`,
 and the identified Pico 2 W runs the
-[typed shape-grid bridge](pico2-shape-grid-source-candidate.uf2). Both passed
-exact-device programming verification. Board A's
-[final full-flash readback](board-a-shape-grid-final-validation.json) matches
+[309,760-byte shape-preserving period/PMBus preview bridge](pico2-period-pmbus-preview-candidate.uf2),
+SHA-256 `b6c9039cc15a315902a96c0ff7bfcb05ca247d66c1f05686358a63ded227c041`.
+Both passed exact-device programming verification. Board A's
+[full-flash readback](board-a-live-port-postflash-validation.json) matches
 its pinned image and keeps all 2,028 journal records byte identical, with 20
-slots free. Six [no-output COMMIT cases](shape-grid-commit-regression-py39.json)
-prevalidated 88 candidate settings and varied all 16 shape-axis field types;
-the independently decoded Pico USB requests contained no output-start command.
+slots free. The [Python 3.9](physical-live-port-preview-only.json) and
+[Python 3.15](physical-live-port-preview-only-py315.json) no-output previews
+committed two-step and 32-step HRTIM period plans and compiled a three-event
+synthetic PMBus plan. Both left `run_available=0`, `bus_open=0`, Board A safe,
+the flash journal unchanged and the output-start request count at zero.
+The [four-candidate RAM shape-grid COMMIT](physical-shape-grid-after-live-port.json)
+also passed with the same installed images, zero output starts, safe final
+status and unchanged journal counts. The [final full ST-LINK readback](board-a-live-port-final-validation.json)
+after these tests was byte-identical to the immediate postflash image:
+SHA-256 `eb80112643548015ca23af3cfccae3d0a756075a792549281cb446336057ddb7`.
+The preceding shape-grid image passed six [no-output COMMIT cases](shape-grid-commit-regression-py39.json),
+prevalidating 88 candidate settings and varying all 16 shape-axis field types;
+those earlier decoded Pico USB requests also contained no output-start command.
 Board B remained silent through a [two-hour watcher](unattended-rule-tim3-20261212T100829Z-2315673f.json),
-so this installation has no new LINE or target-rail waveform qualification.
+so this installation has no new LINE, PMBus wire or target-rail waveform qualification.
 The earlier
 [live Board A-only status](physical-rule-campaign-a-only-readonly.json)
 showed the mode inactive, all outputs off and the journal clean.
@@ -47,6 +58,12 @@ unrelated ESP32-S3 was not accessed.
 
 | Artifact | Size | SHA-256 | Meaning |
 | --- | ---: | --- | --- |
+| [Current combined Board A application](board-a-live-port-gated.bin) | 131,536 bytes | `22ebc3e56b7df4f4da2e41884039fa4130ace60895967da80c86f66027be4bc3` | Installed via exact ST-LINK; HRTIM period staging and PMBus synthetic preview are linked, but physical RUN is gated |
+| [Current Board A full-flash readback](board-a-live-port-postflash-full-512k.bin) | 524,288 bytes | `eb80112643548015ca23af3cfccae3d0a756075a792549281cb446336057ddb7` | [Validation](board-a-live-port-postflash-validation.json) found an exact application prefix and byte-identical 2,028-record journal after programming |
+| [Current Pico 2 W bridge](pico2-period-pmbus-preview-candidate.uf2) | 309,760 bytes | `b6c9039cc15a315902a96c0ff7bfcb05ca247d66c1f05686358a63ded227c041` | Installed and `picotool` verified on exact RP2350 A2, retaining shape grid and adding no-output period/PMBus requests |
+| [Current no-output preview](physical-live-port-preview-only.json) | Python 3.9 and 3.15 runs | See JSON artifact identities | Two finite period COMMITs and one synthetic PMBus dry run; zero output-start requests, safe final status and unchanged journal |
+| [Current shape-grid regression](physical-shape-grid-after-live-port.json) | Four RAM candidates | See JSON artifact identities | No-output COMMIT on both combined images; final safe status and unchanged journal |
+| [Current final full readback](board-a-live-port-final-full-512k.bin) | 524,288 bytes | `eb80112643548015ca23af3cfccae3d0a756075a792549281cb446336057ddb7` | [Validation](board-a-live-port-final-validation.json) found it byte-identical to immediate postflash readback after preview and shape checks |
 | [Board A preflash readback](board-a-before-dev-full-flash.bin) | 524,288 bytes | `7f0ea7d98596127bdd9ae1ac7b291b297964b9db04583c6d47af6ebd95ef07db` | Full flash backup, including the then-current passive application and journal |
 | [Initial Board A development application](board-a-initial-dev-flashed.bin) | 54,376 bytes | `0fdab697aa28a5fa7d0ee5ffd18ad4221775292c076e1695d5e8cc2166408af5` | First `weact_stm32g474ceu6_fi_dev` image programmed at `0x08000000` |
 | [Initial Board A postflash readback](board-a-after-dev-full-flash.bin) | 524,288 bytes | `f6ba3463c9e0cb09d0e767cd90094c920a035cab67fb32ba03a4e475f03f834f` | The application prefix matched the initial binary byte for byte; the `0x08070000`–`0x0807ffff` journal matched the preflash backup |

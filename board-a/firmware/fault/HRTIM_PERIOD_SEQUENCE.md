@@ -39,14 +39,64 @@ missing transition sink moves it to FAULT. Completion and cancellation request
 output disable. The transition's post code is retained for logging and
 restoration policy; it does not itself switch the output off.
 
-**This is source-only.** No HRTIM DMA channel, period counter, upload command,
-timer ISR, watchdog or LINE rail confirmation is connected to this module.
-Calling `poll` at a boundary cannot write the preloaded compare in time to
-affect that boundary. A future HRTIM DMA adapter must preload each compare
-before its due period, prove exact boundary ownership and gate the output on
-every terminal or watchdog fault. Foreground 1 ms polling cannot meet a
-carrier-period deadline.
+`fi_hrtim_period_dma.[ch]` now expands a validated plan into a finite DMA
+buffer. `fi_stm32_hrtim_period_dma.[ch]` stages that buffer into **DMA1
+Channel 4**, with DMAMUX request **HRTIM1_A = 96** and Timer A CMP2 as an early
+DMA trigger. These are source modules; the installed image and command path
+must be checked separately. Foreground 1 ms polling does not service
+carrier-period boundaries.
 
-The strict C89 test compares every 12-bit code at three representative `PER`
-values against `connected_duty_compare`, and exercises exact transitions,
-missed boundaries, cancellation and lease edges under ASan/UBSan.
+At most **1,024 programmed carrier periods** are accepted, about **1.52 ms**
+at `PER=8059` and the nominal 5.44 GHz internal count rate. The compiler
+expands one 32-bit compare per period into ordinary SRAM. DMA cannot read
+STM32G4 CCM, so the hardware adapter rejects buffers outside Board A's linked
+`0x20000000..0x20017fff` SRAM. The effective DMA count is final programmed
+period plus one, including two post-code writes. Long pulse trains need a
+reviewed refill design or separate bounded bursts; the 30 s portable lease
+does not imply a 30 s live DMA burst.
+
+The adapter admits only Timer A continuous mode with preloading, reset update,
+the normal PA8 PWM set/reset sources, PA9 active-low arm gate inactive/high,
+PA8/PA9 AF13, and no existing Timer A DMA request or DMA1 Channel 4 owner.
+It also requires the HRTIM delay-locked flag, no HRTIM fault flag, the gate
+output enabled, PWM output disabled, and `PER >= 4096`. The application must
+give the adapter exclusive ownership of Timer A CMP1, PA8, PA9 and DMA1
+Channel 4 until completion. In particular, its 1 ms `hrpwm_tick`, TIM3 shot,
+follower, and clone-sync writes must be excluded. A register check alone
+cannot enforce that application invariant.
+
+`arm` disables Timer A preload transfer while staging the first CMP1, CMP2
+trigger, PA9 period-gate source and DMA. It then enables DMA, releases preload,
+and enables PA8 while PA9 is still high. In the intended event order, period
+zero begins when those preloads transfer and PA9 goes low. CMP2 occurs 256
+HRTIM counts later, nominally **47 ns**, requesting the DMA write for the
+*next* carrier. The final programmed carrier is period `end_period-1`.
+Period `end_period` should contain the post code, and a second post write at
+its CMP2 event completes DMA. The DMA IRQ then disables PA8 and PA9. The
+extra write prevents a DMA TC before the final programmed carrier ends.
+If the interrupt and SysTick cannot run after DMA stops, PA9 remains armed at
+the post-code baseline until the MCU's independent reset path fires; the
+10 ms watchdog is software-serviced, not a separate hardware cutoff. A
+connected run must use an admitted, measured post-code baseline.
+
+**This first/last period timing is a hardware hypothesis, not a measured
+guarantee.** HRTIM preload and PA9 set-event ordering, DMA bus latency,
+interrupt latency, and LINE switch propagation must be checked with a
+full-resolution Board B/Pico capture over short transitions and boundary
+cases. A one-carrier slip must fail qualification. Until then, reports should
+identify this as a provisional live adapter, without claiming an exact pulse
+count or trigger-to-LINE latency. DMA transfer error, cancellation, an HRTIM
+fault, unexpected output loss or the 10 ms watchdog gates both outputs and
+leaves the arm gate disabled. The application must explicitly restore PA9 to
+its inactive/high state before another command.
+
+Hardware mapping and preload behavior are from ST's
+[RM0440 HRTIM section](https://www.st.com/resource/en/reference_manual/dm00355726.pdf)
+and the [STM32G4 HAL DMAMUX request definitions](https://github.com/STMicroelectronics/stm32g4xx-hal-driver/blob/master/Inc/stm32g4xx_hal_dma.h).
+
+The strict C89 tests compare every 12-bit code at three representative `PER`
+values against `connected_duty_compare`, exercise exact transitions, missed
+boundaries, cancellation and lease edges, verify bounded DMA expansion and
+tail semantics, and use mocked STM32G474 registers to check owner refusal,
+arming, DMA TC/error, cancellation and watchdog gating under ASan/UBSan. They
+do not reproduce HRTIM event ordering or analog board behavior.

@@ -71,6 +71,10 @@ struct bridge_device
     uint32_t a_program_duration_ms, a_program_crc, a_pending_value, a_pending_lease_ms;
     uint32_t a_train_delay_ms, a_train_width_ms, a_train_interval_ms, a_train_count;
 #if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    uint32_t a_period_step_count, a_period_steps_staged, a_period_last_end;
+    uint32_t a_period_lease_periods, a_period_minimum_code, a_period_maximum_code;
+    uint32_t a_period_pending_end;
+    bool a_period_ready;
     uint32_t a_follow_pending[7];
     uint32_t a_diag_id, a_diag_interval_ms, a_diag_expected;
     uint32_t a_diag_low_code, a_diag_high_code, a_diag_count, a_diag_crc;

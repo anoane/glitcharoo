@@ -944,6 +944,12 @@ enum connected_a_pending
     A_PENDING_US_STATUS,
     A_PENDING_US_RUN,
     A_PENDING_US_CANCEL,
+    A_PENDING_PERIOD_STATUS,
+    A_PENDING_PERIOD_BEGIN,
+    A_PENDING_PERIOD_STEP,
+    A_PENDING_PERIOD_COMMIT,
+    A_PENDING_PMBUS_STATUS,
+    A_PENDING_PMBUS_DRY_RUN,
 #endif
     A_PENDING_CAMP_CANCEL,
     A_PENDING_CAMP_LOG,
@@ -1508,6 +1514,14 @@ static bool connected_a_us_response_has_sense_node(const struct bridge_device *d
 static void connected_a_invalidate(struct bridge_device *d)
 {
 #if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+    d->a_period_step_count = 0u;
+    d->a_period_steps_staged = 0u;
+    d->a_period_last_end = 0u;
+    d->a_period_lease_periods = 0u;
+    d->a_period_minimum_code = 0u;
+    d->a_period_maximum_code = 0u;
+    d->a_period_pending_end = 0u;
+    d->a_period_ready = false;
     d->a_diag_id = 0u;
     d->a_diag_interval_ms = 0u;
     d->a_diag_expected = 0u;
@@ -1607,6 +1621,69 @@ static bool connected_a_command(struct bridge *b, struct bridge_device *d, const
 #if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
     if (d->a_us_active && strcmp(op, "a_us_status") != 0 && strcmp(op, "a_us_cancel") != 0)
         return false;
+    if (!strcmp(op, "a_period_status") && o->n == 1u)
+    {
+        strcpy(command, "FI_PERIOD?\n");
+        d->a_pending_kind = A_PENDING_PERIOD_STATUS;
+        return true;
+    }
+    if (!strcmp(op, "a_pmbus_status") && o->n == 1u)
+    {
+        strcpy(command, "FI_PMBUS?\n");
+        d->a_pending_kind = A_PENDING_PMBUS_STATUS;
+        return true;
+    }
+    if (!d->running && !d->a_campaign_active && !d->a_diag_running && d->a_status_safe &&
+        d->a_status_fresh && now >= d->a_status_checked_us &&
+        now - d->a_status_checked_us <= BRIDGE_A_STATUS_FRESH_US)
+    {
+        if (!strcmp(op, "a_period_begin") && o->n == 7u &&
+            num(o, "background_code", 1u, 4094u, &a) && num(o, "post_code", 1u, 4094u, &c) &&
+            num(o, "lease_periods", 3u, 1026u, &e) && num(o, "step_count", 1u, 32u, &f) &&
+            num(o, "minimum_code", 1u, 4094u, &g) && num(o, "maximum_code", g, 4094u, &h) &&
+            a >= g && a <= h && c == a)
+        {
+            snprintf(command, capacity, "FI_PERIOD_BEGIN %u %u %u %u %u %u\n", (unsigned)a,
+                     (unsigned)c, (unsigned)e, (unsigned)f, (unsigned)g, (unsigned)h);
+            d->a_period_step_count = f;
+            d->a_period_steps_staged = 0u;
+            d->a_period_last_end = 0u;
+            d->a_period_lease_periods = e;
+            d->a_period_minimum_code = g;
+            d->a_period_maximum_code = h;
+            d->a_period_ready = false;
+            d->a_pending_kind = A_PENDING_PERIOD_BEGIN;
+            return true;
+        }
+        if (!strcmp(op, "a_period_step") && o->n == 5u && d->a_period_step_count > 0u &&
+            !d->a_period_ready && num(o, "index", 0u, d->a_period_step_count - 1u, &a) &&
+            num(o, "start_period", 0u, 1023u, &c) && num(o, "end_period", 1u, 1024u, &e) &&
+            num(o, "duty_code", d->a_period_minimum_code, d->a_period_maximum_code, &f) &&
+            a == d->a_period_steps_staged && c == d->a_period_last_end && e > c &&
+            e + 2u <= d->a_period_lease_periods && d->a_period_counts >= 256u &&
+            d->a_period_counts <= 65503u && (uint64_t)e * d->a_period_counts <= UINT64_C(43520000))
+        {
+            snprintf(command, capacity, "FI_PERIOD_STEP %u %u %u %u\n", (unsigned)a, (unsigned)c,
+                     (unsigned)e, (unsigned)f);
+            d->a_period_pending_end = e;
+            d->a_pending_kind = A_PENDING_PERIOD_STEP;
+            return true;
+        }
+        if (!strcmp(op, "a_period_commit") && o->n == 1u && d->a_period_step_count > 0u &&
+            d->a_period_steps_staged == d->a_period_step_count && d->a_period_last_end > 0u &&
+            d->a_period_last_end + 2u <= d->a_period_lease_periods && !d->a_period_ready)
+        {
+            strcpy(command, "FI_PERIOD_COMMIT\n");
+            d->a_pending_kind = A_PENDING_PERIOD_COMMIT;
+            return true;
+        }
+        if (!strcmp(op, "a_pmbus_dry_run") && o->n == 1u)
+        {
+            strcpy(command, "FI_PMBUS_DRYRUN\n");
+            d->a_pending_kind = A_PENDING_PMBUS_DRY_RUN;
+            return true;
+        }
+    }
     if (!strcmp(op, "a_us_status") && o->n == 1u && !d->a_campaign_active &&
         (!d->running || d->a_us_active))
     {
@@ -5870,6 +5947,78 @@ static bool connected_a_reply(struct bridge_device *d, const char *line, uint64_
     switch (d->a_pending_kind)
     {
 #if defined(PICO_WEACT_FI_DEV_CONNECTED_A)
+        case A_PENDING_PERIOD_STATUS:
+        {
+            uint32_t active;
+            uint32_t ready;
+            uint32_t steps;
+            uint32_t periods;
+            uint32_t armed_now;
+            uint32_t output_on;
+            uint32_t unwired;
+
+            if (!token_matches(line, "mode=hrtim_dma_unwired_dev") ||
+                !token_matches(line, "run_available=0") ||
+                !connected_u32_token(line, "active=", &active) || active > 1u ||
+                !connected_u32_token(line, "ready=", &ready) || ready > 1u ||
+                !connected_u32_token(line, "steps=", &steps) || steps > 32u ||
+                !connected_u32_token(line, "periods=", &periods) || periods > 1024u ||
+                !connected_u32_token(line, "armed=", &armed_now) || armed_now > 1u ||
+                !connected_u32_token(line, "out=", &output_on) || output_on > 1u ||
+                !connected_u32_token(line, "unwired=", &unwired) || unwired > 1u ||
+                (active != 0u && (armed_now != 1u || output_on != 1u || unwired != 1u)))
+                return false;
+            if (active != 0u)
+            {
+                d->running = true;
+                d->a_status_safe = false;
+                d->a_status_fresh = false;
+                d->a_output_unwired = true;
+            }
+            if (d->a_period_step_count != 0u && steps != d->a_period_step_count)
+            {
+                d->a_period_step_count = 0u;
+                d->a_period_steps_staged = 0u;
+            }
+            d->a_period_ready = ready != 0u;
+            return true;
+        }
+        case A_PENDING_PERIOD_BEGIN:
+            if (!token_matches(line, "ready=0") || !connected_u32_token(line, "steps=", &a) ||
+                a != d->a_period_step_count || !connected_u32_token(line, "period=", &c) ||
+                c < 256u || c > 65503u)
+                return false;
+            if (d->a_period_counts != c)
+            {
+                d->a_min_counts = 0u;
+                d->a_max_counts = 0u;
+            }
+            d->a_period_counts = c;
+            return true;
+        case A_PENDING_PERIOD_STEP:
+            if (!connected_u32_token(line, "index=", &a) || a != d->a_period_steps_staged ||
+                !connected_u32_token(line, "staged=", &c) || c != d->a_period_steps_staged + 1u)
+                return false;
+            d->a_period_steps_staged = c;
+            d->a_period_last_end = d->a_period_pending_end;
+            return true;
+        case A_PENDING_PERIOD_COMMIT:
+            if (!token_matches(line, "ready=1") || !connected_u32_token(line, "periods=", &a) ||
+                a != d->a_period_last_end || !connected_u32_token(line, "transfer=", &c) ||
+                c != a + 1u)
+                return false;
+            d->a_period_ready = true;
+            return true;
+        case A_PENDING_PMBUS_STATUS:
+            return token_matches(line, "mode=unwired_preview") &&
+                   token_matches(line, "target_profile=0") && token_matches(line, "bus_open=0") &&
+                   token_matches(line, "run_available=0") &&
+                   token_matches(line, "clock_hz=170000000");
+        case A_PENDING_PMBUS_DRY_RUN:
+            return token_matches(line, "mode=synthetic_only") &&
+                   token_matches(line, "bus_open=0") && token_matches(line, "run_available=0") &&
+                   token_matches(line, "unwired_refused=1") &&
+                   connected_u32_token(line, "events=", &a) && a >= 1u && a <= 128u;
 #if defined(PICO_WEACT_FI_SHAPE_DEV_CONNECTED_A)
         case A_PENDING_CAMP_SHAPE_PLAN:
         case A_PENDING_CAMP_SHAPE_TIMING:

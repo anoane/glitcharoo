@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-live-port-gated.bin",
+  "application_bytes": 131536,
+  "application_sha256": "22ebc3e56b7df4f4da2e41884039fa4130ace60895967da80c86f66027be4bc3",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/live-port-preflash-full-512k.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-live-port-postflash-full-512k.bin",
+  "readback_sha256": "eb80112643548015ca23af3cfccae3d0a756075a792549281cb446336057ddb7"
+}

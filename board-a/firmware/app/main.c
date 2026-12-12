@@ -23,6 +23,15 @@
 #include "fi_stm32_dac.h"
 #include "fi_stm32_flash.h"
 #include "fi_stm32_pwm_high.h"
+#if defined(BOARD_A_FI_PERIOD_DMA)
+#include "fi_hrtim_period_dma.h"
+#include "fi_hrtim_period_sequence.h"
+#include "fi_stm32_hrtim_period_dma.h"
+#endif
+#if defined(BOARD_A_FI_PMBUS)
+#include "fi_pmbus_us.h"
+#include "fi_pmbus_board_a_port.h"
+#endif
 #if defined(BOARD_A_FI_US_DEV)
 #include "fi_stm32_us_executor.h"
 #include "fi_us_campaign.h"
@@ -135,6 +144,22 @@ static struct fi_campaign_options fi_camp_options;
 static struct fi_sweep fi_camp_sweep;
 static struct fi_campaign fi_camp;
 static struct fi_pwm_pulse fi_pwm_pulse;
+#if defined(BOARD_A_FI_PERIOD_DMA)
+/* DMA1 cannot read CCM. Keep this transfer buffer in ordinary SRAM. */
+static struct fi_hrtim_period_dma fi_period_dma;
+static struct fi_stm32_hrtim_period_dma fi_period_dev;
+static struct fi_hrtim_period_plan fi_period_plan;
+static struct fi_hrtim_period_sequence fi_period_sequence;
+static uint32_t fi_period_step_mask;
+static uint32_t fi_period_started_cycles;
+static volatile int fi_period_active;
+static volatile int fi_period_restore_pending;
+static int fi_period_ready;
+#endif
+#if defined(BOARD_A_FI_PMBUS)
+/* A no-target preview is never a physical regulator profile. */
+static struct fi_pmbus_us_plan fi_pmbus_preview __attribute__((section(".ccm.data"))) = {0};
+#endif
 #if defined(BOARD_A_FI_US_DEV)
 #if defined(BOARD_A_V2_TIM3_DIAGNOSTICS)
 #error The experimental microsecond executor owns TIM3 exclusively
@@ -314,6 +339,10 @@ void tick_1ms(uint32_t now)
     if (fi_us_started && !pin_read(GPIOA, 10))
         disarm(C_STATE);
 #endif
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    if (fi_period_active && !pin_read(GPIOA, 10))
+        disarm(C_STATE);
+#endif
     if (program_active)
     {
         if (!armed || !playback_step(&program, &program_state, now, &code) ||
@@ -381,11 +410,15 @@ void tick_1ms(uint32_t now)
         else if (train_event == FI_CLONE_TRAIN_DONE)
             disarm(C_CMD);
     }
-#if defined(BOARD_A_FI_US_DEV)
+#if defined(BOARD_A_FI_US_DEV) && defined(BOARD_A_FI_PERIOD_DMA)
     /* A higher-priority TIM3 IRQ may update CMP1xR between hrpwm_tick's
        cached compare read and write. The admitted shot has no modulation or
        slew, so leave HRTIM compare ownership with TIM3 until disarm. */
+    if (!fi_us_started && !fi_period_active)
+#elif defined(BOARD_A_FI_US_DEV)
     if (!fi_us_started)
+#elif defined(BOARD_A_FI_PERIOD_DMA)
+    if (!fi_period_active)
 #endif
         hrpwm_tick(now);
     fi_dac_process();
@@ -395,8 +428,20 @@ static void disarm(int why)
 {
     struct fi_train_log_result train_result;
     int train_log_open;
-#if defined(BOARD_A_FI_US_DEV)
+#if defined(BOARD_A_FI_US_DEV) || defined(BOARD_A_FI_PERIOD_DMA)
     uint32_t previous_irq_mask;
+#endif
+
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    if (fi_period_active)
+    {
+        previous_irq_mask = __get_PRIMASK();
+        __disable_irq();
+        fi_stm32_hrtim_period_dma_cancel(&fi_period_dev);
+        fi_period_active = 0;
+        if (previous_irq_mask == 0u)
+            __enable_irq();
+    }
 #endif
 
     /* Gate the target first, even when called from the millisecond interrupt. */
@@ -441,6 +486,22 @@ static void disarm(int why)
         playback_cancel(&program_state);
         pwm.out = 0;
     }
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    if (fi_period_restore_pending)
+    {
+        fi_period_restore_pending = 0;
+        pwm.cmp = fi_period_dma.post_compare;
+        pwm.now = (int32_t)fi_period_dma.post_compare;
+        hrpwm_reenable();
+        __DSB();
+        if (!pin_read(GPIOA, 9))
+        {
+            HRTIM1->sCommonRegs.ODISR = HRTIM_ODISR_TA1ODIS | HRTIM_ODISR_TA2ODIS;
+            flt |= 4u;
+            why = C_SYS;
+        }
+    }
+#endif
     if (clone_sync_active)
     {
         /* Output is disabled above before returning to the free-running
@@ -478,6 +539,10 @@ void fault_safe(void) /* a processor fault: the arm output off before anything e
 {
     TA.RSTx2R = HRTIM_RST2R_SRT;
     HRTIM1->sCommonRegs.ODISR = HRTIM_ODISR_TA2ODIS | HRTIM_ODISR_TA1ODIS;
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    DMA1_Channel4->CCR = 0u;
+    TA.TIMxDIER &= ~HRTIM_TIMDIER_CMP2DE;
+#endif
 #if defined(BOARD_A_FI_US_DEV)
     TIM3->DIER = 0u;
     TIM3->CR1 = 0u;
@@ -785,6 +850,12 @@ static void connected_profile_report(void)
 static int connected_read_only(const char *name)
 {
     return eq(name, "ID?") || eq(name, "ST?") || eq(name, "STATUS") || eq(name, "CAPS?") ||
+#if defined(BOARD_A_FI_PERIOD_DMA)
+           eq(name, "FI_PERIOD?") ||
+#endif
+#if defined(BOARD_A_FI_PMBUS)
+           eq(name, "FI_PMBUS?") ||
+#endif
            eq(name, "HEALTH?") || eq(name, "PROGRAM?") || eq(name, "PROFILE?") ||
            eq(name, "FI_CLONE?") || eq(name, "FI_CLONE_FOLLOW?") || eq(name, "FI_DAC?") ||
            eq(name, "FI_CAMP?") || eq(name, "FI_CAMP_US_PLAN?") || eq(name, "FI_CAMP_US_AXIS?") ||
@@ -1088,6 +1159,9 @@ static int fi_camp_running(void)
 static int fi_diag_idle_safe(void)
 {
     return !armed && !program_active && !program_owns_output && !pwm.out && !fi_dac_on &&
+#if defined(BOARD_A_FI_PERIOD_DMA)
+           !fi_period_active &&
+#endif
            !fi_stm32_dac_enabled() && !fi_camp_running() && !clone_sweep.active &&
            !clone_train.active && !clone_train_log_open && !clone_train_log_pending &&
            !fi_pwm_pulse.active && !fi_camp_trigger_capture && !fi_camp_response_armed &&
@@ -3224,7 +3298,11 @@ static struct connected_start_guard connected_guard(void)
     guard.dll_locked = dll_ok != 0;
     guard.state_protection_enabled = prot_state != 0;
     guard.interlock_open = guard.state_protection_enabled && pin_read(GPIOA, 10);
-    guard.recorder_busy = log_busy() || cap.on || fi_dac_on;
+    guard.recorder_busy = log_busy() || cap.on || fi_dac_on
+#if defined(BOARD_A_FI_PERIOD_DMA)
+                          || fi_period_active
+#endif
+        ;
     return guard;
 }
 
@@ -4124,6 +4202,13 @@ static int fi_pwm_pulse_start_plan(const struct fi_plan *plan, int unwired)
     }
     return 1;
 }
+
+#if defined(BOARD_A_FI_PERIOD_DMA)
+void DMA1_Channel4_IRQHandler(void)
+{
+    fi_stm32_hrtim_period_dma_irq(&fi_period_dev);
+}
+#endif
 
 #if defined(BOARD_A_FI_US_DEV)
 static int fi_us_apply(void *context, const struct fi_event *event)
@@ -6032,14 +6117,351 @@ static int connected_campaign_command(char **args, int count)
     return 0;
 }
 
+#if defined(BOARD_A_FI_PERIOD_DMA)
+#define FI_PERIOD_MAX_BURST_COUNTS 43520000u
+
+static void fi_period_report(void)
+{
+    uint32_t periods;
+    uint32_t transfers;
+
+    if (fi_period_active && fi_period_dev.result != FI_STM32_HRTIM_DMA_RUNNING)
+        disarm(fi_period_dev.result == FI_STM32_HRTIM_DMA_COMPLETE ? C_CMD : C_SYS);
+    periods = fi_period_ready || fi_period_active ? fi_period_dma.final_period : 0u;
+    transfers = fi_period_ready || fi_period_active ? fi_period_dma.transfer_count : 0u;
+    ok();
+    kvs("mode", "hrtim_dma_unwired_dev");
+    kv("active", fi_period_active);
+    kv("ready", fi_period_ready);
+#if defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN)
+    kv("run_available", 1);
+#else
+    kv("run_available", 0);
+#endif
+    kvu("steps", fi_period_plan.step_count);
+    kvu("periods", periods);
+    kvu("transfer", transfers);
+    kvu("result", (uint32_t)fi_period_dev.result);
+    kv("armed", armed);
+    kv("out", pwm.out);
+    kv("unwired", managed_unwired);
+    done();
+}
+
+static int fi_period_command(char **args, int count)
+{
+    int32_t values[6];
+    uint32_t index;
+    uint32_t required;
+    uint32_t staged;
+    uint32_t i;
+
+    if (eq(args[0], "FI_PERIOD?"))
+    {
+        if (count != 1)
+            err("FI_PERIOD_ARGUMENT");
+        else
+            fi_period_report();
+        return 1;
+    }
+    if (eq(args[0], "FI_PERIOD_CANCEL"))
+    {
+        if (count != 1 || !fi_period_active)
+            err("FI_PERIOD_NOT_RUNNING");
+        else
+        {
+            disarm(C_CMD);
+            fi_period_report();
+        }
+        return 1;
+    }
+    if (eq(args[0], "FI_PERIOD_BEGIN"))
+    {
+        if (count != 7 || !fi_diag_idle_safe())
+        {
+            err("FI_PERIOD_BEGIN_GUARD");
+            return 1;
+        }
+        for (i = 0u; i < 6u; ++i)
+            if (!to_int(args[i + 1u], &values[i]))
+            {
+                err("FI_PERIOD_ARGUMENT");
+                return 1;
+            }
+        if (values[0] < 1 || values[0] > 4094 || values[1] != values[0] || values[2] < 3 ||
+            values[2] > 1026 || values[3] < 1 || values[3] > 32 || values[4] < 1 ||
+            values[4] > 4094 || values[5] < values[4] || values[5] > 4094 ||
+            pwm.per < FI_STM32_HRTIM_DMA_MIN_PER || (uint32_t)values[0] < (uint32_t)values[4] ||
+            (uint32_t)values[0] > (uint32_t)values[5] ||
+            (uint32_t)values[1] < (uint32_t)values[4] || (uint32_t)values[1] > (uint32_t)values[5])
+        {
+            err("FI_PERIOD_RANGE");
+            return 1;
+        }
+        memset(&fi_period_plan, 0, sizeof fi_period_plan);
+        memset(&fi_period_sequence, 0, sizeof fi_period_sequence);
+        memset(&fi_period_dma, 0, sizeof fi_period_dma);
+        fi_period_plan.carrier_period = pwm.per;
+        fi_period_plan.compare_limit_low = pwm.lim_lo;
+        fi_period_plan.compare_limit_high = pwm.lim_hi;
+        fi_period_plan.background_code = (uint32_t)values[0];
+        fi_period_plan.post_code = (uint32_t)values[1];
+        fi_period_plan.lease_periods = (uint32_t)values[2];
+        fi_period_plan.step_count = (uint32_t)values[3];
+        fi_period_plan.minimum_code = (uint32_t)values[4];
+        fi_period_plan.maximum_code = (uint32_t)values[5];
+        fi_period_step_mask = 0u;
+        fi_period_ready = 0;
+        ok();
+        kv("ready", 0);
+        kvu("steps", fi_period_plan.step_count);
+        kvu("period", fi_period_plan.carrier_period);
+        done();
+        return 1;
+    }
+    if (eq(args[0], "FI_PERIOD_STEP"))
+    {
+        if (count != 5 || !fi_diag_idle_safe() || fi_period_plan.step_count == 0u)
+        {
+            err("FI_PERIOD_STEP_GUARD");
+            return 1;
+        }
+        for (i = 0u; i < 4u; ++i)
+            if (!to_int(args[i + 1u], &values[i]))
+            {
+                err("FI_PERIOD_ARGUMENT");
+                return 1;
+            }
+        if (values[0] < 0 || (uint32_t)values[0] >= fi_period_plan.step_count || values[1] < 0 ||
+            values[1] > 1023 || values[2] <= values[1] || values[2] > 1024 || values[3] < 1 ||
+            values[3] > 4094)
+        {
+            err("FI_PERIOD_RANGE");
+            return 1;
+        }
+        index = (uint32_t)values[0];
+        fi_period_plan.steps[index].start_period = (uint32_t)values[1];
+        fi_period_plan.steps[index].end_period = (uint32_t)values[2];
+        fi_period_plan.steps[index].duty_code = (uint32_t)values[3];
+        fi_period_step_mask |= 1u << index;
+        fi_period_ready = 0;
+        staged = 0u;
+        for (i = 0u; i < fi_period_plan.step_count; ++i)
+            if ((fi_period_step_mask & (1u << i)) != 0u)
+                staged++;
+        ok();
+        kvu("index", index);
+        kvu("staged", staged);
+        done();
+        return 1;
+    }
+    if (eq(args[0], "FI_PERIOD_COMMIT"))
+    {
+        if (count != 1 || !fi_diag_idle_safe() || fi_period_plan.step_count == 0u ||
+            pwm.per != fi_period_plan.carrier_period ||
+            pwm.lim_lo != fi_period_plan.compare_limit_low ||
+            pwm.lim_hi != fi_period_plan.compare_limit_high)
+        {
+            err("FI_PERIOD_COMMIT_GUARD");
+            return 1;
+        }
+        required =
+            fi_period_plan.step_count == 32u ? 0xffffffffu : (1u << fi_period_plan.step_count) - 1u;
+        if (fi_period_step_mask != required ||
+            !fi_hrtim_period_sequence_prepare(&fi_period_sequence, &fi_period_plan) ||
+            !fi_hrtim_period_dma_compile(&fi_period_dma, &fi_period_sequence) ||
+            (uint64_t)fi_period_dma.final_period * fi_period_dma.carrier_period >
+                FI_PERIOD_MAX_BURST_COUNTS)
+        {
+            fi_period_ready = 0;
+            err("FI_PERIOD_COMMIT_PLAN");
+            return 1;
+        }
+        fi_period_ready = 1;
+        ok();
+        kv("ready", 1);
+        kvu("periods", fi_period_dma.final_period);
+        kvu("transfer", fi_period_dma.transfer_count);
+        done();
+        return 1;
+    }
+    if (!eq(args[0], "FI_PERIOD_RUN_UNWIRED"))
+        return 0;
+#if !defined(BOARD_A_FI_PERIOD_DMA_ALLOW_RUN)
+    err("FI_PERIOD_NOT_QUALIFIED");
+    return 1;
+#else
+    if (count != 2 || !eq(args[1], "1") || !fi_period_ready || !fi_diag_idle_safe() ||
+        fi_flash_status != (uint32_t)FI_STORE_OK || !prot_state || !pin_read(GPIOA, 10) ||
+        pwm.mod != SH_NONE || pwm.slew != 0u || pwm.level != -1 ||
+        pwm.per != fi_period_plan.carrier_period ||
+        pwm.lim_lo != fi_period_plan.compare_limit_low ||
+        pwm.lim_hi != fi_period_plan.compare_limit_high || (TIM3->CR1 & TIM_CR1_CEN) != 0u)
+    {
+        err("FI_PERIOD_RUN_GUARD");
+        return 1;
+    }
+    RCC->AHB1ENR |= RCC_AHB1ENR_DMA1EN | RCC_AHB1ENR_DMAMUX1EN;
+    (void)RCC->AHB1ENR;
+    IWDG->KR = 0xCCCCu;
+    IWDG->KR = 0x5555u;
+    IWDG->PR = 0u;
+    IWDG->RLR = 400u;
+    while (IWDG->SR != 0u)
+    {
+    }
+    IWDG->KR = 0xAAAAu;
+    __disable_irq();
+    if (!fi_diag_idle_safe() || !pin_read(GPIOA, 10) ||
+        !fi_stm32_hrtim_period_dma_arm(&fi_period_dev, &fi_period_dma, now_ms))
+    {
+        __enable_irq();
+        err("FI_PERIOD_ARM_GUARD");
+        return 1;
+    }
+    fi_period_active = 1;
+    fi_period_started_cycles = DWT->CYCCNT;
+    fi_period_restore_pending = 1;
+    fi_period_ready = 0;
+    lease_ms = 100u;
+    deadline = now_ms + lease_ms;
+    cause = C_NONE;
+    armed = 1;
+    gpu_last_ms = now_ms;
+    pwm.cmp = fi_period_dma.first_compare;
+    pwm.now = (int32_t)fi_period_dma.first_compare;
+    pwm.out = 1;
+    program_owns_output = 1;
+    managed_unwired = 1;
+    __enable_irq();
+    evt(EV_ARM, 1);
+    fi_period_report();
+    return 1;
+#endif
+}
+#endif
+
+#if defined(BOARD_A_FI_PMBUS)
+static int fi_pmbus_command(char **args, int count)
+{
+    struct fi_pmbus_us_profile profile;
+    struct fi_pmbus_us_train train;
+    struct fi_pmbus_board_a_clock_source source;
+    struct fi_pmbus_board_a_clock clock;
+    struct fi_pmbus_board_a_port port;
+    struct fi_pmbus_us_io io;
+    enum fi_pmbus_us_plan_result plan_result;
+    enum fi_pmbus_board_a_clock_result clock_result;
+    enum fi_pmbus_board_a_port_result port_result;
+
+    if (eq(args[0], "FI_PMBUS?"))
+    {
+        if (count != 1)
+            err("FI_PMBUS_ARGUMENT");
+        else
+        {
+            ok();
+            kvs("mode", "unwired_preview");
+            kvs("pins", "pa15_pb7");
+            kv("target_profile", 0);
+            kv("bus_open", 0);
+            kv("run_available", 0);
+            kvu("clock_hz", FI_PMBUS_BOARD_A_CLOCK_HZ);
+            done();
+        }
+        return 1;
+    }
+    if (eq(args[0], "FI_PMBUS_RUN"))
+    {
+        err("FI_PMBUS_NO_TARGET_PROFILE");
+        return 1;
+    }
+    if (!eq(args[0], "FI_PMBUS_DRYRUN"))
+        return 0;
+    if (count != 1 || !fi_diag_idle_safe())
+    {
+        err("FI_PMBUS_PREVIEW_GUARD");
+        return 1;
+    }
+    /* A synthetic, non-authorizing fixture exercises the installed compiler,
+       clock and fail-closed physical port without opening I2C1 or PA15/PB7. */
+    memset(&profile, 0, sizeof profile);
+    memset(&train, 0, sizeof train);
+    memset(&fi_pmbus_preview, 0, sizeof fi_pmbus_preview);
+    memset(&clock, 0, sizeof clock);
+    memset(&port, 0, sizeof port);
+    memset(&io, 0, sizeof io);
+    profile.vid.address_7bit = 0x25u;
+    profile.vid.minimum_mv = 300u;
+    profile.vid.nominal_mv = 600u;
+    profile.vid.maximum_mv = 900u;
+    profile.vid.maximum_step_mv = 100u;
+    profile.vid.maximum_quantization_error_uv = 3125u;
+    profile.vid.use_pec = 0u;
+    profile.write_worst_us = 40u;
+    profile.read_worst_us = 40u;
+    profile.trigger_worst_us = 2u;
+    profile.maximum_lateness_us = 5u;
+    profile.maximum_preflight_age_us = 1000u;
+    profile.rail_lag_min_us = 0u;
+    profile.rail_lag_max_us = 30u;
+    profile.trigger_guard_us = 5u;
+    profile.maximum_window_us = 10000u;
+    profile.active_lease_us = 10000u;
+    profile.restore_deadline_us = 1000u;
+    profile.restore_attempts = 2u;
+    train.v_dip_mv = 500u;
+    train.v_restore_mv = 600u;
+    train.t_dip_us = 100;
+    train.pulse_width_us = 100u;
+    train.pulse_count = 1u;
+    train.burst_count = 1u;
+    train.final_nominal_gap_us = 50u;
+    plan_result = fi_pmbus_board_a_dry_run(&fi_pmbus_preview, &profile, &train);
+    fi_pmbus_board_a_clock_stm32_source(&source);
+    clock_result = fi_pmbus_board_a_clock_init(&clock, &source);
+    if (plan_result != FI_PMBUS_US_PLAN_OK || clock_result != FI_PMBUS_BOARD_A_CLOCK_OK)
+    {
+        err("FI_PMBUS_PREVIEW_FAILED");
+        return 1;
+    }
+    port_result = fi_pmbus_board_a_port_prepare(&port, NULL, &clock, &fi_pmbus_preview, NULL);
+    if (port_result != FI_PMBUS_BOARD_A_PORT_UNQUALIFIED ||
+        fi_pmbus_board_a_port_probe_nominal(&port) != FI_PMBUS_BOARD_A_PORT_STATE ||
+        fi_pmbus_board_a_port_bind_io(&port, &io, NULL, NULL) != FI_PMBUS_BOARD_A_PORT_STATE)
+    {
+        err("FI_PMBUS_UNWIRED_GUARD_FAILED");
+        return 1;
+    }
+    ok();
+    kvs("mode", "synthetic_only");
+    kv("bus_open", 0);
+    kv("run_available", 0);
+    kvu("events", fi_pmbus_preview.count);
+    kvu("first_us", fi_pmbus_preview.events[0].due_us);
+    kvu("last_us", fi_pmbus_preview.events[fi_pmbus_preview.count - 1u].due_us);
+    kvu("nominal_code", fi_pmbus_preview.nominal_code);
+    kv("unwired_refused", 1);
+    done();
+    return 1;
+}
+#endif
+
 static int connected_command(char **args, int count)
 {
     uint32_t values[9] = {0u};
     struct playback_segment segment = {0};
     int accepted;
 
-    if (fi_diag_command(args, count) || connected_clone_sweep_command(args, count) ||
-        connected_campaign_command(args, count) || connected_dac_command(args, count))
+    if (fi_diag_command(args, count) ||
+#if defined(BOARD_A_FI_PERIOD_DMA)
+        fi_period_command(args, count) ||
+#endif
+#if defined(BOARD_A_FI_PMBUS)
+        fi_pmbus_command(args, count) ||
+#endif
+        connected_clone_sweep_command(args, count) || connected_campaign_command(args, count) ||
+        connected_dac_command(args, count))
         return 1;
 
     if (eq(args[0], "FI_CLONE?") && count == 1)
@@ -6651,6 +7073,14 @@ static void command(char *line)
         err("FI_DIAG_BUSY");
         return;
     }
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    if (fi_period_active && !eq(a[0], "FI_PERIOD?") && !eq(a[0], "FI_PERIOD_CANCEL") &&
+        !eq(a[0], "STOP") && !eq(a[0], "RESET") && !(eq(a[0], "ARM") && n >= 2 && eq(a[1], "0")))
+    {
+        err("FI_PERIOD_BUSY");
+        return;
+    }
+#endif
 #if defined(BOARD_A_FI_US_DEV)
     if (fi_us_started && !(fi_camp_us_mode && fi_camp_running()) && !eq(a[0], "FI_US?") &&
         !eq(a[0], "FI_US_CANCEL") && !eq(a[0], "STOP") && !eq(a[0], "RESET") &&
@@ -6664,6 +7094,9 @@ static void command(char *line)
 #endif
     if (program_owns_output && !connected_read_only(a[0]) && !eq(a[0], "STOP") &&
         !eq(a[0], "RESET") && !eq(a[0], "FI_CLONE_SWEEP_CANCEL") &&
+#if defined(BOARD_A_FI_PERIOD_DMA)
+        !eq(a[0], "FI_PERIOD_CANCEL") &&
+#endif
 #if defined(BOARD_A_FI_US_DEV)
         !(fi_camp_us_mode && eq(a[0], "FI_CAMP_CANCEL")) &&
 #endif
@@ -7130,6 +7563,17 @@ int main(void)
         /* Reconcile a completed IRQ shot before reading the next UART line. */
         if (fi_us_started && fi_us_dev.active == 0u)
             disarm(fi_us_dev.terminal == (uint32_t)FI_STM32_US_DONE ? C_CMD : C_SYS);
+#endif
+#if defined(BOARD_A_FI_PERIOD_DMA)
+        if (fi_period_active)
+        {
+            if ((DWT->CTRL & DWT_CTRL_CYCCNTENA_Msk) == 0u || DWT->CYCCNT == c0 ||
+                (uint32_t)(DWT->CYCCNT - fi_period_started_cycles) >= HCLK_HZ / 100u)
+                fi_stm32_hrtim_period_dma_cancel(&fi_period_dev);
+            fi_stm32_hrtim_period_dma_watchdog(&fi_period_dev, now_ms);
+            if (fi_period_dev.result != FI_STM32_HRTIM_DMA_RUNNING)
+                disarm(fi_period_dev.result == FI_STM32_HRTIM_DMA_COMPLETE ? C_CMD : C_SYS);
+        }
 #endif
         connected_clone_train_log_poll();
         if (uart_line(line, sizeof line))

@@ -155,7 +155,15 @@ int adc_init(void)
     adc_ready = 1;
     return adc_vdda_mv() != 0u;
 }
-static uint32_t hist[1024]; /* 4 codes (3.2 mV) a bin: the 1st and 99th percentile */
+/* CPU-only histogram; ADC DMA uses its separate ordinary-SRAM sample buffer. */
+#if defined(STM32G474xx)
+#define FI_CPU_CCM __attribute__((section(".ccm.data")))
+#else
+#define FI_CPU_CCM
+#endif
+static uint32_t hist[1024] FI_CPU_CCM = {0};
+#undef FI_CPU_CCM
+/* 4 codes (3.2 mV) a bin: the 1st and 99th percentile */
 /* Millivolts at the middle of the bin holding the zero-based sorted sample. */
 static int32_t pct(uint32_t k)
 {

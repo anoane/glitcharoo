@@ -6,6 +6,9 @@ void USART3_IRQHandler(void);
 #if defined(BOARD_A_FI_US_DEV)
 void TIM3_IRQHandler(void);
 #endif
+#if defined(BOARD_A_FI_PERIOD_DMA)
+void DMA1_Channel4_IRQHandler(void);
+#endif
 
 /* Version 3, both programs: a processor fault first calls the program's fault_safe() (board A: the
    arm output off at once), then notes the exception and the address in the event log that survives
@@ -46,6 +49,9 @@ typedef char usart3_vector_position_check[(USART3_IRQn == 39) ? 1 : -1];
 #if defined(BOARD_A_FI_US_DEV)
 typedef char tim3_vector_position_check[(TIM3_IRQn == 29) ? 1 : -1];
 #endif
+#if defined(BOARD_A_FI_PERIOD_DMA)
+typedef char dma1_channel4_vector_position_check[(DMA1_Channel4_IRQn == 14) ? 1 : -1];
+#endif
 #define VECTOR_ZERO_16 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 #define VECTOR_ZERO_8 0, 0, 0, 0, 0, 0, 0, 0
 #define VECTOR_ZERO_7 0, 0, 0, 0, 0, 0, 0
@@ -55,8 +61,12 @@ __attribute__((section(".isr_vector"), used)) void (*const vectors[NVEC])(void) 
     (void (*)(void))&_estack, Reset_Handler, Default_Handler, Default_Handler, Default_Handler,
     Default_Handler, Default_Handler, 0, 0, 0, 0, Default_Handler, Default_Handler, 0,
     Default_Handler, SysTick_Handler,
-    /* Device interrupts, entries 16 through 47. */
+/* Device interrupts, entries 16 through 47. */
+#if defined(BOARD_A_FI_PERIOD_DMA)
+    VECTOR_ZERO_8, VECTOR_ZERO_5, 0, DMA1_Channel4_IRQHandler, 0,
+#else
     VECTOR_ZERO_16,
+#endif
 #if defined(BOARD_A_FI_US_DEV)
     VECTOR_ZERO_8, VECTOR_ZERO_5, TIM3_IRQHandler, 0, 0,
 #else

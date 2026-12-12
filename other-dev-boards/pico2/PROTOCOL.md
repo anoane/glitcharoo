@@ -1,11 +1,13 @@
 # Pico USB bridge protocol
 
-The development `weact-fi-dev-dual` image was flashed to the identified Pico 2 on
-2026-12-12. Its USB HELLO, Board A identity and safe status, and loader-restricted
-historical Board B identity and passive status passed staged physical readback.
-The [readback record](../../qualification/development-20261212/pico-staged-update-readback.json)
-documents the observed fields. The target simulator commands below require the
-new Board B image, which was not yet installed at this stage.
+The current `weact-fi-dev-dual` image with `PICO_WEACT_FI_SHAPE_DEV=ON` was
+installed and `picotool` verified on the identified Pico 2 on 2026-12-12.
+It retained the shape bridge and added no-output period/PMBus previews. The
+[current Board A/Pico check](../../qualification/development-20261212/physical-live-port-preview-only.json)
+passed two period-plan COMMITs and a synthetic PMBus dry run; the
+[four-candidate shape-grid check](../../qualification/development-20261212/physical-shape-grid-after-live-port.json)
+also passed with output off. Board B's simulator image is installed but its
+UART is currently silent, so these checks do not qualify a LINE waveform.
 
 ## USB binary frame
 
@@ -139,9 +141,32 @@ The A transport lease is 5 seconds and only an accepted A `keepalive` renews it 
 | `{"op":"b_loader_crc","size":520,"crc":123456789}` | `CRC 520` | Full image written, embedded payload CRC and trailing `FFFFFFFF` checked, Pico stream CRC and loader CRC equal request CRC |
 | `{"op":"b_loader_go"}` | `GO`, then `ID?` | CRC confirmed; switches B to 921600 baud and requires exact target simulator B identity before replying |
 
+### Period DMA and PMBus preview bridge
+
+The `weact-fi-dev-dual` profile has these typed Board A requests for offline
+staging and targetless checks. The current Board A build reports
+`run_available=0` for both backends. Pico has no period DMA RUN operation and
+no PMBus transaction operation. A status reply advertising period RUN is
+rejected by this bridge. Staging requires a verified, fresh, disarmed Board A
+`ST?` with all output and diagnostic work idle.
+
+| USB request JSON | Board A UART command | Guard and meaning |
+|---|---|---|
+| `{"op":"a_period_status"}` | `FI_PERIOD?` | Confirms `mode=hrtim_dma_unwired_dev`, `run_available=0`, active/ready flags, step and period counts, and output state. |
+| `{"op":"a_period_begin","background_code":2048,"post_code":2048,"lease_periods":22,"step_count":2,"minimum_code":1000,"maximum_code":3000}` | `FI_PERIOD_BEGIN 2048 2048 22 2 1000 3000` | Code fields 1–4094; post must equal background; minimum ≤ both codes ≤ maximum; lease 3–1026 carrier periods; steps 1–32. Clears earlier staging. |
+| `{"op":"a_period_step","index":0,"start_period":0,"end_period":10,"duty_code":2048}` | `FI_PERIOD_STEP 0 0 10 2048` | Indices must be consecutive from zero; intervals contiguous, increasing, and end by period 1024. Code stays in the admitted range. The last end needs at least two tail periods and `end_period × carrier_period ≤ 43,520,000` HRTIM counts. |
+| `{"op":"a_period_commit"}` | `FI_PERIOD_COMMIT` | Requires all declared steps and exact `ready=1 periods=<final> transfer=<final+1>` reply. Compiles a finite comparison sequence without enabling output. |
+| `{"op":"a_pmbus_status"}` | `FI_PMBUS?` | Confirms unwired preview, no target profile, closed bus, and 170 MHz clock. |
+| `{"op":"a_pmbus_dry_run"}` | `FI_PMBUS_DRYRUN` | Checks the synthetic PMBus plan and fail-closed Board A port while disarmed. It neither opens I²C1 nor drives PA15/PB7. |
+
+The period planner uses 12-bit duty codes and the configured HRTIM carrier,
+not rail millivolts. These commands do not verify electrical phase, LINE
+voltage, a regulator response, or PMBus timing. Physical DMA output remains
+gated until independent waveform timing is measured.
+
 ### Microsecond campaign development bridge
 
-The source-only `weact-fi-dev-dual` extension adds typed USB requests for Board A's
+The `weact-fi-dev-dual` extension adds typed USB requests for Board A's
 RAM-only, one-point microsecond PWM campaign. The Pico sends only these fixed UART
 commands; Board A owns trigger evaluation, HRTIM output, timing, stopping, and the
 attempt journal. These commands require the matching Board A development firmware.
@@ -194,8 +219,9 @@ match failures.
 
 `PICO_WEACT_FI_SHAPE_DEV=ON` extends only the `weact-fi-dev-dual` build. It
 requires a matching Board A image built with `BOARD_A_FI_SHAPE_DEV=1` and
-`BOARD_A_FI_US_DEV=1`. This is a source-only interface; neither optional image
-has been installed or physically qualified. It retains the bounded USB frame,
+`BOARD_A_FI_US_DEV=1`. Both optional images are now part of the installed
+combined Board A/Pico pair, but the current pair has no active waveform
+qualification. It retains the bounded USB frame,
 session, identity, status, and RAM campaign guards above. There is no raw UART
 forwarding. All numeric JSON values are integral decimal values; extra or
 missing fields and negative zero are rejected.
@@ -280,8 +306,10 @@ grid and its verified state.
 `OK axes=<n> total=<product> ready=1 anchor_mask=<mask>` before RUN. The
 bridge checks the full product, anchor mask, axis echo, active/dormant anchor
 echo, and Board A campaign total, and invalidates the A session on a wrong
-UART acknowledgment. This optional path was installed and passed six
-[no-output COMMIT cases](../../qualification/development-20261212/shape-grid-commit-regression-py39.json);
+UART acknowledgment. The preceding shape-grid image passed six
+[no-output COMMIT cases](../../qualification/development-20261212/shape-grid-commit-regression-py39.json),
+and the current combined image passed a
+[four-candidate RAM COMMIT](../../qualification/development-20261212/physical-shape-grid-after-live-port.json);
 LINE waveform and target-rail behavior are still unqualified. The offline planner and saved-log validator are in
 [shape_campaign.md](../../board_a_host/docs/shape_campaign.md).
 

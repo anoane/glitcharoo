@@ -2185,6 +2185,55 @@ static void test_connected_development_ram_campaign(void)
     a_step(19u, "{\"op\":\"stop\"}", "STOP\n", "OK armed=0 out=0 pa9=1 unwired=0\n", 260u);
 }
 
+static void test_connected_development_no_output_ports(void)
+{
+    init();
+    open_a_safe(20u);
+    a_step(2u, "{\"op\":\"a_period_status\"}", "FI_PERIOD?\n",
+           "OK mode=hrtim_dma_unwired_dev run_available=0 active=0 ready=0 steps=0 periods=0 "
+           "armed=0 out=0 unwired=0\n", 30u);
+    a_step(3u, "{\"op\":\"a_pmbus_status\"}", "FI_PMBUS?\n",
+           "OK mode=unwired_preview target_profile=0 bus_open=0 run_available=0 "
+           "clock_hz=170000000\n", 40u);
+    a_step(4u, "{\"op\":\"a_pmbus_dry_run\"}", "FI_PMBUS_DRYRUN\n",
+           "OK mode=synthetic_only bus_open=0 run_available=0 events=5 "
+           "unwired_refused=1\n", 50u);
+    a_step(5u,
+           "{\"op\":\"a_period_begin\",\"background_code\":2048,"
+           "\"post_code\":2048,\"lease_periods\":22,\"step_count\":2,"
+           "\"minimum_code\":1000,\"maximum_code\":3000}",
+           "FI_PERIOD_BEGIN 2048 2048 22 2 1000 3000\n",
+           "OK ready=0 steps=2 period=8059\n", 60u);
+    a_step(6u,
+           "{\"op\":\"a_period_step\",\"index\":0,\"start_period\":0,"
+           "\"end_period\":10,\"duty_code\":2048}",
+           "FI_PERIOD_STEP 0 0 10 2048\n", "OK index=0 staged=1\n", 70u);
+    a_step(7u,
+           "{\"op\":\"a_period_step\",\"index\":1,\"start_period\":10,"
+           "\"end_period\":20,\"duty_code\":2500}",
+           "FI_PERIOD_STEP 1 10 20 2500\n", "OK index=1 staged=2\n", 80u);
+    a_step(8u, "{\"op\":\"a_period_commit\"}", "FI_PERIOD_COMMIT\n",
+           "OK ready=1 periods=20 transfer=21\n", 90u);
+    a_step(9u, "{\"op\":\"a_period_status\"}", "FI_PERIOD?\n",
+           "OK mode=hrtim_dma_unwired_dev run_available=0 active=0 ready=1 steps=2 periods=20 "
+           "armed=0 out=0 unwired=0\n", 100u);
+    sent[0] = 0;
+    feed(202u, 10u, "{\"op\":\"a_period_run_unwired\"}", 110u);
+    assert(!*sent && strstr(reply(), "unsupported"));
+    drain();
+
+    init();
+    open_a_safe(20u);
+    sent[0] = 0;
+    feed(202u, 2u,
+         "{\"op\":\"a_period_begin\",\"background_code\":2048,"
+         "\"post_code\":2048,\"lease_periods\":22,\"step_count\":33,"
+         "\"minimum_code\":1000,\"maximum_code\":3000}",
+         30u);
+    assert(!*sent && strstr(reply(), "unsupported"));
+    drain();
+}
+
 static void test_connected_development_commands(void)
 {
     char long_line[BRIDGE_LINE_MAX + 1u];
@@ -5142,6 +5191,7 @@ int main(void)
     test_connected_development_campaign_us_plan();
     test_connected_development_campaign_us_axes();
     test_connected_development_ram_campaign();
+    test_connected_development_no_output_ports();
     test_connected_development_commands();
     test_connected_development_maximum_pattern();
     test_connected_development_pattern_readback();

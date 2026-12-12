@@ -1,0 +1,1647 @@
+{
+  "artifacts": {
+    "board_a_bin_sha256": "22ebc3e56b7df4f4da2e41884039fa4130ace60895967da80c86f66027be4bc3",
+    "pico2_uf2_sha256": "b6c9039cc15a315902a96c0ff7bfcb05ca247d66c1f05686358a63ded227c041"
+  },
+  "campaign_status": {
+    "attempt": 0,
+    "axes": 0,
+    "dac_on": 0,
+    "error": 0,
+    "events": 0,
+    "flash_free": 20,
+    "flash_status": 0,
+    "flash_used": 2028,
+    "kind": "OK",
+    "log_free": 128,
+    "log_used": 0,
+    "log_volatile": 0,
+    "mode": 0,
+    "offset_ms": 0,
+    "points": 0,
+    "pwm_error": 0,
+    "ready": 0,
+    "rule_nodes": 0,
+    "rule_samples": 0,
+    "rule_stage": 0,
+    "rule_stages": 0,
+    "state": 0,
+    "storage": "flash",
+    "total": 0,
+    "trig": 0,
+    "trig_attempt": 0,
+    "trig_cooldown": 0,
+    "trig_hi": 0,
+    "trig_loss": 0,
+    "trig_mv": 0,
+    "trig_n": 0,
+    "trig_per": 0,
+    "trig_period_steps": 0,
+    "trig_steps": 0,
+    "trig_wait": 0,
+    "volatile": 0
+  },
+  "cases": [
+    {
+      "begin": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 2
+      },
+      "commit": {
+        "kind": "OK",
+        "periods": 20,
+        "ready": 1,
+        "transfer": 21
+      },
+      "name": "two_step",
+      "status": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 20,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 2,
+        "transfer": 21,
+        "unwired": 0
+      },
+      "steps": 2
+    },
+    {
+      "begin": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 32
+      },
+      "commit": {
+        "kind": "OK",
+        "periods": 32,
+        "ready": 1,
+        "transfer": 33
+      },
+      "name": "thirty_two_step",
+      "status": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 32,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 32,
+        "transfer": 33,
+        "unwired": 0
+      },
+      "steps": 32
+    }
+  ],
+  "flash_after": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "flash_before": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "hello": {
+    "a_baud": 921600,
+    "a_control": true,
+    "a_expected": "dutbus",
+    "a_identity_tokens": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+    "a_profile": "weact_stm32g474ceu6_fi_dev",
+    "a_version": 3,
+    "b_baud": 921600,
+    "b_expected": "tester",
+    "b_identity_tokens": "fw=tester ver=3 ext=weact_stm32g474ceu6_target_sim_dev profile=dual_mode acq=1",
+    "b_profile": "weact_stm32g474ceu6_target_sim_dev",
+    "boot_id": "833995da900b616e",
+    "firmware": "pico_v61",
+    "lease_ms": 5000,
+    "max_payload": 2048,
+    "measurement_only": false,
+    "ok": true,
+    "protocol": 1,
+    "queue_capacity": 32,
+    "session_limit": 128,
+    "timestamp_kind": "pico_line_processing_us",
+    "version": 61
+  },
+  "opened": {
+    "device": "A",
+    "ok": true,
+    "pico_us": 96685029,
+    "queue_dropped": 0,
+    "uart_crc_valid": null,
+    "uart_hex": "4f4b2066773d647574627573207665723d33206578743d77656163745f73746d333267343734636575365f66695f6465762070726f66696c653d636f6e6e65637465645f687274696d20636c6b3d4853452068636c6b3d313730303030303030207273743d535720646c6c3d3120626175643d3932313630302066696c743d300a",
+    "uart_len": 129
+  },
+  "operations": [
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 32,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 32,
+        "transfer": 33,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_pmbus_status",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "clock_hz": 170000000,
+        "kind": "OK",
+        "mode": "unwired_preview",
+        "pins": "pa15_pb7",
+        "run_available": 0,
+        "target_profile": 0
+      }
+    },
+    {
+      "operation": "a_pmbus_dry_run",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "events": 3,
+        "first_us": 100,
+        "kind": "OK",
+        "last_us": 250,
+        "mode": "synthetic_only",
+        "nominal_code": 96,
+        "run_available": 0,
+        "unwired_refused": 1
+      }
+    },
+    {
+      "operation": "a_campaign_status",
+      "params": {},
+      "response": {
+        "attempt": 0,
+        "axes": 0,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 0,
+        "offset_ms": 0,
+        "points": 0,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 0,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_begin",
+      "params": {
+        "background_code": 2048,
+        "lease_periods": 22,
+        "maximum_code": 2200,
+        "minimum_code": 1800,
+        "post_code": 2048,
+        "step_count": 2
+      },
+      "response": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 2
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2048,
+        "end_period": 10,
+        "index": 0,
+        "start_period": 0
+      },
+      "response": {
+        "index": 0,
+        "kind": "OK",
+        "staged": 1
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2200,
+        "end_period": 20,
+        "index": 1,
+        "start_period": 10
+      },
+      "response": {
+        "index": 1,
+        "kind": "OK",
+        "staged": 2
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_commit",
+      "params": {},
+      "response": {
+        "kind": "OK",
+        "periods": 20,
+        "ready": 1,
+        "transfer": 21
+      }
+    },
+    {
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 20,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 2,
+        "transfer": 21,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_begin",
+      "params": {
+        "background_code": 2048,
+        "lease_periods": 34,
+        "maximum_code": 2200,
+        "minimum_code": 1800,
+        "post_code": 2048,
+        "step_count": 32
+      },
+      "response": {
+        "kind": "OK",
+        "period": 8059,
+        "ready": 0,
+        "steps": 32
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2000,
+        "end_period": 1,
+        "index": 0,
+        "start_period": 0
+      },
+      "response": {
+        "index": 0,
+        "kind": "OK",
+        "staged": 1
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2001,
+        "end_period": 2,
+        "index": 1,
+        "start_period": 1
+      },
+      "response": {
+        "index": 1,
+        "kind": "OK",
+        "staged": 2
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2002,
+        "end_period": 3,
+        "index": 2,
+        "start_period": 2
+      },
+      "response": {
+        "index": 2,
+        "kind": "OK",
+        "staged": 3
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2003,
+        "end_period": 4,
+        "index": 3,
+        "start_period": 3
+      },
+      "response": {
+        "index": 3,
+        "kind": "OK",
+        "staged": 4
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2004,
+        "end_period": 5,
+        "index": 4,
+        "start_period": 4
+      },
+      "response": {
+        "index": 4,
+        "kind": "OK",
+        "staged": 5
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2005,
+        "end_period": 6,
+        "index": 5,
+        "start_period": 5
+      },
+      "response": {
+        "index": 5,
+        "kind": "OK",
+        "staged": 6
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2006,
+        "end_period": 7,
+        "index": 6,
+        "start_period": 6
+      },
+      "response": {
+        "index": 6,
+        "kind": "OK",
+        "staged": 7
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2007,
+        "end_period": 8,
+        "index": 7,
+        "start_period": 7
+      },
+      "response": {
+        "index": 7,
+        "kind": "OK",
+        "staged": 8
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2008,
+        "end_period": 9,
+        "index": 8,
+        "start_period": 8
+      },
+      "response": {
+        "index": 8,
+        "kind": "OK",
+        "staged": 9
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2009,
+        "end_period": 10,
+        "index": 9,
+        "start_period": 9
+      },
+      "response": {
+        "index": 9,
+        "kind": "OK",
+        "staged": 10
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2010,
+        "end_period": 11,
+        "index": 10,
+        "start_period": 10
+      },
+      "response": {
+        "index": 10,
+        "kind": "OK",
+        "staged": 11
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2011,
+        "end_period": 12,
+        "index": 11,
+        "start_period": 11
+      },
+      "response": {
+        "index": 11,
+        "kind": "OK",
+        "staged": 12
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2012,
+        "end_period": 13,
+        "index": 12,
+        "start_period": 12
+      },
+      "response": {
+        "index": 12,
+        "kind": "OK",
+        "staged": 13
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2013,
+        "end_period": 14,
+        "index": 13,
+        "start_period": 13
+      },
+      "response": {
+        "index": 13,
+        "kind": "OK",
+        "staged": 14
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2014,
+        "end_period": 15,
+        "index": 14,
+        "start_period": 14
+      },
+      "response": {
+        "index": 14,
+        "kind": "OK",
+        "staged": 15
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2015,
+        "end_period": 16,
+        "index": 15,
+        "start_period": 15
+      },
+      "response": {
+        "index": 15,
+        "kind": "OK",
+        "staged": 16
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2016,
+        "end_period": 17,
+        "index": 16,
+        "start_period": 16
+      },
+      "response": {
+        "index": 16,
+        "kind": "OK",
+        "staged": 17
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2017,
+        "end_period": 18,
+        "index": 17,
+        "start_period": 17
+      },
+      "response": {
+        "index": 17,
+        "kind": "OK",
+        "staged": 18
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2018,
+        "end_period": 19,
+        "index": 18,
+        "start_period": 18
+      },
+      "response": {
+        "index": 18,
+        "kind": "OK",
+        "staged": 19
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2019,
+        "end_period": 20,
+        "index": 19,
+        "start_period": 19
+      },
+      "response": {
+        "index": 19,
+        "kind": "OK",
+        "staged": 20
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2020,
+        "end_period": 21,
+        "index": 20,
+        "start_period": 20
+      },
+      "response": {
+        "index": 20,
+        "kind": "OK",
+        "staged": 21
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2021,
+        "end_period": 22,
+        "index": 21,
+        "start_period": 21
+      },
+      "response": {
+        "index": 21,
+        "kind": "OK",
+        "staged": 22
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2022,
+        "end_period": 23,
+        "index": 22,
+        "start_period": 22
+      },
+      "response": {
+        "index": 22,
+        "kind": "OK",
+        "staged": 23
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2023,
+        "end_period": 24,
+        "index": 23,
+        "start_period": 23
+      },
+      "response": {
+        "index": 23,
+        "kind": "OK",
+        "staged": 24
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2024,
+        "end_period": 25,
+        "index": 24,
+        "start_period": 24
+      },
+      "response": {
+        "index": 24,
+        "kind": "OK",
+        "staged": 25
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2025,
+        "end_period": 26,
+        "index": 25,
+        "start_period": 25
+      },
+      "response": {
+        "index": 25,
+        "kind": "OK",
+        "staged": 26
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2026,
+        "end_period": 27,
+        "index": 26,
+        "start_period": 26
+      },
+      "response": {
+        "index": 26,
+        "kind": "OK",
+        "staged": 27
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2027,
+        "end_period": 28,
+        "index": 27,
+        "start_period": 27
+      },
+      "response": {
+        "index": 27,
+        "kind": "OK",
+        "staged": 28
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2028,
+        "end_period": 29,
+        "index": 28,
+        "start_period": 28
+      },
+      "response": {
+        "index": 28,
+        "kind": "OK",
+        "staged": 29
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2029,
+        "end_period": 30,
+        "index": 29,
+        "start_period": 29
+      },
+      "response": {
+        "index": 29,
+        "kind": "OK",
+        "staged": 30
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2030,
+        "end_period": 31,
+        "index": 30,
+        "start_period": 30
+      },
+      "response": {
+        "index": 30,
+        "kind": "OK",
+        "staged": 31
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_step",
+      "params": {
+        "duty_code": 2031,
+        "end_period": 32,
+        "index": 31,
+        "start_period": 31
+      },
+      "response": {
+        "index": 31,
+        "kind": "OK",
+        "staged": 32
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_period_commit",
+      "params": {},
+      "response": {
+        "kind": "OK",
+        "periods": 32,
+        "ready": 1,
+        "transfer": 33
+      }
+    },
+    {
+      "operation": "a_period_status",
+      "params": {},
+      "response": {
+        "active": 0,
+        "armed": 0,
+        "kind": "OK",
+        "mode": "hrtim_dma_unwired_dev",
+        "out": 0,
+        "periods": 32,
+        "ready": 1,
+        "result": 0,
+        "run_available": 0,
+        "steps": 32,
+        "transfer": 33,
+        "unwired": 0
+      }
+    },
+    {
+      "operation": "a_pmbus_status",
+      "params": {},
+      "response": {
+        "bus_open": 0,
+        "clock_hz": 170000000,
+        "kind": "OK",
+        "mode": "unwired_preview",
+        "pins": "pa15_pb7",
+        "run_available": 0,
+        "target_profile": 0
+      }
+    },
+    {
+      "operation": "a_flash_status",
+      "params": {},
+      "response": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      }
+    },
+    {
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "response": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      }
+    }
+  ],
+  "output_start_requests": 0,
+  "passed": true,
+  "pico_usb": {
+    "pid": 10,
+    "port": "/dev/cu.usbmodem12401",
+    "serial": "B182FB16D12053F4",
+    "vid": 11914
+  },
+  "pmbus_after": {
+    "bus_open": 0,
+    "clock_hz": 170000000,
+    "kind": "OK",
+    "mode": "unwired_preview",
+    "pins": "pa15_pb7",
+    "run_available": 0,
+    "target_profile": 0
+  },
+  "safe_after": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "safe_before": {
+    "armed": 0,
+    "cause": 0,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "time_utc": "2026-12-12T16:12:54.759998+00:00"
+}

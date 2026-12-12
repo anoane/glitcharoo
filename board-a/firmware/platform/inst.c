@@ -9,9 +9,18 @@ volatile const uint32_t *cap_dma_buffer(unsigned channel)
     if (channel == 2u) return bufB;
     return 0;
 }
-static uint16_t snapP[SNAPN], snapH[SNAPN];
+/* Capture DMA writes only bufA/bufB. Analysis history is CPU-only in CCM. */
+#if defined(STM32G474xx)
+#define FI_CPU_CCM __attribute__((section(".ccm.data")))
+#else
+#define FI_CPU_CCM
+#endif
+static uint16_t snapP[SNAPN] FI_CPU_CCM = {0};
+static uint16_t snapH[SNAPN] FI_CPU_CCM = {0};
 #define BATCH  512u                             /* periods per call of cap_poll: small enough for 32-bit sums */
-static uint32_t tper[BATCH], thi[BATCH];
+static uint32_t tper[BATCH] FI_CPU_CCM = {0};
+static uint32_t thi[BATCH] FI_CPU_CCM = {0};
+#undef FI_CPU_CCM
 static uint32_t scope_n;
 cap_t cap;
 

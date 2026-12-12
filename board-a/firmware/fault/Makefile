@@ -8,10 +8,14 @@ ARM_CFLAGS = -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb \
              -Wall -Wextra -Werror -Wconversion -Wsign-conversion \
              -fstack-usage -I.
 CORE = fi_plan fi_us_schedule fi_us_campaign fi_shape_compile fi_shape_campaign fi_shape_sweep fi_journal fi_sweep fi_campaign fi_adaptive fi_pattern fi_analog fi_sense_dac_replay fi_pmbus fi_mp2888b_vid fi_pmbus_profile_guard fi_pmbus_us fi_pmbus_tick_plan fi_pmbus_tick_runtime fi_pmbus_actuator fi_pmbus_runtime fi_hrtim_period_sequence fi_replay fi_follow fi_diag fi_ram_record_store fi_pwm_input fi_pwm_pulse fi_clone_train fi_clone_sweep fi_train_log fi_store fi_config fi_sense_condition fi_pwm_sequence fi_trigger_rules fi_response_rules
+CORE += fi_hrtim_period_dma fi_pmbus_board_a_clock fi_pmbus_board_a_port
 ARM_OBJECTS = $(addprefix build/,$(addsuffix .arm.o,$(CORE)))
-HW_OBJECTS = build/fi_stm32_flash.arm.o build/fi_stm32_dac.arm.o build/fi_stm32_i2c1.arm.o build/fi_pmbus_i2c1_adapter.arm.o build/fi_stm32_pwm_high.arm.o build/fi_stm32_us_executor.arm.o
+HW_OBJECTS = build/fi_stm32_flash.arm.o build/fi_stm32_dac.arm.o build/fi_stm32_i2c1.arm.o build/fi_pmbus_i2c1_adapter.arm.o build/fi_stm32_pwm_high.arm.o build/fi_stm32_us_executor.arm.o build/fi_stm32_hrtim_period_dma.arm.o build/fi_pmbus_board_a_clock_stm32.arm.o
 FORMAT_FILES = $(addsuffix .c,$(CORE)) $(addsuffix .h,$(CORE)) \
                $(addprefix tests/test_,$(addsuffix .c,$(CORE))) \
+               fi_stm32_hrtim_period_dma.c fi_stm32_hrtim_period_dma.h \
+               fi_pmbus_board_a_clock_stm32.c tests/fi_stm32_hrtim_period_dma_fake.h \
+               tests/test_fi_stm32_hrtim_period_dma.c \
                fi_stm32_flash.c fi_stm32_flash.h fi_stm32_dac.c fi_stm32_dac.h \
                fi_stm32_i2c1.c fi_stm32_i2c1.h fi_pmbus_i2c1_adapter.c fi_pmbus_i2c1_adapter.h fi_stm32_pwm_high.c fi_stm32_pwm_high.h tests/stm32g474xx.h \
                fi_stm32_us_executor.c fi_stm32_us_executor.h tests/test_fi_stm32_us_executor.c \
@@ -21,6 +25,30 @@ FORMAT_FILES = $(addsuffix .c,$(CORE)) $(addsuffix .h,$(CORE)) \
 all: build/test_fi_plan build/test_fi_us_schedule build/test_fi_us_campaign build/test_fi_shape_compile build/test_fi_shape_sweep build/test_fi_sense_dac_replay build/test_fi_stm32_us_executor build/test_fi_journal build/test_fi_sweep build/test_fi_campaign build/test_fi_campaign_provider build/test_fi_adaptive build/test_fi_pattern build/test_fi_analog build/test_fi_pmbus build/test_fi_mp2888b_vid build/test_fi_pmbus_profile_guard build/test_fi_pmbus_us build/test_fi_pmbus_actuator build/test_fi_pmbus_runtime build/test_fi_hrtim_period_sequence build/test_fi_replay build/test_fi_follow build/test_fi_diag build/test_fi_ram_record_store build/test_fi_pwm_input build/test_fi_pwm_pulse build/test_fi_clone_train build/test_fi_clone_sweep build/test_fi_train_log build/test_fi_store build/test_fi_config build/test_fi_sense_condition build/test_fi_pwm_sequence build/test_fi_trigger_rules build/test_fi_response_rules build/test_parse_i32 build/test_fi_stm32_i2c1
 
 all: build/test_fi_pmbus_tick_plan build/test_fi_pmbus_tick_runtime
+all: build/test_fi_hrtim_period_dma build/test_fi_stm32_hrtim_period_dma \
+     build/test_fi_pmbus_board_a_clock build/test_fi_pmbus_board_a_port
+
+build/test_fi_hrtim_period_dma: fi_hrtim_period_dma.c fi_hrtim_period_dma.h fi_hrtim_period_sequence.c fi_hrtim_period_sequence.h tests/test_fi_hrtim_period_dma.c
+	@mkdir -p build
+	$(HOST_CC) $(CFLAGS) -I. fi_hrtim_period_dma.c fi_hrtim_period_sequence.c \
+	    tests/test_fi_hrtim_period_dma.c -o $@
+
+build/test_fi_stm32_hrtim_period_dma: fi_stm32_hrtim_period_dma.c fi_stm32_hrtim_period_dma.h fi_hrtim_period_dma.c fi_hrtim_period_sequence.c tests/fi_stm32_hrtim_period_dma_fake.h tests/test_fi_stm32_hrtim_period_dma.c
+	@mkdir -p build
+	$(HOST_CC) $(CFLAGS) -DFI_STM32_HRTIM_DMA_TEST -I. -Itests \
+	    fi_stm32_hrtim_period_dma.c fi_hrtim_period_dma.c fi_hrtim_period_sequence.c \
+	    tests/test_fi_stm32_hrtim_period_dma.c -o $@
+
+build/test_fi_pmbus_board_a_clock: fi_pmbus_board_a_clock.c fi_pmbus_board_a_clock.h tests/test_fi_pmbus_board_a_clock.c
+	@mkdir -p build
+	$(HOST_CC) $(CFLAGS) -I. fi_pmbus_board_a_clock.c \
+	    tests/test_fi_pmbus_board_a_clock.c -o $@
+
+build/test_fi_pmbus_board_a_port: fi_pmbus_board_a_port.c fi_pmbus_board_a_port.h fi_pmbus_board_a_clock.c fi_pmbus_tick_runtime.c fi_pmbus_tick_plan.c fi_pmbus_us.c fi_mp2888b_vid.c fi_pmbus.c tests/test_fi_pmbus_board_a_port.c
+	@mkdir -p build
+	$(HOST_CC) $(CFLAGS) -I. fi_pmbus_board_a_port.c fi_pmbus_board_a_clock.c \
+	    fi_pmbus_tick_runtime.c fi_pmbus_tick_plan.c fi_pmbus_us.c fi_mp2888b_vid.c \
+	    fi_pmbus.c tests/test_fi_pmbus_board_a_port.c -o $@
 
 build/test_fi_shape_compile: fi_shape_compile.c fi_shape_compile.h fi_us_schedule.c fi_us_schedule.h fi_plan.c fi_plan.h fi_stm32_us_executor.h tests/test_fi_shape_compile.c
 	@mkdir -p build
@@ -249,6 +277,14 @@ check: build/test_fi_plan build/test_fi_us_schedule build/test_fi_us_campaign bu
 	ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_i2c1
 
 check: build/test_fi_pmbus_tick_plan build/test_fi_pmbus_tick_runtime
+new-port-check: build/test_fi_hrtim_period_dma build/test_fi_stm32_hrtim_period_dma \
+                build/test_fi_pmbus_board_a_clock build/test_fi_pmbus_board_a_port
+	ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_hrtim_period_dma
+	ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_hrtim_period_dma
+	ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus_board_a_clock
+	ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus_board_a_port
+
+check: new-port-check
 
 build/%.arm.o: %.c %.h
 	@mkdir -p build
@@ -280,6 +316,16 @@ build/fi_pmbus_tick_runtime.c11.arm.o: fi_pmbus_tick_runtime.c fi_pmbus_tick_run
 
 c11-check: build/fi_pmbus_tick_plan.c11.arm.o build/fi_pmbus_tick_runtime.c11.arm.o
 
+build/fi_hrtim_period_dma.c11.arm.o: fi_hrtim_period_dma.c fi_hrtim_period_dma.h
+	@mkdir -p build
+	$(ARM_CC) $(ARM_CFLAGS) -std=c11 -c $< -o $@
+
+build/fi_pmbus_board_a_clock.c11.arm.o: fi_pmbus_board_a_clock.c fi_pmbus_board_a_clock.h
+	@mkdir -p build
+	$(ARM_CC) $(ARM_CFLAGS) -std=c11 -c $< -o $@
+
+c11-check: build/fi_hrtim_period_dma.c11.arm.o build/fi_pmbus_board_a_clock.c11.arm.o
+
 build/fi_stm32_flash.arm.o: fi_stm32_flash.c fi_stm32_flash.h
 	@mkdir -p build
 	$(ARM_CC) $(ARM_CFLAGS) -std=gnu11 -DSTM32G474xx \
@@ -287,6 +333,18 @@ build/fi_stm32_flash.arm.o: fi_stm32_flash.c fi_stm32_flash.h
 	    -I../vendor/cmsis_core/CMSIS/Core/Include -c $< -o $@
 
 hardware-check: $(HW_OBJECTS)
+
+build/fi_stm32_hrtim_period_dma.arm.o: fi_stm32_hrtim_period_dma.c fi_stm32_hrtim_period_dma.h
+	@mkdir -p build
+	$(ARM_CC) $(ARM_CFLAGS) -Dinline=__inline__ -DSTM32G474xx \
+	    -I../platform -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -c $< -o $@
+
+build/fi_pmbus_board_a_clock_stm32.arm.o: fi_pmbus_board_a_clock_stm32.c fi_pmbus_board_a_clock.h
+	@mkdir -p build
+	$(ARM_CC) $(ARM_CFLAGS) -Dinline=__inline__ -DSTM32G474xx -I../platform \
+	    -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -c $< -o $@
 
 format-check:
 	clang-format --dry-run --Werror $(FORMAT_FILES)
@@ -325,12 +383,19 @@ tidy-check:
 	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
 	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
 	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I. -I../platform
+	clang-tidy fi_stm32_hrtim_period_dma.c fi_pmbus_board_a_clock_stm32.c \
+	    -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=c89 \
+	    -Dinline=__inline__ -DSTM32G474xx -I. -I../platform \
+	    -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include
 
 cppcheck-check:
 	cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
 	    --std=c89 --suppress=missingIncludeSystem --suppress=variableScope \
 	    -I. -Itests -I../platform fi_journal.c fi_store.c fi_config.c fi_campaign.c fi_adaptive.c fi_sweep.c fi_pmbus.c fi_mp2888b_vid.c fi_pmbus_profile_guard.c fi_pmbus_us.c fi_pmbus_tick_plan.c fi_pmbus_tick_runtime.c fi_pmbus_actuator.c fi_pmbus_runtime.c fi_pmbus_i2c1_adapter.c \
-	    fi_pwm_pulse.c fi_us_schedule.c fi_us_campaign.c fi_shape_compile.c fi_shape_campaign.c fi_shape_sweep.c fi_sense_dac_replay.c fi_hrtim_period_sequence.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c \
+	    fi_pwm_pulse.c fi_us_schedule.c fi_us_campaign.c fi_shape_compile.c fi_shape_campaign.c fi_shape_sweep.c fi_sense_dac_replay.c fi_hrtim_period_sequence.c fi_hrtim_period_dma.c fi_stm32_hrtim_period_dma.c fi_pmbus_board_a_clock.c fi_pmbus_board_a_clock_stm32.c fi_pmbus_board_a_port.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c \
 	    fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c fi_follow.c \
 	    fi_diag.c fi_ram_record_store.c \
 	    fi_stm32_i2c1.c fi_stm32_us_executor.c ../platform/parse_i32.h
@@ -364,4 +429,4 @@ build/fi_stm32_us_executor.arm.o: fi_stm32_us_executor.c fi_stm32_us_executor.h 
 
 quality: check arm-check c11-check hardware-check format-check tidy-check cppcheck-check
 
-.PHONY: all check arm-check c11-check hardware-check format-check tidy-check cppcheck-check quality
+.PHONY: all check new-port-check arm-check c11-check hardware-check format-check tidy-check cppcheck-check quality
