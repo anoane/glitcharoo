@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-u1" viewBox="0 0 560 500" width="560" height="500" role="img" aria-label="U1: 5-lead gate buffer on its adapter, top view, with the board hole for every pin"><style>/* Plan: a bench drawing. Cool paper, ink text, wire colours carry the meaning; one column of text, wide figures that scroll sideways. */
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202b;--muted:#5a6876;--line:#c9d1db;--board:#e7ebf0;--strip:#cdd4dd;--accent:#1b66c9;--warn:#a8480f;
+--k:#1b2530;--r:#d23f3f;--y:#c48f00;--b:#2a79e2;--metal:#8d98a5;--gold:#e3c15a;--res:#ead9ad;--cap:#e9b95a;--swf:#d5dbe3;--adp:rgba(92,128,168,.24);--mcu:rgba(60,96,140,.13);--hdr:#39434f;--hole:#9aa5b1;
+--s-gnd:#aab3bd;--s-3v3:#f0b3b3;--s-1v8:#efd58c;--s-sig:#b3d0f6;
+--disp:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15} h1{font-size:2.1rem} h2{font-size:1.45rem} p{margin:0;max-width:70ch}
+section{display:flex;flex-direction:column;gap:14px} code,.h,.ref{font-family:var(--mono)} a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lede{font-size:1.08rem} .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px}
+.facts b{display:block;font-family:var(--disp);font-size:1.05rem} .facts li.w{border-left-color:var(--warn)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px} .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.scroll svg{display:block;max-width:none} figcaption{color:var(--muted);font-size:.93rem;max-width:80ch}
+.pcb{fill:var(--board);stroke:var(--line);stroke-width:1.5} .silk-p{stroke:var(--r);stroke-width:1.4} .silk-n{stroke:var(--b);stroke-width:1.4} .silk-pt{fill:var(--r)} .silk-nt{fill:var(--b)}
+.strip{stroke:var(--strip);stroke-linecap:round;fill:none} .n-gnd{stroke:var(--s-gnd)} .n-3v3{stroke:var(--s-3v3)} .n-1v8{stroke:var(--s-1v8)} .n-sig{stroke:var(--s-sig)} .n-dead{stroke-dasharray:1 9}
+.hole{fill:var(--bg);stroke:var(--hole);stroke-width:1} .hole.used{stroke:var(--ink);stroke-width:1.4} .mount{fill:var(--bg);stroke:var(--muted);stroke-dasharray:4 3}
+.mcu{fill:var(--mcu);stroke:var(--ink);stroke-width:1.2} .usb{fill:var(--metal);stroke:var(--ink)} .hdr{fill:var(--hdr);opacity:.5}
+.t{font-family:var(--mono);fill:var(--ink)} .tm{fill:var(--muted)} .pk{fill:var(--accent);font-weight:700} .tag{fill:var(--ink)}
+.wire{stroke-linecap:round;fill:none} .w-k{stroke:var(--k)} .w-r{stroke:var(--r)} .w-y{stroke:var(--y)} .w-b{stroke:var(--b)} .wend{fill:var(--panel);stroke-width:2.5}
+.wl{paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round}
+.adp,.adp2{fill:var(--adp);stroke:var(--ink);stroke-width:1.2} .trace,.trace2{fill:none;stroke:var(--metal);stroke-width:2} .trace2{stroke-width:3} .leadp,.leg{fill:var(--ink)} .smd{fill:var(--gold);opacity:.8}
+.apin,.apin2{fill:var(--gold);stroke:var(--ink)} .apx{fill:var(--panel);stroke-dasharray:3 2} .pn{fill:#1a1a1a} .chip,.chip2{fill:#20262d;stroke:var(--ink)} .chipt{fill:#fff}
+.lead{stroke:var(--metal);stroke-width:2.5} .res{fill:var(--res);stroke:var(--ink);stroke-width:1.2} .rt{fill:#1a1a1a} .cap{fill:var(--cap);stroke:var(--ink);stroke-width:1.2}
+.pad{fill:var(--metal);stroke:var(--ink);stroke-width:.8} .sw{fill:var(--swf);stroke:var(--ink);stroke-width:1.2} .term{fill:none;stroke:var(--accent);stroke-width:3} .xmark{stroke:var(--r);stroke-width:2.2;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle} .legend .ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px} .pair .scroll svg{max-width:100%;height:auto;margin:0 auto}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-width:none}
+ol.steps{margin:0;padding-left:1.3em;max-width:74ch;display:flex;flex-direction:column;gap:6px}
+
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)} .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top} th{font-family:var(--disp);font-size:.95rem;white-space:nowrap}
+tr:last-child td{border-bottom:0} td.ref{font-weight:700;white-space:nowrap} td.h{white-space:nowrap} td.n{white-space:nowrap;font-variant-numeric:tabular-nums} .pn{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+[class^="sw-"]{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)} .sw-k{background:var(--k)} .sw-r{background:var(--r)} .sw-y{background:var(--y)} .sw-b{background:var(--b)}
+h3{font-family:var(--disp);font-size:1.12rem;margin:8px 0 0} .x{color:var(--r);font-weight:600}
+
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none} .sbox{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sfill{fill:var(--ink)} .scon{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sarm{stroke-width:2.6;stroke:var(--accent)}
+
+ul.notes{margin:0;padding-left:1.2em;max-width:76ch;display:flex;flex-direction:column;gap:8px}
+
+.sbox.snew{stroke:var(--accent)} .spanel{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.smdp{fill:#23282e;stroke:var(--gold);stroke-width:2} .wlp{stroke:var(--board)}
+tr.new td.ref{color:var(--accent)} tr.gone td{color:var(--muted)} tr.gone td.ref{text-decoration:line-through}
+.tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap} .ok{color:#2b8a3e;font-weight:600} .no{color:var(--r);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#69db7c}} :root[data-theme="dark"] .ok{color:#69db7c}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.95rem} .toc a{text-decoration:none} .toc a:hover{text-decoration:underline}
+.warnbox{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:12px 14px;max-width:none}
+ol.steps li b,ul.notes li b{font-weight:700} td code,p code,li code{font-size:.92em;background:rgba(127,127,127,.13);padding:0 .25em;border-radius:3px}
+.small{font-size:.9rem;color:var(--muted)}
+#fig-sch,#fig-rig{max-width:100%;height:auto}
+.tsec h2{border-top:3px solid var(--accent);padding-top:.5em}
+details{border:1px solid var(--line);border-radius:6px;margin:6px 0;background:var(--panel)} summary{cursor:pointer;padding:7px 12px} details>div{padding:0 12px 10px}
+summary .id{font-family:var(--mono);font-weight:700;margin-right:.6em} summary .rg{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:.6em}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}
+td.c{font-family:var(--mono);font-size:.8rem}
+ svg{background:#fff;font-family:monospace}</style>
+<rect class="adp2" x="126.3" y="109.8" width="207.4" height="280.3" rx="6"/>
+<rect class="smd" x="200.0" y="268.0" width="14.4" height="28.8"/>
+<polyline class="trace2" points="169.0,341.4 207.2,307.6 207.2,295.6"/>
+<rect class="leg" x="201.9" y="266.8" width="10.6" height="19.2"/>
+<circle class="apin2" cx="169.0" cy="341.4" r="18.0"/>
+<text class="t pn" font-size="13" font-weight="700" text-anchor="middle" x="169.0" y="346.4">1</text>
+<text class="t" font-size="13" font-weight="700" text-anchor="middle" x="123.3" y="410.2">hole E27</text>
+<text class="t" font-size="11" text-anchor="middle" x="123.3" y="425.2">pin 1</text>
+<text class="t" font-size="11" text-anchor="middle" x="123.3" y="439.2">OE, low = on</text>
+<rect class="smd" x="222.8" y="268.0" width="14.4" height="28.8"/>
+<polyline class="trace2" points="230.0,341.4 230.0,307.6 230.0,295.6"/>
+<rect class="leg" x="224.7" y="266.8" width="10.6" height="19.2"/>
+<circle class="apin2" cx="230.0" cy="341.4" r="18.0"/>
+<text class="t pn" font-size="13" font-weight="700" text-anchor="middle" x="230.0" y="346.4">2</text>
+<text class="t" font-size="13" font-weight="700" text-anchor="middle" x="230.0" y="410.2">hole E28</text>
+<text class="t" font-size="11" text-anchor="middle" x="230.0" y="425.2">pin 2</text>
+<text class="t" font-size="11" text-anchor="middle" x="230.0" y="439.2">A (input)</text>
+<rect class="smd" x="245.6" y="268.0" width="14.4" height="28.8"/>
+<polyline class="trace2" points="291.0,341.4 252.8,307.6 252.8,295.6"/>
+<rect class="leg" x="247.5" y="266.8" width="10.6" height="19.2"/>
+<circle class="apin2" cx="291.0" cy="341.4" r="18.0"/>
+<text class="t pn" font-size="13" font-weight="700" text-anchor="middle" x="291.0" y="346.4">3</text>
+<text class="t" font-size="13" font-weight="700" text-anchor="middle" x="336.7" y="410.2">hole E29</text>
+<text class="t" font-size="11" text-anchor="middle" x="336.7" y="425.2">pin 3</text>
+<text class="t" font-size="11" text-anchor="middle" x="336.7" y="439.2">GND</text>
+<rect class="smd" x="245.6" y="203.2" width="14.4" height="28.8"/>
+<polyline class="trace2" points="291.0,158.6 252.8,192.4 252.8,204.4"/>
+<rect class="leg" x="247.5" y="214.0" width="10.6" height="19.2"/>
+<circle class="apin2" cx="291.0" cy="158.6" r="18.0"/>
+<text class="t pn" font-size="13" font-weight="700" text-anchor="middle" x="291.0" y="163.6">4</text>
+<text class="t" font-size="13" font-weight="700" text-anchor="middle" x="336.7" y="59.8">hole F29</text>
+<text class="t" font-size="11" text-anchor="middle" x="336.7" y="74.8">pin 4</text>
+<text class="t" font-size="11" text-anchor="middle" x="336.7" y="88.8">Y (output)</text>
+<rect class="smd" x="200.0" y="203.2" width="14.4" height="28.8"/>
+<polyline class="trace2" points="169.0,158.6 207.2,192.4 207.2,204.4"/>
+<rect class="leg" x="201.9" y="214.0" width="10.6" height="19.2"/>
+<circle class="apin2" cx="169.0" cy="158.6" r="18.0"/>
+<text class="t pn" font-size="13" font-weight="700" text-anchor="middle" x="169.0" y="163.6">5</text>
+<text class="t" font-size="13" font-weight="700" text-anchor="middle" x="123.3" y="59.8">hole F27</text>
+<text class="t" font-size="11" text-anchor="middle" x="123.3" y="74.8">pin 5</text>
+<text class="t" font-size="11" text-anchor="middle" x="123.3" y="88.8">VCC 1.8 V</text>
+<rect class="smd" x="222.8" y="203.2" width="14.4" height="28.8"/>
+<polyline class="trace2" points="230.0,158.6 230.0,192.4 230.0,204.4"/>
+<circle class="apin2 apx" cx="230.0" cy="158.6" r="18.0"/>
+<text class="t tm" font-size="11" text-anchor="middle" x="230.0" y="162.6">–</text>
+<text class="t tm" font-size="11" text-anchor="middle" x="230.0" y="59.8">F28</text>
+<text class="t tm" font-size="10.5" text-anchor="middle" x="230.0" y="73.8">no lead · leave</text>
+<text class="t tm" font-size="10.5" text-anchor="middle" x="230.0" y="86.8">strip empty</text>
+<rect class="chip2" x="195.2" y="230.8" width="69.6" height="38.4" rx="3"/>
+<text class="t chipt" font-size="13" font-weight="700" text-anchor="middle" x="230.0" y="255.0">U1</text>
+<text class="t" font-size="12" font-weight="700" text-anchor="start" x="344.0" y="338.4">row E</text>
+<text class="t tm" font-size="11" text-anchor="start" x="344.0" y="353.4">3 leads on this side</text>
+<text class="t" font-size="12" font-weight="700" text-anchor="start" x="344.0" y="155.6">row F</text>
+<text class="t tm" font-size="11" text-anchor="start" x="344.0" y="170.6">2 leads on this side</text>
+<text class="t tm" font-size="11" text-anchor="middle" x="230.0" y="492">◄ row 27        row 28        row 29 ►   (toward row 60)</text>
+<text class="t tm" font-size="11" text-anchor="middle" x="230.0" y="14">top half of the board (rows F to J)</text>
+</svg>

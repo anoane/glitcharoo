@@ -1,0 +1,8 @@
+{
+  "classification": "simulated",
+  "source": "../../../fw-src/monitor_v61/examples/simulated-uart.txt",
+  "generator": "tests/generate_fixture.c + src/bridge.c (native GCC)",
+  "bytes": 8284,
+  "sha256": "a6b8ac6959f3917ea54cd17def211b2c6f67b0afceb732c36ac44258c2925451",
+  "physical_measurements": false
+}

@@ -1,0 +1,7 @@
+2026-12-12T01:29:24 INFO common_legacy.c: STM32G47x_G48x: 128 KiB SRAM, 512 KiB flash in at least 2 KiB pages.
+2026-12-12T01:29:24 INFO common_flash.c: Attempting to write 1000 (0x3e8) bytes to stm32 address: 134217728 (0x8000000)
+2026-12-12T01:29:24 INFO flash_loader.c: Starting Flash write for WB/WL/G0/G4/L5/U5/C0/C5
+2026-12-12T01:29:24 INFO common_flash.c: Starting verification of write complete
+2026-12-12T01:29:24 INFO common_flash.c: Flash written and verified! jolly good!
+2026-12-12T01:29:24 INFO common_legacy.c: NRST is not connected --> using software reset via AIRCR
+2026-12-12T01:29:24 INFO common_legacy.c: Go to Thumb mode

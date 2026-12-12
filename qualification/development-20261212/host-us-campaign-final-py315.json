@@ -1,0 +1,373 @@
+{
+  "candidate_count": 4,
+  "max_last_event_us": 1225,
+  "operations": [
+    {
+      "expected": {
+        "log_used": 0,
+        "ready": 0,
+        "state": 0
+      },
+      "operation": "a_campaign_clear",
+      "params": {},
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "active": 0,
+        "mode": "tim3_pwm_unwired_dev"
+      },
+      "operation": "a_us_status",
+      "params": {},
+      "safe_status_before": false
+    },
+    {
+      "expected": {
+        "per": 8059
+      },
+      "operation": "set_period",
+      "params": {
+        "period_counts": 8059
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "hi": 7963,
+        "lo": 96
+      },
+      "operation": "set_limits",
+      "params": {
+        "max_counts": 7963,
+        "min_counts": 96
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "active": 0,
+        "mode": "tim3_pwm_unwired_dev"
+      },
+      "operation": "a_us_status",
+      "params": {},
+      "safe_status_before": false
+    },
+    {
+      "expected": {
+        "baseline_code": 2048,
+        "count": 3,
+        "delay_us": 351,
+        "delta_code": -331,
+        "gap_us": 150,
+        "lease_ms": 100,
+        "offset_us": 0,
+        "points": 1,
+        "trig": 8,
+        "unit": "us",
+        "width_us": 198
+      },
+      "operation": "a_campaign_pwm_plan_us",
+      "params": {
+        "baseline_code": 2048,
+        "count": 3,
+        "delay_us": 351,
+        "delta_code": -331,
+        "gap_us": 150,
+        "lease_ms": 100,
+        "width_us": 198
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "baseline_code": 2048,
+        "count": 3,
+        "delay_us": 351,
+        "delta_code": -331,
+        "gap_us": 150,
+        "lease_ms": 100,
+        "offset_us": -60,
+        "points": 1,
+        "trig": 8,
+        "unit": "us",
+        "width_us": 198
+      },
+      "operation": "a_campaign_offset_us",
+      "params": {
+        "offset_us": -60
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "baseline_code": 2048,
+        "count": 3,
+        "delay_us": 351,
+        "delta_code": -331,
+        "gap_us": 150,
+        "lease_ms": 100,
+        "offset_us": -60,
+        "points": 1,
+        "trig": 8,
+        "unit": "us",
+        "width_us": 198
+      },
+      "operation": "a_campaign_us_plan_readback",
+      "params": {},
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "delay_us",
+        "first": 351,
+        "first_direction": "up",
+        "step": 10,
+        "step_direction": "up"
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "choices": 2,
+        "field": "delay_us",
+        "first": 351,
+        "index": 0,
+        "step": 10
+      },
+      "operation": "a_campaign_us_axis_readback",
+      "params": {
+        "index": 0
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "width_us",
+        "first": 198,
+        "first_direction": "up",
+        "step": 10,
+        "step_direction": "up"
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "choices": 2,
+        "field": "width_us",
+        "first": 198,
+        "index": 1,
+        "step": 10
+      },
+      "operation": "a_campaign_us_axis_readback",
+      "params": {
+        "index": 1
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_rule_begin",
+      "params": {
+        "nodes": 3,
+        "stages": 1,
+        "timeout_ms": 900
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_rule_node",
+      "params": {
+        "age_ms": 0,
+        "aux_hi": 260,
+        "aux_lo": 240,
+        "hi": 95,
+        "index": 0,
+        "kind": 1,
+        "lo": 70
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "age_ms": 0,
+        "aux_hi": 260,
+        "aux_lo": 240,
+        "hi": 95,
+        "index": 0,
+        "lo": 70,
+        "node_kind": 1
+      },
+      "operation": "a_campaign_rule_node_readback",
+      "params": {
+        "index": 0
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_rule_node",
+      "params": {
+        "age_ms": 1,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 1100,
+        "index": 1,
+        "kind": 2,
+        "lo": 900
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "age_ms": 1,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 1100,
+        "index": 1,
+        "lo": 900,
+        "node_kind": 2
+      },
+      "operation": "a_campaign_rule_node_readback",
+      "params": {
+        "index": 1
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_rule_node",
+      "params": {
+        "age_ms": 0,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 0,
+        "index": 2,
+        "kind": 5,
+        "lo": 0
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "age_ms": 0,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 0,
+        "index": 2,
+        "lo": 0,
+        "node_kind": 5
+      },
+      "operation": "a_campaign_rule_node_readback",
+      "params": {
+        "index": 2
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_rule_stage",
+      "params": {
+        "count": 3,
+        "first": 0,
+        "index": 0,
+        "max_ms": 800,
+        "min_ms": 0
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "count": 3,
+        "first": 0,
+        "index": 0,
+        "max_ms": 800,
+        "min_ms": 0
+      },
+      "operation": "a_campaign_rule_stage_readback",
+      "params": {
+        "index": 0
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {
+        "hash": 1279026146,
+        "node_mask": 7,
+        "nodes": 3,
+        "sampled_pwm": 1,
+        "stage_mask": 1,
+        "stages": 1,
+        "timeout_ms": 900,
+        "valid": 1
+      },
+      "operation": "a_campaign_rule_readback",
+      "params": {},
+      "safe_status_before": false
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_response_begin",
+      "params": {
+        "active_watchdog_ms": 500,
+        "cooldown_ms": 1,
+        "nodes": 1,
+        "timeout_ms": 100,
+        "window_end_ms": 50,
+        "window_start_ms": 0
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {},
+      "operation": "a_campaign_response_node",
+      "params": {
+        "index": 0,
+        "kind": 1,
+        "lower": 1200,
+        "maximum_gap_ms": 0,
+        "run_length": 0,
+        "upper": 1400
+      },
+      "safe_status_before": true
+    },
+    {
+      "expected": {
+        "index": 0,
+        "lower": 1200,
+        "maximum_gap_ms": 0,
+        "node_kind": 1,
+        "run_length": 0,
+        "upper": 1400
+      },
+      "operation": "a_campaign_response_node_readback",
+      "params": {
+        "index": 0
+      },
+      "safe_status_before": false
+    },
+    {
+      "expected": {
+        "active_watchdog_ms": 500,
+        "cooldown_ms": 1,
+        "hash": 2071095457,
+        "node_mask": 1,
+        "nodes": 1,
+        "timeout_ms": 100,
+        "valid": 1,
+        "window_end_ms": 50,
+        "window_start_ms": 0
+      },
+      "operation": "a_campaign_response_readback",
+      "params": {},
+      "safe_status_before": false
+    }
+  ],
+  "ram_record_reserve": 49
+}

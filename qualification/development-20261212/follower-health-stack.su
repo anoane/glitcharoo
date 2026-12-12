@@ -1,0 +1,11 @@
+platform/health.c:40:17:nv_sum	0	static
+platform/health.c:153:17:ns_of	8	static
+platform/health.c:64:17:crc32_mem.constprop	12	static
+platform/health.c:49:6:evt	24	static
+platform/health.c:100:6:health_boot	24	static
+platform/health.c:118:6:health_pass	0	static
+platform/health.c:131:5:temp_c10	24	static
+platform/health.c:157:27:selftest_board	0	static
+platform/health.c:161:28:fault_safe	0	static
+platform/health.c:166:38:fault_c	8	static
+platform/health.c:187:5:health_cmd	64	static

@@ -1,0 +1,6 @@
+{
+  "instrument_id": "simulated-standalone-a-tim4",
+  "edge_polarity": "rising",
+  "classification": "simulated",
+  "acquisition_total": 4
+}

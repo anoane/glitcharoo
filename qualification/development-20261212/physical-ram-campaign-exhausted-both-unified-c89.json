@@ -1,0 +1,2628 @@
+{
+  "campaign_final": {
+    "attempt": 4,
+    "axes": 2,
+    "dac_on": 0,
+    "error": 0,
+    "events": 2,
+    "flash_free": 20,
+    "flash_status": 0,
+    "flash_used": 2028,
+    "kind": "OK",
+    "log_free": 98,
+    "log_used": 30,
+    "log_volatile": 1,
+    "mode": 1,
+    "offset_ms": 0,
+    "points": 1,
+    "pwm_error": 0,
+    "ready": 1,
+    "rule_nodes": 0,
+    "rule_samples": 0,
+    "rule_stage": 0,
+    "rule_stages": 0,
+    "state": 4,
+    "storage": "ram",
+    "total": 4,
+    "trig": 6,
+    "trig_attempt": 0,
+    "trig_cooldown": 0,
+    "trig_hi": 0,
+    "trig_loss": 0,
+    "trig_mv": 0,
+    "trig_n": 0,
+    "trig_per": 0,
+    "trig_period_steps": 0,
+    "trig_steps": 0,
+    "trig_wait": 0,
+    "volatile": 1
+  },
+  "case": "exhausted",
+  "cleanup_a": {
+    "armed": 0,
+    "kind": "OK",
+    "out": 0,
+    "pa9": 1,
+    "unwired": 0
+  },
+  "cleanup_b_simulator": {
+    "active": 0,
+    "attempts": 4,
+    "configured": 1,
+    "dac_s_mv": "-1",
+    "kind": "OK",
+    "lease_left_ms": 0,
+    "loss": 0,
+    "matched": 0,
+    "mode": "line_to_sense_target_emulator",
+    "periods": 7307,
+    "result": 5
+  },
+  "committed": {
+    "attempt": 0,
+    "axes": 2,
+    "dac_on": 0,
+    "error": 0,
+    "events": 0,
+    "flash_free": 20,
+    "flash_status": 0,
+    "flash_used": 2028,
+    "kind": "OK",
+    "log_free": 128,
+    "log_used": 0,
+    "log_volatile": 0,
+    "mode": 1,
+    "offset_ms": 0,
+    "points": 1,
+    "pwm_error": 0,
+    "ready": 1,
+    "rule_nodes": 0,
+    "rule_samples": 0,
+    "rule_stage": 0,
+    "rule_stages": 0,
+    "state": 0,
+    "storage": "ram",
+    "total": 4,
+    "trig": 6,
+    "trig_attempt": 0,
+    "trig_cooldown": 0,
+    "trig_hi": 0,
+    "trig_loss": 0,
+    "trig_mv": 0,
+    "trig_n": 0,
+    "trig_per": 0,
+    "trig_period_steps": 0,
+    "trig_steps": 0,
+    "trig_wait": 0,
+    "volatile": 1
+  },
+  "final_a": {
+    "armed": 0,
+    "cause": 1,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "final_b": {
+    "acq_busy": 0,
+    "acq_capture": 0,
+    "acq_state": "idle",
+    "cmp": 2418,
+    "dacg": "-1",
+    "dacs": "-1",
+    "drive": 0,
+    "kind": "OK",
+    "level": "P",
+    "mod": 0,
+    "out": "Z",
+    "passive": 1,
+    "per": 8059,
+    "smod": 0,
+    "source_lease_active": 0,
+    "source_lease_enforced": 1,
+    "source_lease_left_ms": 0,
+    "target_sim": 0,
+    "target_sim_result": 5,
+    "up": 55197,
+    "vdda": 3297,
+    "watch": 0
+  },
+  "flash_after": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "flash_before": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "flash_final": {
+    "free": 20,
+    "kind": "OK",
+    "next_seq": 2028,
+    "status": 0,
+    "used": 2028
+  },
+  "hello": {
+    "a_baud": 921600,
+    "a_control": true,
+    "a_expected": "dutbus",
+    "a_identity_tokens": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+    "a_profile": "weact_stm32g474ceu6_fi_dev",
+    "a_version": 3,
+    "b_baud": 921600,
+    "b_expected": "tester",
+    "b_identity_tokens": "fw=tester ver=3 ext=weact_stm32g474ceu6_target_sim_dev profile=dual_mode acq=1",
+    "b_profile": "weact_stm32g474ceu6_target_sim_dev",
+    "boot_id": "3907646f88dc6f9a",
+    "firmware": "pico_v61",
+    "lease_ms": 5000,
+    "max_payload": 2048,
+    "measurement_only": false,
+    "ok": true,
+    "protocol": 1,
+    "queue_capacity": 32,
+    "session_limit": 128,
+    "timestamp_kind": "pico_line_processing_us",
+    "version": 61
+  },
+  "identity_a": {
+    "baud": 921600,
+    "clk": "HSE",
+    "dll": 1,
+    "ext": "weact_stm32g474ceu6_fi_dev",
+    "filt": 0,
+    "fw": "dutbus",
+    "hclk": 170000000,
+    "kind": "OK",
+    "profile": "connected_hrtim",
+    "rst": "SW",
+    "ver": 3
+  },
+  "identity_b": {
+    "acq": 1,
+    "baud": 921600,
+    "clk": "HSE",
+    "crash": 0,
+    "dll": 1,
+    "ext": "weact_stm32g474ceu6_target_sim_dev",
+    "fw": "tester",
+    "hclk": 170000000,
+    "kind": "OK",
+    "loader": 1,
+    "profile": "dual_mode",
+    "rst": "SW",
+    "ver": 3
+  },
+  "kind": "physical_ram_only_targetless_campaign",
+  "limits": "Board B emulates a target response by changing wired SENSE. Board A alone owns the four-candidate sweep and stop decision. No target rail or MCU is connected; RAM evidence is volatile.",
+  "operations": [
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3153807038,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3153869083,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 5,
+        "up": 51319,
+        "vdda": 3297,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239372077617463683d302075703d353133313920736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3520736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_status",
+      "params": {},
+      "pico_us": 3153926338,
+      "reply": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      },
+      "uart_hex": "4f4b207374617475733d3020757365643d3230323820667265653d3230206e6578745f7365713d323032380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_clear",
+      "params": {},
+      "pico_us": 3153990684,
+      "reply": {
+        "attempt": 0,
+        "axes": 0,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 0,
+        "offset_ms": 0,
+        "points": 0,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 0,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d30206f66667365745f6d733d3020706f696e74733d3020617865733d3020747269673d3020747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d666c61736820766f6c6174696c653d30206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154043399,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "set_period",
+      "params": {
+        "period_counts": 8059
+      },
+      "pico_us": 3154093734,
+      "reply": {
+        "f_Hz": 675022,
+        "f_mHz": 675021714,
+        "kind": "OK",
+        "per": 8059
+      },
+      "uart_hex": "4f4b207065723d3830353920665f6d487a3d36373530323137313420665f487a3d3637353032320a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154144321,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "set_limits",
+      "params": {
+        "max_counts": 7963,
+        "min_counts": 96
+      },
+      "pico_us": 3154204085,
+      "reply": {
+        "hi": 7963,
+        "kind": "OK",
+        "lo": 96
+      },
+      "uart_hex": "4f4b206c6f3d39362068693d373936330a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154264543,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_pwm_plan",
+      "params": {
+        "baseline_code": 2048,
+        "count": 1,
+        "delay_ms": 1,
+        "delta_code": 480,
+        "direction": "up",
+        "interval_ms": 0,
+        "lease_ms": 1000,
+        "width_ms": 1
+      },
+      "pico_us": 3154329161,
+      "reply": {
+        "attempt": 0,
+        "axes": 0,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3020747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d666c61736820766f6c6174696c653d30206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154384799,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "baseline_code",
+        "first": 2048,
+        "first_direction": "up",
+        "step": 48,
+        "step_direction": "up"
+      },
+      "pico_us": 3154441221,
+      "reply": {
+        "attempt": 0,
+        "axes": 1,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3120747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d666c61736820766f6c6174696c653d30206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154497143,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "delta_code",
+        "first": 480,
+        "first_direction": "up",
+        "step": 32,
+        "step_direction": "up"
+      },
+      "pico_us": 3154561442,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d666c61736820766f6c6174696c653d30206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154617393,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_predicate",
+      "params": {
+        "cooldown_ms": 1,
+        "maximum_mv": 1400,
+        "minimum_mv": 1200,
+        "timeout_ms": 500
+      },
+      "pico_us": 3154681673,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "flash",
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d666c61736820766f6c6174696c653d30206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154737689,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_commit_ram_unwired",
+      "params": {
+        "ack_reduced_protection": 1
+      },
+      "pico_us": 3154798334,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "log_volatile": 0,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "storage": "ram",
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 1
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3120617474656d70743d3020746f74616c3d34206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d72616d20766f6c6174696c653d31206c6f675f766f6c6174696c653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_status",
+      "params": {},
+      "pico_us": 3154853821,
+      "reply": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      },
+      "uart_hex": "4f4b207374617475733d3020757365643d3230323820667265653d3230206e6578745f7365713d323032380a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154904908,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3154966951,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 5,
+        "up": 52417,
+        "vdda": 3297,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239372077617463683d302075703d353234313720736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3520736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_config",
+      "params": {
+        "baseline_mv": 1000,
+        "high_max_ticks": 162,
+        "high_min_ticks": 150,
+        "match_periods": 16,
+        "period_max_ticks": 256,
+        "period_min_ticks": 248,
+        "release_periods": 8,
+        "response_mv": 1300,
+        "success_attempt": 64
+      },
+      "pico_us": 3155019226,
+      "reply": {
+        "active": 0,
+        "attempts": 0,
+        "configured": 1,
+        "dac_s_mv": "-1",
+        "kind": "OK",
+        "lease_left_ms": 0,
+        "loss": 0,
+        "matched": 1,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 7075,
+        "result": 0
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3020726573756c743d3020617474656d7074733d3020706572696f64733d37303735206d6174636865643d31206c6f73733d30206461635f735f6d763d2d31206c656173655f6c6566745f6d733d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3155068308,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3155130323,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 0,
+        "up": 52580,
+        "vdda": 3297,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239372077617463683d302075703d353235383020736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3020736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_run",
+      "params": {
+        "lease_ms": 10000
+      },
+      "pico_us": 3155189955,
+      "reply": {
+        "active": 1,
+        "attempts": 0,
+        "configured": 1,
+        "dac_s_mv": 1000,
+        "kind": "OK",
+        "lease_left_ms": 9999,
+        "loss": 0,
+        "matched": 0,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 0,
+        "result": 1
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3120726573756c743d3120617474656d7074733d3020706572696f64733d30206d6174636865643d30206c6f73733d30206461635f735f6d763d31303030206c656173655f6c6566745f6d733d393939390a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3155248684,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_run_ram_unwired",
+      "params": {
+        "ack_reduced_protection": 1
+      },
+      "pico_us": 3155310289,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 107,
+        "log_used": 21,
+        "log_volatile": 1,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 1,
+        "storage": "ram",
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 1
+      },
+      "uart_hex": "4f4b2073746174653d31206572726f723d302072656164793d3120617474656d70743d3020746f74616c3d34206c6f675f757365643d3231206c6f675f667265653d31303720666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d302073746f726167653d72616d20766f6c6174696c653d31206c6f675f766f6c6174696c653d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_status",
+      "params": {},
+      "pico_us": 3155364162,
+      "reply": {
+        "attempt": 4,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 2,
+        "flash_free": 20,
+        "flash_status": 0,
+        "flash_used": 2028,
+        "kind": "OK",
+        "log_free": 98,
+        "log_used": 30,
+        "log_volatile": 1,
+        "mode": 1,
+        "offset_ms": 0,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 4,
+        "storage": "ram",
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0,
+        "volatile": 1
+      },
+      "uart_hex": "4f4b2073746174653d34206572726f723d302072656164793d3120617474656d70743d3420746f74616c3d34206c6f675f757365643d3330206c6f675f667265653d393820666c6173685f7374617475733d3020666c6173685f757365643d3230323820666c6173685f667265653d3230206461635f6f6e3d30206d6f64653d31206f66667365745f6d733d3020706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d322070776d5f6572726f723d302073746f726167653d72616d20766f6c6174696c653d31206c6f675f766f6c6174696c653d310a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_status",
+      "params": {},
+      "pico_us": 3155421436,
+      "reply": {
+        "active": 1,
+        "attempts": 4,
+        "configured": 1,
+        "dac_s_mv": 1000,
+        "kind": "OK",
+        "lease_left_ms": 9767,
+        "loss": 0,
+        "matched": 0,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 7307,
+        "result": 1
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3120726573756c743d3120617474656d7074733d3420706572696f64733d37333037206d6174636865643d30206c6f73733d30206461635f735f6d763d31303030206c656173655f6c6566745f6d733d393736370a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_attempt",
+      "params": {
+        "index": 0
+      },
+      "pico_us": 3155473396,
+      "reply": {
+        "count": 16,
+        "hi_max": 156,
+        "hi_min": 155,
+        "hi_sum": 2495,
+        "index": 0,
+        "kind": "OK",
+        "mode": "line_to_sense_target_emulator",
+        "per_max": 252,
+        "per_min": 251,
+        "per_sum": 4029
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220696e6465783d3020636f756e743d3136207065725f6d696e3d323531207065725f6d61783d323532207065725f73756d3d343032392068695f6d696e3d3135352068695f6d61783d3135362068695f73756d3d323439350a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_attempt",
+      "params": {
+        "index": 1
+      },
+      "pico_us": 3155533512,
+      "reply": {
+        "count": 16,
+        "hi_max": 159,
+        "hi_min": 158,
+        "hi_sum": 2540,
+        "index": 1,
+        "kind": "OK",
+        "mode": "line_to_sense_target_emulator",
+        "per_max": 252,
+        "per_min": 251,
+        "per_sum": 4029
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220696e6465783d3120636f756e743d3136207065725f6d696e3d323531207065725f6d61783d323532207065725f73756d3d343032392068695f6d696e3d3135382068695f6d61783d3135392068695f73756d3d323534300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_attempt",
+      "params": {
+        "index": 2
+      },
+      "pico_us": 3155593634,
+      "reply": {
+        "count": 16,
+        "hi_max": 158,
+        "hi_min": 157,
+        "hi_sum": 2524,
+        "index": 2,
+        "kind": "OK",
+        "mode": "line_to_sense_target_emulator",
+        "per_max": 252,
+        "per_min": 251,
+        "per_sum": 4029
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220696e6465783d3220636f756e743d3136207065725f6d696e3d323531207065725f6d61783d323532207065725f73756d3d343032392068695f6d696e3d3135372068695f6d61783d3135382068695f73756d3d323532340a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_attempt",
+      "params": {
+        "index": 3
+      },
+      "pico_us": 3155644053,
+      "reply": {
+        "count": 16,
+        "hi_max": 161,
+        "hi_min": 160,
+        "hi_sum": 2574,
+        "index": 3,
+        "kind": "OK",
+        "mode": "line_to_sense_target_emulator",
+        "per_max": 252,
+        "per_min": 251,
+        "per_sum": 4030
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220696e6465783d3320636f756e743d3136207065725f6d696e3d323531207065725f6d61783d323532207065725f73756d3d343033302068695f6d696e3d3136302068695f6d61783d3136312068695f73756d3d323537340a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 0
+      },
+      "pico_us": 3155703577,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 20261212,
+        "event": 6,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 0,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d30207365713d3020617474656d70743d3020757074696d655f6d733d3235373338322064617461303d312064617461313d32303236313231320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 1
+      },
+      "pico_us": 3155763331,
+      "reply": {
+        "attempt": 0,
+        "data0": 4,
+        "data1": 1,
+        "event": 6,
+        "flags": 1,
+        "kind": "OK",
+        "seq": 1,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d31207365713d3120617474656d70743d3020757074696d655f6d733d3235373338322064617461303d342064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 2
+      },
+      "pico_us": 3155821875,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 1,
+        "event": 6,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 2,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d32207365713d3220617474656d70743d3020757074696d655f6d733d3235373338322064617461303d312064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 3
+      },
+      "pico_us": 3155886258,
+      "reply": {
+        "attempt": 0,
+        "data0": 6,
+        "data1": 2048,
+        "event": 6,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 3,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d33207365713d3320617474656d70743d3020757074696d655f6d733d3235373338322064617461303d362064617461313d323034380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 4
+      },
+      "pico_us": 3155936523,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1000000,
+        "event": 6,
+        "flags": 4,
+        "kind": "OK",
+        "seq": 4,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d34207365713d3420617474656d70743d3020757074696d655f6d733d3235373338322064617461303d302064617461313d313030303030300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 5
+      },
+      "pico_us": 3155993873,
+      "reply": {
+        "attempt": 0,
+        "data0": 1000000,
+        "data1": 0,
+        "event": 6,
+        "flags": 5,
+        "kind": "OK",
+        "seq": 5,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d35207365713d3520617474656d70743d3020757074696d655f6d733d3235373338322064617461303d313030303030302064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 6
+      },
+      "pico_us": 3156054028,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 1000000000,
+        "event": 6,
+        "flags": 6,
+        "kind": "OK",
+        "seq": 6,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d36207365713d3620617474656d70743d3020757074696d655f6d733d3235373338322064617461303d312064617461313d313030303030303030300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 7
+      },
+      "pico_us": 3156107288,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 0,
+        "event": 6,
+        "flags": 7,
+        "kind": "OK",
+        "seq": 7,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d37207365713d3720617474656d70743d3020757074696d655f6d733d3235373338322064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 8
+      },
+      "pico_us": 3156167446,
+      "reply": {
+        "attempt": 0,
+        "data0": 480,
+        "data1": 2,
+        "event": 6,
+        "flags": 8,
+        "kind": "OK",
+        "seq": 8,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d38207365713d3820617474656d70743d3020757074696d655f6d733d3235373338322064617461303d3438302064617461313d320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 9
+      },
+      "pico_us": 3156227585,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 0,
+        "event": 6,
+        "flags": 9,
+        "kind": "OK",
+        "seq": 9,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d39207365713d3920617474656d70743d3020757074696d655f6d733d3235373338322064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 10
+      },
+      "pico_us": 3156278687,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 2048,
+        "event": 6,
+        "flags": 10,
+        "kind": "OK",
+        "seq": 10,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3130207365713d313020617474656d70743d3020757074696d655f6d733d3235373338322064617461303d322064617461313d323034380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 11
+      },
+      "pico_us": 3156338746,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 48,
+        "event": 6,
+        "flags": 11,
+        "kind": "OK",
+        "seq": 11,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3131207365713d313120617474656d70743d3020757074696d655f6d733d3235373338322064617461303d302064617461313d34380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 12
+      },
+      "pico_us": 3156389647,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 9,
+        "event": 6,
+        "flags": 12,
+        "kind": "OK",
+        "seq": 12,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3132207365713d313220617474656d70743d3020757074696d655f6d733d3235373338322064617461303d302064617461313d390a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 13
+      },
+      "pico_us": 3156449717,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 2,
+        "event": 6,
+        "flags": 13,
+        "kind": "OK",
+        "seq": 13,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3133207365713d313320617474656d70743d3020757074696d655f6d733d3235373338322064617461303d302064617461313d320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 14
+      },
+      "pico_us": 3156509836,
+      "reply": {
+        "attempt": 0,
+        "data0": 480,
+        "data1": 0,
+        "event": 6,
+        "flags": 14,
+        "kind": "OK",
+        "seq": 14,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3134207365713d313420617474656d70743d3020757074696d655f6d733d3235373338322064617461303d3438302064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 15
+      },
+      "pico_us": 3156562551,
+      "reply": {
+        "attempt": 0,
+        "data0": 32,
+        "data1": 0,
+        "event": 6,
+        "flags": 15,
+        "kind": "OK",
+        "seq": 15,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3135207365713d313520617474656d70743d3020757074696d655f6d733d3235373338322064617461303d33322064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 16
+      },
+      "pico_us": 3156622665,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 0,
+        "event": 6,
+        "flags": 16,
+        "kind": "OK",
+        "seq": 16,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3136207365713d313620617474656d70743d3020757074696d655f6d733d3235373338322064617461303d322064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 17
+      },
+      "pico_us": 3156682409,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1200,
+        "event": 6,
+        "flags": 17,
+        "kind": "OK",
+        "seq": 17,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3137207365713d313720617474656d70743d3020757074696d655f6d733d3235373338322064617461303d302064617461313d313230300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 18
+      },
+      "pico_us": 3156742536,
+      "reply": {
+        "attempt": 0,
+        "data0": 1400,
+        "data1": 1,
+        "event": 6,
+        "flags": 18,
+        "kind": "OK",
+        "seq": 18,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3138207365713d313820617474656d70743d3020757074696d655f6d733d3235373338322064617461303d313430302064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 19
+      },
+      "pico_us": 3156802699,
+      "reply": {
+        "attempt": 0,
+        "data0": 500,
+        "data1": 3305,
+        "event": 6,
+        "flags": 19,
+        "kind": "OK",
+        "seq": 19,
+        "uptime_ms": 257382
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3139207365713d313920617474656d70743d3020757074696d655f6d733d3235373338322064617461303d3530302064617461313d333330350a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 20
+      },
+      "pico_us": 3156860927,
+      "reply": {
+        "attempt": 0,
+        "data0": 4,
+        "data1": 1,
+        "event": 1,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 20,
+        "uptime_ms": 257383
+      },
+      "uart_hex": "4f4b206576656e743d3120666c6167733d30207365713d323020617474656d70743d3020757074696d655f6d733d3235373338332064617461303d342064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 21
+      },
+      "pico_us": 3156921033,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 21,
+        "uptime_ms": 257387
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d323120617474656d70743d3020757074696d655f6d733d3235373338372064617461303d302064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 22
+      },
+      "pico_us": 3156981184,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 998,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 22,
+        "uptime_ms": 257390
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d323220617474656d70743d3020757074696d655f6d733d3235373339302064617461303d322064617461313d3939380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 23
+      },
+      "pico_us": 3157041286,
+      "reply": {
+        "attempt": 1,
+        "data0": 1,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 23,
+        "uptime_ms": 257391
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d323320617474656d70743d3120757074696d655f6d733d3235373339312064617461303d312064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 24
+      },
+      "pico_us": 3157094840,
+      "reply": {
+        "attempt": 1,
+        "data0": 2,
+        "data1": 999,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 24,
+        "uptime_ms": 257394
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d323420617474656d70743d3120757074696d655f6d733d3235373339342064617461303d322064617461313d3939390a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 25
+      },
+      "pico_us": 3157154533,
+      "reply": {
+        "attempt": 2,
+        "data0": 2,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 25,
+        "uptime_ms": 257395
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d323520617474656d70743d3220757074696d655f6d733d3235373339352064617461303d322064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 26
+      },
+      "pico_us": 3157212000,
+      "reply": {
+        "attempt": 2,
+        "data0": 2,
+        "data1": 1001,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 26,
+        "uptime_ms": 257398
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d323620617474656d70743d3220757074696d655f6d733d3235373339382064617461303d322064617461313d313030310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 27
+      },
+      "pico_us": 3157272132,
+      "reply": {
+        "attempt": 3,
+        "data0": 3,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 27,
+        "uptime_ms": 257399
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d323720617474656d70743d3320757074696d655f6d733d3235373339392064617461303d332064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 28
+      },
+      "pico_us": 3157332266,
+      "reply": {
+        "attempt": 3,
+        "data0": 2,
+        "data1": 999,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 28,
+        "uptime_ms": 257401
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d323820617474656d70743d3320757074696d655f6d733d3235373430312064617461303d322064617461313d3939390a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 29
+      },
+      "pico_us": 3157392355,
+      "reply": {
+        "attempt": 4,
+        "data0": 4,
+        "data1": 0,
+        "event": 5,
+        "flags": 4,
+        "kind": "OK",
+        "seq": 29,
+        "uptime_ms": 257401
+      },
+      "uart_hex": "4f4b206576656e743d3520666c6167733d34207365713d323920617474656d70743d3420757074696d655f6d733d3235373430312064617461303d342064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_status",
+      "params": {},
+      "pico_us": 3157450148,
+      "reply": {
+        "free": 20,
+        "kind": "OK",
+        "next_seq": 2028,
+        "status": 0,
+        "used": 2028
+      },
+      "uart_hex": "4f4b207374617475733d3020757365643d3230323820667265653d3230206e6578745f7365713d323032380a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 3157510579,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    }
+  ],
+  "passed": true,
+  "pico_raw_hex": "443631210102000000000000000000006e0200007b226f6b223a747275652c226669726d77617265223a227069636f5f763631222c2276657273696f6e223a36312c2270726f746f636f6c223a312c22626f6f745f6964223a2233393037363436663838646336663961222c226d61785f7061796c6f6164223a323034382c2271756575655f6361706163697479223a33322c2273657373696f6e5f6c696d6974223a3132382c22615f62617564223a3932313630302c22625f62617564223a3932313630302c22615f6578706563746564223a22647574627573222c22615f76657273696f6e223a332c22615f70726f66696c65223a2277656163745f73746d333267343734636575365f66695f646576222c22615f6964656e746974795f746f6b656e73223a2266773d647574627573207665723d33206578743d77656163745f73746d333267343734636575365f66695f6465762070726f66696c653d636f6e6e65637465645f687274696d222c22625f6578706563746564223a22746573746572222c22625f70726f66696c65223a2277656163745f73746d333267343734636575365f7461726765745f73696d5f646576222c22625f6964656e746974795f746f6b656e73223a2266773d746573746572207665723d33206578743d77656163745f73746d333267343734636575365f7461726765745f73696d5f6465762070726f66696c653d6475616c5f6d6f6465206163713d31222c226c656173655f6d73223a353030302c226d6561737572656d656e745f6f6e6c79223a66616c73652c22615f636f6e74726f6c223a747275652c2274696d657374616d705f6b696e64223a227069636f5f6c696e655f70726f63657373696e675f7573227def0945094436312101020000edbf7cd900000000740100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135333639353434342c22756172745f6c656e223a3132392c22756172745f686578223a22346634623230363637373364363437353734363237353733323037363635373233643333323036353738373433643737363536313633373435663733373436643333333236373334333733343633363537353336356636363639356636343635373632303730373236663636363936633635336436333666366536653635363337343635363435663638373237343639366432303633366336623364343835333435323036383633366336623364333133373330333033303330333033303330323037323733373433643533353732303634366336633364333132303632363137353634336433393332333133363330333032303636363936633734336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7de654d1034436312101020000b21666a500000000980100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135333735353734332c22756172745f6c656e223a3134372c22756172745f686578223a22346634623230363637373364373436353733373436353732323037363635373233643333323036333663366233643438353334353230363836333663366233643331333733303330333033303330333033303230373237333734336435333537323036343663366333643331323036333732363137333638336433303230366336663631363436353732336433313230363236313735363433643339333233313336333033303230363537383734336437373635363136333734356637333734366433333332363733343337333436333635373533363566373436313732363736353734356637333639366435663634363537363230373037323666363636393663363533643634373536313663356636643666363436353230363136333731336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d52c3a4854436312101020000edbf7cd901000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135333830373033382c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7db9706d064436312101020000b21666a501000000680200007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135333836393038332c22756172745f6c656e223a3235312c22756172745f686578223a2234663462323036663735373433643561323036633635373636353663336435303230373036353732336433383330333533393230363336643730336433323334333133383230366436663634336433303230363436313633373333643264333132303634363136333637336432643331323037363634363436313364333333323339333732303737363137343633363833643330323037353730336433353331333333313339323037333664366636343364333032303734363137323637363537343566373336393664336433303230373436313732363736353734356637333639366435663732363537333735366337343364333532303733366637353732363336353566366336353631373336353566363536653636366637323633363536343364333132303733366637353732363336353566366336353631373336353566363136333734363937363635336433303230373336663735373236333635356636633635363137333635356636633635363637343566366437333364333032303634373236393736363533643330323037303631373337333639373636353364333132303631363337313566363237353733373933643330323036313633373135663733373436313734363533643639363436633635323036313633373135663633363137303734373537323635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d1d16b5234436312101020000edbf7cd902000000c90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135333932363333382c22756172745f6c656e223a34342c22756172745f686578223a2234663462323037333734363137343735373333643330323037353733363536343364333233303332333832303636373236353635336433323330323036653635373837343566373336353731336433323330333233383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da1f525db4436312101020000edbf7cd903000000a40300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135333939303638342c22756172745f6c656e223a3430392c22756172745f686578223a223466346232303733373436313734363533643330323036353732373236663732336433303230373236353631363437393364333032303631373437343635366437303734336433303230373436663734363136633364333032303663366636373566373537333635363433643330323036633666363735663636373236353635336433313332333832303636366336313733363835663733373436313734373537333364333032303636366336313733363835663735373336353634336433323330333233383230363636633631373336383566363637323635363533643332333032303634363136333566366636653364333032303664366636343635336433303230366636363636373336353734356636643733336433303230373036663639366537343733336433303230363137383635373333643330323037343732363936373364333032303734373236393637356637373631363937343364333032303734373236393637356636313734373436353664373037343364333032303734373236393637356636333666366636633634366637373665336433303230373437323639363735663664373633643330323037343732363936373566363836393364333032303734373236393637356637303635373233643330323037343732363936373566366533643330323037343732363936373566373337343635373037333364333032303732373536633635356636653666363436353733336433303230373237353663363535663733373436313637363537333364333032303732373536633635356637333734363136373635336433303230373237353663363535663733363136643730366336353733336433303230373437323639363735663730363537323639366636343566373337343635373037333364333032303734373236393637356636633666373337333364333032303635373636353665373437333364333032303730373736643566363537323732366637323364333032303733373436663732363136373635336436363663363137333638323037363666366336313734363936633635336433303230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7df5e8a7d14436312101020000edbf7cd904000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343034333339392c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d93f7093d4436312101020000edbf7cd905000000c10000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343039333733342c22756172745f6c656e223a34302c22756172745f686578223a223466346232303730363537323364333833303335333932303636356636643438376133643336333733353330333233313337333133343230363635663438376133643336333733353330333233323061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d803217d14436312101020000edbf7cd906000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343134343332312c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d558040bd4436312101020000edbf7cd907000000930000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343230343038352c22756172745f6c656e223a31372c22756172745f686578223a2234663462323036633666336433393336323036383639336433373339333633333061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da4579f9f4436312101020000edbf7cd908000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343236343534332c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d3bb0a48c4436312101020000edbf7cd909000000a40300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343332393136312c22756172745f6c656e223a3430392c22756172745f686578223a223466346232303733373436313734363533643330323036353732373236663732336433303230373236353631363437393364333032303631373437343635366437303734336433303230373436663734363136633364333032303663366636373566373537333635363433643330323036633666363735663636373236353635336433313332333832303636366336313733363835663733373436313734373537333364333032303636366336313733363835663735373336353634336433323330333233383230363636633631373336383566363637323635363533643332333032303634363136333566366636653364333032303664366636343635336433313230366636363636373336353734356636643733336433303230373036663639366537343733336433313230363137383635373333643330323037343732363936373364333632303734373236393637356637373631363937343364333032303734373236393637356636313734373436353664373037343364333032303734373236393637356636333666366636633634366637373665336433303230373437323639363735663664373633643330323037343732363936373566363836393364333032303734373236393637356637303635373233643330323037343732363936373566366533643330323037343732363936373566373337343635373037333364333032303732373536633635356636653666363436353733336433303230373237353663363535663733373436313637363537333364333032303732373536633635356637333734363136373635336433303230373237353663363535663733363136643730366336353733336433303230373437323639363735663730363537323639366636343566373337343635373037333364333032303734373236393637356636633666373337333364333032303635373636353665373437333364333032303730373736643566363537323732366637323364333032303733373436663732363136373635336436363663363137333638323037363666366336313734363936633635336433303230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dad06dac34436312101020000edbf7cd90a000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343338343739392c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dd5fd4c9a4436312101020000edbf7cd90b000000a40300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343434313232312c22756172745f6c656e223a3430392c22756172745f686578223a223466346232303733373436313734363533643330323036353732373236663732336433303230373236353631363437393364333032303631373437343635366437303734336433303230373436663734363136633364333032303663366636373566373537333635363433643330323036633666363735663636373236353635336433313332333832303636366336313733363835663733373436313734373537333364333032303636366336313733363835663735373336353634336433323330333233383230363636633631373336383566363637323635363533643332333032303634363136333566366636653364333032303664366636343635336433313230366636363636373336353734356636643733336433303230373036663639366537343733336433313230363137383635373333643331323037343732363936373364333632303734373236393637356637373631363937343364333032303734373236393637356636313734373436353664373037343364333032303734373236393637356636333666366636633634366637373665336433303230373437323639363735663664373633643330323037343732363936373566363836393364333032303734373236393637356637303635373233643330323037343732363936373566366533643330323037343732363936373566373337343635373037333364333032303732373536633635356636653666363436353733336433303230373237353663363535663733373436313637363537333364333032303732373536633635356637333734363136373635336433303230373237353663363535663733363136643730366336353733336433303230373437323639363735663730363537323639366636343566373337343635373037333364333032303734373236393637356636633666373337333364333032303635373636353665373437333364333032303730373736643566363537323732366637323364333032303733373436663732363136373635336436363663363137333638323037363666366336313734363936633635336433303230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d7c7744534436312101020000edbf7cd90c000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343439373134332c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7df6a357384436312101020000edbf7cd90d000000a40300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343536313434322c22756172745f6c656e223a3430392c22756172745f686578223a223466346232303733373436313734363533643330323036353732373236663732336433303230373236353631363437393364333032303631373437343635366437303734336433303230373436663734363136633364333032303663366636373566373537333635363433643330323036633666363735663636373236353635336433313332333832303636366336313733363835663733373436313734373537333364333032303636366336313733363835663735373336353634336433323330333233383230363636633631373336383566363637323635363533643332333032303634363136333566366636653364333032303664366636343635336433313230366636363636373336353734356636643733336433303230373036663639366537343733336433313230363137383635373333643332323037343732363936373364333632303734373236393637356637373631363937343364333032303734373236393637356636313734373436353664373037343364333032303734373236393637356636333666366636633634366637373665336433303230373437323639363735663664373633643330323037343732363936373566363836393364333032303734373236393637356637303635373233643330323037343732363936373566366533643330323037343732363936373566373337343635373037333364333032303732373536633635356636653666363436353733336433303230373237353663363535663733373436313637363537333364333032303732373536633635356637333734363136373635336433303230373237353663363535663733363136643730366336353733336433303230373437323639363735663730363537323639366636343566373337343635373037333364333032303734373236393637356636633666373337333364333032303635373636353665373437333364333032303730373736643566363537323732366637323364333032303733373436663732363136373635336436363663363137333638323037363666366336313734363936633635336433303230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dc0ac827f4436312101020000edbf7cd90e000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343631373339332c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da376edff4436312101020000edbf7cd90f000000a40300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343638313637332c22756172745f6c656e223a3430392c22756172745f686578223a223466346232303733373436313734363533643330323036353732373236663732336433303230373236353631363437393364333032303631373437343635366437303734336433303230373436663734363136633364333032303663366636373566373537333635363433643330323036633666363735663636373236353635336433313332333832303636366336313733363835663733373436313734373537333364333032303636366336313733363835663735373336353634336433323330333233383230363636633631373336383566363637323635363533643332333032303634363136333566366636653364333032303664366636343635336433313230366636363636373336353734356636643733336433303230373036663639366537343733336433313230363137383635373333643332323037343732363936373364333632303734373236393637356637373631363937343364333032303734373236393637356636313734373436353664373037343364333032303734373236393637356636333666366636633634366637373665336433303230373437323639363735663664373633643330323037343732363936373566363836393364333032303734373236393637356637303635373233643330323037343732363936373566366533643330323037343732363936373566373337343635373037333364333032303732373536633635356636653666363436353733336433303230373237353663363535663733373436313637363537333364333032303732373536633635356637333734363136373635336433303230373237353663363535663733363136643730366336353733336433303230373437323639363735663730363537323639366636343566373337343635373037333364333032303734373236393637356636633666373337333364333032303635373636353665373437333364333032303730373736643566363537323732366637323364333032303733373436663732363136373635336436363663363137333638323037363666366336313734363936633635336433303230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d292d8e254436312101020000edbf7cd910000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343733373638392c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d7ec7bf454436312101020000edbf7cd911000000a00300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343739383333342c22756172745f6c656e223a3430372c22756172745f686578223a2234663462323037333734363137343635336433303230363537323732366637323364333032303732363536313634373933643331323036313734373436353664373037343364333032303734366637343631366333643334323036633666363735663735373336353634336433303230366336663637356636363732363536353364333133323338323036363663363137333638356637333734363137343735373333643330323036363663363137333638356637353733363536343364333233303332333832303636366336313733363835663636373236353635336433323330323036343631363335663666366533643330323036643666363436353364333132303666363636363733363537343566366437333364333032303730366636393665373437333364333132303631373836353733336433323230373437323639363733643336323037343732363936373566373736313639373433643330323037343732363936373566363137343734363536643730373433643330323037343732363936373566363336663666366336343666373736653364333032303734373236393637356636643736336433303230373437323639363735663638363933643330323037343732363936373566373036353732336433303230373437323639363735663665336433303230373437323639363735663733373436353730373333643330323037323735366336353566366536663634363537333364333032303732373536633635356637333734363136373635373333643330323037323735366336353566373337343631363736353364333032303732373536633635356637333631366437303663363537333364333032303734373236393637356637303635373236393666363435663733373436353730373333643330323037343732363936373566366336663733373333643330323036353736363536653734373333643330323037303737366435663635373237323666373233643330323037333734366637323631363736353364373236313664323037363666366336313734363936633635336433313230366336663637356637363666366336313734363936633635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d3447b2fd4436312101020000edbf7cd912000000c90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343835333832312c22756172745f6c656e223a34342c22756172745f686578223a2234663462323037333734363137343735373333643330323037353733363536343364333233303332333832303636373236353635336433323330323036653635373837343566373336353731336433323330333233383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d3f693e074436312101020000edbf7cd913000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135343930343930382c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da160dbb44436312101020000b21666a502000000680200007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135343936363935312c22756172745f6c656e223a3235312c22756172745f686578223a2234663462323036663735373433643561323036633635373636353663336435303230373036353732336433383330333533393230363336643730336433323334333133383230366436663634336433303230363436313633373333643264333132303634363136333637336432643331323037363634363436313364333333323339333732303737363137343633363833643330323037353730336433353332333433313337323037333664366636343364333032303734363137323637363537343566373336393664336433303230373436313732363736353734356637333639366435663732363537333735366337343364333532303733366637353732363336353566366336353631373336353566363536653636366637323633363536343364333132303733366637353732363336353566366336353631373336353566363136333734363937363635336433303230373336663735373236333635356636633635363137333635356636633635363637343566366437333364333032303634373236393736363533643330323037303631373337333639373636353364333132303631363337313566363237353733373933643330323036313633373135663733373436313734363533643639363436633635323036313633373135663633363137303734373537323635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da99863a34436312101020000b21666a503000000860100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353031393232362c22756172745f6c656e223a3133382c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303633366636653636363936373735373236353634336433313230363136333734363937363635336433303230373236353733373536633734336433303230363137343734363536643730373437333364333032303730363537323639366636343733336433373330333733353230366436313734363336383635363433643331323036633666373337333364333032303634363136333566373335663664373633643264333132303663363536313733363535663663363536363734356636643733336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d98439e1c4436312101020000edbf7cd914000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353036383330382c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dfc2038384436312101020000b21666a504000000680200007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353133303332332c22756172745f6c656e223a3235312c22756172745f686578223a2234663462323036663735373433643561323036633635373636353663336435303230373036353732336433383330333533393230363336643730336433323334333133383230366436663634336433303230363436313633373333643264333132303634363136333637336432643331323037363634363436313364333333323339333732303737363137343633363833643330323037353730336433353332333533383330323037333664366636343364333032303734363137323637363537343566373336393664336433303230373436313732363736353734356637333639366435663732363537333735366337343364333032303733366637353732363336353566366336353631373336353566363536653636366637323633363536343364333132303733366637353732363336353566366336353631373336353566363136333734363937363635336433303230373336663735373236333635356636633635363137333635356636633635363637343566366437333364333032303634373236393736363533643330323037303631373337333639373636353364333132303631363337313566363237353733373933643330323036313633373135663733373436313734363533643639363436633635323036313633373135663633363137303734373537323635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d3a2974d44436312101020000b21666a5050000008a0100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353138393935352c22756172745f6c656e223a3134302c22756172745f686578223a2234663462323036643666363436353364366336393665363535663734366635663733363536653733363535663734363137323637363537343566363536643735366336313734366637323230363336663665363636393637373537323635363433643331323036313633373436393736363533643331323037323635373337353663373433643331323036313734373436353664373037343733336433303230373036353732363936663634373333643330323036643631373436333638363536343364333032303663366637333733336433303230363436313633356637333566366437363364333133303330333032303663363536313733363535663663363536363734356636643733336433393339333933393061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d036a8a464436312101020000edbf7cd915000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353234383638342c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d84072d7f4436312101020000edbf7cd916000000a20300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353331303238392c22756172745f6c656e223a3430382c22756172745f686578223a22346634623230373337343631373436353364333132303635373237323666373233643330323037323635363136343739336433313230363137343734363536643730373433643330323037343666373436313663336433343230366336663637356637353733363536343364333233313230366336663637356636363732363536353364333133303337323036363663363137333638356637333734363137343735373333643330323036363663363137333638356637353733363536343364333233303332333832303636366336313733363835663636373236353635336433323330323036343631363335663666366533643330323036643666363436353364333132303666363636363733363537343566366437333364333032303730366636393665373437333364333132303631373836353733336433323230373437323639363733643336323037343732363936373566373736313639373433643330323037343732363936373566363137343734363536643730373433643330323037343732363936373566363336663666366336343666373736653364333032303734373236393637356636643736336433303230373437323639363735663638363933643330323037343732363936373566373036353732336433303230373437323639363735663665336433303230373437323639363735663733373436353730373333643330323037323735366336353566366536663634363537333364333032303732373536633635356637333734363136373635373333643330323037323735366336353566373337343631363736353364333032303732373536633635356637333631366437303663363537333364333032303734373236393637356637303635373236393666363435663733373436353730373333643330323037343732363936373566366336663733373333643330323036353736363536653734373333643330323037303737366435663635373237323666373233643330323037333734366637323631363736353364373236313664323037363666366336313734363936633635336433313230366336663637356637363666366336313734363936633635336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da603e6d04436312101020000edbf7cd917000000a00300007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353336343136322c22756172745f6c656e223a3430372c22756172745f686578223a2234663462323037333734363137343635336433343230363537323732366637323364333032303732363536313634373933643331323036313734373436353664373037343364333432303734366637343631366333643334323036633666363735663735373336353634336433333330323036633666363735663636373236353635336433393338323036363663363137333638356637333734363137343735373333643330323036363663363137333638356637353733363536343364333233303332333832303636366336313733363835663636373236353635336433323330323036343631363335663666366533643330323036643666363436353364333132303666363636363733363537343566366437333364333032303730366636393665373437333364333132303631373836353733336433323230373437323639363733643336323037343732363936373566373736313639373433643330323037343732363936373566363137343734363536643730373433643330323037343732363936373566363336663666366336343666373736653364333032303734373236393637356636643736336433303230373437323639363735663638363933643330323037343732363936373566373036353732336433303230373437323639363735663665336433303230373437323639363735663733373436353730373333643330323037323735366336353566366536663634363537333364333032303732373536633635356637333734363136373635373333643330323037323735366336353566373337343631363736353364333032303732373536633635356637333631366437303663363537333364333032303734373236393637356637303635373236393666363435663733373436353730373333643330323037343732363936373566366336663733373333643330323036353736363536653734373333643332323037303737366435663635373237323666373233643330323037333734366637323631363736353364373236313664323037363666366336313734363936633635336433313230366336663637356637363666366336313734363936633635336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7df2d2bc734436312101020000b21666a506000000900100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353432313433362c22756172745f6c656e223a3134332c22756172745f686578223a2234663462323036643666363436353364366336393665363535663734366635663733363536653733363535663734363137323637363537343566363536643735366336313734366637323230363336663665363636393637373537323635363433643331323036313633373436393736363533643331323037323635373337353663373433643331323036313734373436353664373037343733336433343230373036353732363936663634373333643337333333303337323036643631373436333638363536343364333032303663366637333733336433303230363436313633356637333566366437363364333133303330333032303663363536313733363535663663363536363734356636643733336433393337333633373061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dbbdc81014436312101020000b21666a5070000006e0100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353437333339362c22756172745f6c656e223a3132362c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303639366536343635373833643330323036333666373536653734336433313336323037303635373235663664363936653364333233353331323037303635373235663664363137383364333233353332323037303635373235663733373536643364333433303332333932303638363935663664363936653364333133353335323036383639356636643631373833643331333533363230363836393566373337353664336433323334333933353061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d721f7f5c4436312101020000b21666a5080000006e0100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353533333531322c22756172745f6c656e223a3132362c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303639366536343635373833643331323036333666373536653734336433313336323037303635373235663664363936653364333233353331323037303635373235663664363137383364333233353332323037303635373235663733373536643364333433303332333932303638363935663664363936653364333133353338323036383639356636643631373833643331333533393230363836393566373337353664336433323335333433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d0d4caf8d4436312101020000b21666a5090000006e0100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353539333633342c22756172745f6c656e223a3132362c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303639366536343635373833643332323036333666373536653734336433313336323037303635373235663664363936653364333233353331323037303635373235663664363137383364333233353332323037303635373235663733373536643364333433303332333932303638363935663664363936653364333133353337323036383639356636643631373833643331333533383230363836393566373337353664336433323335333233343061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d6001913a4436312101020000b21666a50a0000006e0100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135353634343035332c22756172745f6c656e223a3132362c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303639366536343635373833643333323036333666373536653734336433313336323037303635373235663664363936653364333233353331323037303635373235663664363137383364333233353332323037303635373235663733373536643364333433303333333032303638363935663664363936653364333133363330323036383639356636643631373833643331333633313230363836393566373337353664336433323335333733343061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d42c518ff4436312101020000edbf7cd918000000070100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353730333537372c22756172745f6c656e223a37352c22756172745f686578223a22346634623230363537363635366537343364333632303636366336313637373333643330323037333635373133643330323036313734373436353664373037343364333032303735373037343639366436353566366437333364333233353337333333383332323036343631373436313330336433313230363436313734363133313364333233303332333633313332333133323061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d902de6a44436312101020000edbf7cd919000000f90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353736333333312c22756172745f6c656e223a36382c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333132303733363537313364333132303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643334323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d7acd540a4436312101020000edbf7cd91a000000f90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353832313837352c22756172745f6c656e223a36382c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333232303733363537313364333232303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da5bb4f624436312101020000edbf7cd91b000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353838363235382c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333332303733363537313364333332303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643336323036343631373436313331336433323330333433383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d4ae683ed4436312101020000edbf7cd91c000000050100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353933363532332c22756172745f6c656e223a37342c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333432303733363537313364333432303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643330323036343631373436313331336433313330333033303330333033303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d10fe07fc4436312101020000edbf7cd91d000000050100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135353939333837332c22756172745f6c656e223a37342c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333532303733363537313364333532303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331333033303330333033303330323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d2c4bf5cf4436312101020000edbf7cd91e0000000b0100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363035343032382c22756172745f6c656e223a37372c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333632303733363537313364333632303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331323036343631373436313331336433313330333033303330333033303330333033303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7de461635a4436312101020000edbf7cd91f000000f90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363130373238382c22756172745f6c656e223a36382c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333732303733363537313364333732303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dd821e7584436312101020000edbf7cd920000000fd0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363136373434362c22756172745f6c656e223a37302c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433383230373336353731336433383230363137343734363536643730373433643330323037353730373436393664363535663664373333643332333533373333333833323230363436313734363133303364333433383330323036343631373436313331336433323061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d753336ff4436312101020000edbf7cd921000000f90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363232373538352c22756172745f6c656e223a36382c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333932303733363537313364333932303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d766a4d004436312101020000edbf7cd922000000030100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363237383638372c22756172745f6c656e223a37332c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313330323037333635373133643331333032303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643332323036343631373436313331336433323330333433383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7dffdb1b554436312101020000edbf7cd923000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363333383734362c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333133313230373336353731336433313331323036313734373436353664373037343364333032303735373037343639366436353566366437333364333233353337333333383332323036343631373436313330336433303230363436313734363133313364333433383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d457291c94436312101020000edbf7cd924000000fd0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363338393634372c22756172745f6c656e223a37302c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313332323037333635373133643331333232303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643330323036343631373436313331336433393061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d763cffd14436312101020000edbf7cd925000000fd0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363434393731372c22756172745f6c656e223a37302c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313333323037333635373133643331333332303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643330323036343631373436313331336433323061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d1b8fe94a4436312101020000edbf7cd926000000010100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363530393833362c22756172745f6c656e223a37322c22756172745f686578223a22346634623230363537363635366537343364333632303636366336313637373333643331333432303733363537313364333133343230363137343734363536643730373433643330323037353730373436393664363535663664373333643332333533373333333833323230363436313734363133303364333433383330323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7db698af934436312101020000edbf7cd927000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363536323535312c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433363230363636633631363737333364333133353230373336353731336433313335323036313734373436353664373037343364333032303735373037343639366436353566366437333364333233353337333333383332323036343631373436313330336433333332323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d8fdd00384436312101020000edbf7cd928000000fd0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363632323636352c22756172745f6c656e223a37302c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313336323037333635373133643331333632303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643332323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d6e9c1efd4436312101020000edbf7cd929000000030100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363638323430392c22756172745f6c656e223a37332c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313337323037333635373133643331333732303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643330323036343631373436313331336433313332333033303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d293552f64436312101020000edbf7cd92a000000030100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363734323533362c22756172745f6c656e223a37332c22756172745f686578223a223466346232303635373636353665373433643336323036363663363136373733336433313338323037333635373133643331333832303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333232303634363137343631333033643331333433303330323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d1fd0126b4436312101020000edbf7cd92b000000070100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363830323639392c22756172745f6c656e223a37352c22756172745f686578223a22346634623230363537363635366537343364333632303636366336313637373333643331333932303733363537313364333133393230363137343734363536643730373433643330323037353730373436393664363535663664373333643332333533373333333833323230363436313734363133303364333533303330323036343631373436313331336433333333333033353061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d5f8d71194436312101020000edbf7cd92c000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363836303932372c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333132303636366336313637373333643330323037333635373133643332333032303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333332303634363137343631333033643334323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d6572a89e4436312101020000edbf7cd92d000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363932313033332c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333232303636366336313637373333643330323037333635373133643332333132303631373437343635366437303734336433303230373537303734363936643635356636643733336433323335333733333338333732303634363137343631333033643330323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d80b5bd994436312101020000edbf7cd92e000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135363938313138342c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433333230363636633631363737333364333232303733363537313364333233323230363137343734363536643730373433643330323037353730373436393664363535663664373333643332333533373333333933303230363436313734363133303364333232303634363137343631333133643339333933383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d5325798b4436312101020000edbf7cd92f000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373034313238362c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333232303636366336313637373333643330323037333635373133643332333332303631373437343635366437303734336433313230373537303734363936643635356636643733336433323335333733333339333132303634363137343631333033643331323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d16a487f84436312101020000edbf7cd930000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373039343834302c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433333230363636633631363737333364333232303733363537313364333233343230363137343734363536643730373433643331323037353730373436393664363535663664373333643332333533373333333933343230363436313734363133303364333232303634363137343631333133643339333933393061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d0e5f68e14436312101020000edbf7cd931000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373135343533332c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333232303636366336313637373333643330323037333635373133643332333532303631373437343635366437303734336433323230373537303734363936643635356636643733336433323335333733333339333532303634363137343631333033643332323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7db11098e04436312101020000edbf7cd932000000010100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373231323030302c22756172745f6c656e223a37322c22756172745f686578223a22346634623230363537363635366537343364333332303636366336313637373333643332323037333635373133643332333632303631373437343635366437303734336433323230373537303734363936643635356636643733336433323335333733333339333832303634363137343631333033643332323036343631373436313331336433313330333033313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d97d2af524436312101020000edbf7cd933000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373237323133322c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333232303636366336313637373333643330323037333635373133643332333732303631373437343635366437303734336433333230373537303734363936643635356636643733336433323335333733333339333932303634363137343631333033643333323036343631373436313331336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d61980c754436312101020000edbf7cd934000000ff0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373333323236362c22756172745f6c656e223a37312c22756172745f686578223a2234663462323036353736363536653734336433333230363636633631363737333364333232303733363537313364333233383230363137343734363536643730373433643333323037353730373436393664363535663664373333643332333533373334333033313230363436313734363133303364333232303634363137343631333133643339333933393061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d11d20e274436312101020000edbf7cd935000000fb0000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373339323335352c22756172745f6c656e223a36392c22756172745f686578223a22346634623230363537363635366537343364333532303636366336313637373333643334323037333635373133643332333932303631373437343635366437303734336433343230373537303734363936643635356636643733336433323335333733343330333132303634363137343631333033643334323036343631373436313331336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7de8e3c4644436312101020000edbf7cd936000000c90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373435303134382c22756172745f6c656e223a34342c22756172745f686578223a2234663462323037333734363137343735373333643330323037353733363536343364333233303332333832303636373236353635336433323330323036653635373837343566373336353731336433323330333233383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7df8c116854436312101020000edbf7cd937000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373531303537392c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7da564ed1b4436312101020000edbf7cd938000000b30000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373537303232302c22756172745f6c656e223a33332c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303730363133393364333132303735366537373639373236353634336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d22a2c0e34436312101020000b21666a50b000000860100007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135373633313632352c22756172745f6c656e223a3133382c22756172745f686578223a22346634623230366436663634363533643663363936653635356637343666356637333635366537333635356637343631373236373635373435663635366437353663363137343666373232303633366636653636363936373735373236353634336433313230363136333734363937363635336433303230373236353733373536633734336433353230363137343734363536643730373437333364333432303730363537323639366636343733336433373333333033373230366436313734363336383635363433643330323036633666373337333364333032303634363136333566373335663664373633643264333132303663363536313733363535663663363536363734356636643733336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d50cd413c4436312101020000edbf7cd939000000130100007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373639313030332c22756172745f6c656e223a38312c22756172745f686578223a22346634623230363137323664363536343364333032303666373537343364333032303636366337343364333032303633363137353733363533643331323037303631333933643331323037303631333133303364333132303730373236663734356637333734363137343635336433313230373536653737363937323635363433643330323036343631363335663666366533643330323036383632336433313061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7de688d9574436312101020000b21666a50c000000680200007b226f6b223a747275652c22646576696365223a2242222c227069636f5f7573223a333135373734373138322c22756172745f6c656e223a3235312c22756172745f686578223a2234663462323036663735373433643561323036633635373636353663336435303230373036353732336433383330333533393230363336643730336433323334333133383230366436663634336433303230363436313633373333643264333132303634363136333637336432643331323037363634363436313364333333323339333732303737363137343633363833643330323037353730336433353335333133393337323037333664366636343364333032303734363137323637363537343566373336393664336433303230373436313732363736353734356637333639366435663732363537333735366337343364333532303733366637353732363336353566366336353631373336353566363536653636366637323633363536343364333132303733366637353732363336353566366336353631373336353566363136333734363937363635336433303230373336663735373236333635356636633635363137333635356636633635363637343566366437333364333032303634373236393736363533643330323037303631373337333639373636353364333132303631363337313566363237353733373933643330323036313633373135663733373436313734363533643639363436633635323036313633373135663633363137303734373537323635336433303061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d15c3ba0f4436312101020000edbf7cd93a000000c90000007b226f6b223a747275652c22646576696365223a2241222c227069636f5f7573223a333135373830333937352c22756172745f6c656e223a34342c22756172745f686578223a2234663462323037333734363137343735373333643330323037353733363536343364333233303332333832303636373236353635336433323330323036653635373837343566373336353731336433323330333233383061222c2271756575655f64726f70706564223a302c22756172745f6372635f76616c6964223a6e756c6c7d6f0931244436312101020000edbf7cd93b000000190000007b226f6b223a747275652c22636c6f736564223a747275657de5e77e914436312101020000b21666a50d000000190000007b226f6b223a747275652c22636c6f736564223a747275657d888c2380",
+  "pico_serial": "B182FB16D12053F4",
+  "pico_transmissions": [
+    {
+      "monotonic_s": 2464246.309236,
+      "request_hex": "443631210101000000000000000000000e0000007b226f70223a2268656c6c6f227d71e61945",
+      "sequence": 0,
+      "session": 0
+    },
+    {
+      "monotonic_s": 2464246.369377708,
+      "request_hex": "4436312101010000edbf7cd9000000001a0000007b22646576696365223a2241222c226f70223a226f70656e227d29b79cb7",
+      "sequence": 0,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.429538666,
+      "request_hex": "4436312101010000b21666a5000000001a0000007b22646576696365223a2242222c226f70223a226f70656e227d8f512420",
+      "sequence": 0,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464246.481505541,
+      "request_hex": "4436312101010000edbf7cd9010000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d2853d0de",
+      "sequence": 1,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.541629916,
+      "request_hex": "4436312101010000b21666a5010000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d45d94788",
+      "sequence": 1,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464246.601039625,
+      "request_hex": "4436312101010000edbf7cd902000000170000007b226f70223a22615f666c6173685f737461747573227d1de8bcd3",
+      "sequence": 2,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.66115475,
+      "request_hex": "4436312101010000edbf7cd903000000190000007b226f70223a22615f63616d706169676e5f636c656172227da66b22b0",
+      "sequence": 3,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.717875625,
+      "request_hex": "4436312101010000edbf7cd9040000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d64700c71",
+      "sequence": 4,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.768398833,
+      "request_hex": "4436312101010000edbf7cd905000000280000007b226f70223a227365745f706572696f64222c22706572696f645f636f756e7473223a383035397daf235018",
+      "sequence": 5,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.818792833,
+      "request_hex": "4436312101010000edbf7cd9060000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d36671eec",
+      "sequence": 6,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.878912083,
+      "request_hex": "4436312101010000edbf7cd907000000350000007b226d61785f636f756e7473223a373936332c226d696e5f636f756e7473223a39362c226f70223a227365745f6c696d697473227dbacb65ca",
+      "sequence": 7,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.939023,
+      "request_hex": "4436312101010000edbf7cd9080000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d0a0f8289",
+      "sequence": 8,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464246.999150291,
+      "request_hex": "4436312101010000edbf7cd909000000970000007b22626173656c696e655f636f6465223a323034382c22636f756e74223a312c2264656c61795f6d73223a312c2264656c74615f636f6465223a3438302c22646972656374696f6e223a227570222c22696e74657276616c5f6d73223a302c226c656173655f6d73223a313030302c226f70223a22615f63616d706169676e5f70776d5f706c616e222c2277696474685f6d73223a317d526380db",
+      "sequence": 9,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.059277666,
+      "request_hex": "4436312101010000edbf7cd90a0000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d58189014",
+      "sequence": 10,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.111470958,
+      "request_hex": "4436312101010000edbf7cd90b000000800000007b2263686f69636573223a322c226669656c64223a22626173656c696e655f636f6465222c226669727374223a323034382c2266697273745f646972656374696f6e223a227570222c226f70223a22615f63616d706169676e5f61786973222c2273746570223a34382c22737465705f646972656374696f6e223a227570227d9bb41245",
+      "sequence": 11,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.171607583,
+      "request_hex": "4436312101010000edbf7cd90c0000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227def27d768",
+      "sequence": 12,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.231724916,
+      "request_hex": "4436312101010000edbf7cd90d0000007c0000007b2263686f69636573223a322c226669656c64223a2264656c74615f636f6465222c226669727374223a3438302c2266697273745f646972656374696f6e223a227570222c226f70223a22615f63616d706169676e5f61786973222c2273746570223a33322c22737465705f646972656374696f6e223a227570227d8947fe38",
+      "sequence": 13,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.291860416,
+      "request_hex": "4436312101010000edbf7cd90e0000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227dbd30c5f5",
+      "sequence": 14,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.351985166,
+      "request_hex": "4436312101010000edbf7cd90f000000620000007b22636f6f6c646f776e5f6d73223a312c226d6178696d756d5f6d76223a313430302c226d696e696d756d5f6d76223a313230302c226f70223a22615f63616d706169676e5f707265646963617465222c2274696d656f75745f6d73223a3530307d2b801d1a",
+      "sequence": 15,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.412124833,
+      "request_hex": "4436312101010000edbf7cd9100000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d97f7efa3",
+      "sequence": 16,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.468482833,
+      "request_hex": "4436312101010000edbf7cd911000000410000007b2261636b5f726564756365645f70726f74656374696f6e223a312c226f70223a22615f63616d706169676e5f636f6d6d69745f72616d5f756e7769726564227d689fec9e",
+      "sequence": 17,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.5286015,
+      "request_hex": "4436312101010000edbf7cd912000000170000007b226f70223a22615f666c6173685f737461747573227d0d65c23d",
+      "sequence": 18,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.579384,
+      "request_hex": "4436312101010000edbf7cd9130000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d6ceb7470",
+      "sequence": 19,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.639510125,
+      "request_hex": "4436312101010000b21666a5020000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227dbec5dc5b",
+      "sequence": 2,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464247.692035166,
+      "request_hex": "4436312101010000b21666a503000000d40000007b22626173656c696e655f6d76223a313030302c22686967685f6d61785f7469636b73223a3136322c22686967685f6d696e5f7469636b73223a3135302c226d617463685f706572696f6473223a31362c226f70223a227461726765745f73696d5f636f6e666967222c22706572696f645f6d61785f7469636b73223a3235362c22706572696f645f6d696e5f7469636b73223a3234382c2272656c656173655f706572696f6473223a382c22726573706f6e73655f6d76223a313330302c22737563636573735f617474656d7074223a36347d449c8431",
+      "sequence": 3,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464247.7427925,
+      "request_hex": "4436312101010000edbf7cd9140000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d72dfba42",
+      "sequence": 20,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.802905583,
+      "request_hex": "4436312101010000b21666a5040000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d09fa9b27",
+      "sequence": 4,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464247.863038541,
+      "request_hex": "4436312101010000b21666a505000000280000007b226c656173655f6d73223a31303030302c226f70223a227461726765745f73696d5f72756e227d60e327b8",
+      "sequence": 5,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464247.923169291,
+      "request_hex": "4436312101010000edbf7cd9150000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227ddbd4330c",
+      "sequence": 21,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464247.980060125,
+      "request_hex": "4436312101010000edbf7cd9160000003e0000007b2261636b5f726564756365645f70726f74656374696f6e223a312c226f70223a22615f63616d706169676e5f72756e5f72616d5f756e7769726564227d2a2d752f",
+      "sequence": 22,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.035037375,
+      "request_hex": "4436312101010000edbf7cd9170000001a0000007b226f70223a22615f63616d706169676e5f737461747573227d1a3a3ce6",
+      "sequence": 23,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.095170958,
+      "request_hex": "4436312101010000b21666a5060000001a0000007b226f70223a227461726765745f73696d5f737461747573227d00b27f91",
+      "sequence": 6,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464248.147154791,
+      "request_hex": "4436312101010000b21666a507000000250000007b22696e646578223a302c226f70223a227461726765745f73696d5f617474656d7074227d89a2f83a",
+      "sequence": 7,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464248.207284875,
+      "request_hex": "4436312101010000b21666a508000000250000007b22696e646578223a312c226f70223a227461726765745f73696d5f617474656d7074227d55dbabfb",
+      "sequence": 8,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464248.267410958,
+      "request_hex": "4436312101010000b21666a509000000250000007b22696e646578223a322c226f70223a227461726765745f73696d5f617474656d7074227d3ef4e35a",
+      "sequence": 9,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464248.31785275,
+      "request_hex": "4436312101010000b21666a50a000000250000007b22696e646578223a332c226f70223a227461726765745f73696d5f617474656d7074227db6779d64",
+      "sequence": 10,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464248.377988083,
+      "request_hex": "4436312101010000edbf7cd918000000210000007b22696e646578223a302c226f70223a22615f63616d706169676e5f6c6f67227deba10a98",
+      "sequence": 24,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.437901375,
+      "request_hex": "4436312101010000edbf7cd919000000210000007b22696e646578223a312c226f70223a22615f63616d706169676e5f6c6f67227d6d5438f1",
+      "sequence": 25,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.496462333,
+      "request_hex": "4436312101010000edbf7cd91a000000210000007b22696e646578223a322c226f70223a22615f63616d706169676e5f6c6f67227de74a6f4a",
+      "sequence": 26,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.56078825,
+      "request_hex": "4436312101010000edbf7cd91b000000210000007b22696e646578223a332c226f70223a22615f63616d706169676e5f6c6f67227d61bf5d23",
+      "sequence": 27,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.6110025,
+      "request_hex": "4436312101010000edbf7cd91c000000210000007b22696e646578223a342c226f70223a22615f63616d706169676e5f6c6f67227db271b0e7",
+      "sequence": 28,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.668362458,
+      "request_hex": "4436312101010000edbf7cd91d000000210000007b22696e646578223a352c226f70223a22615f63616d706169676e5f6c6f67227d3484828e",
+      "sequence": 29,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.728488541,
+      "request_hex": "4436312101010000edbf7cd91e000000210000007b22696e646578223a362c226f70223a22615f63616d706169676e5f6c6f67227dbe9ad535",
+      "sequence": 30,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.781875875,
+      "request_hex": "4436312101010000edbf7cd91f000000210000007b22696e646578223a372c226f70223a22615f63616d706169676e5f6c6f67227d386fe75c",
+      "sequence": 31,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.841985791,
+      "request_hex": "4436312101010000edbf7cd920000000210000007b22696e646578223a382c226f70223a22615f63616d706169676e5f6c6f67227d71496c88",
+      "sequence": 32,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.902103125,
+      "request_hex": "4436312101010000edbf7cd921000000210000007b22696e646578223a392c226f70223a22615f63616d706169676e5f6c6f67227df7bc5ee1",
+      "sequence": 33,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464248.953102041,
+      "request_hex": "4436312101010000edbf7cd922000000220000007b22696e646578223a31302c226f70223a22615f63616d706169676e5f6c6f67227da8e118fd",
+      "sequence": 34,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.013246708,
+      "request_hex": "4436312101010000edbf7cd923000000220000007b22696e646578223a31312c226f70223a22615f63616d706169676e5f6c6f67227d610004dd",
+      "sequence": 35,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.064111625,
+      "request_hex": "4436312101010000edbf7cd924000000220000007b22696e646578223a31322c226f70223a22615f63616d706169676e5f6c6f67227d413b5454",
+      "sequence": 36,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.124235791,
+      "request_hex": "4436312101010000edbf7cd925000000220000007b22696e646578223a31332c226f70223a22615f63616d706169676e5f6c6f67227d88da4874",
+      "sequence": 37,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.184353333,
+      "request_hex": "4436312101010000edbf7cd926000000220000007b22696e646578223a31342c226f70223a22615f63616d706169676e5f6c6f67227d8c666b7d",
+      "sequence": 38,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.237061041,
+      "request_hex": "4436312101010000edbf7cd927000000220000007b22696e646578223a31352c226f70223a22615f63616d706169676e5f6c6f67227d4587775d",
+      "sequence": 39,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.297173041,
+      "request_hex": "4436312101010000edbf7cd928000000220000007b22696e646578223a31362c226f70223a22615f63616d706169676e5f6c6f67227dd288bcdd",
+      "sequence": 40,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.356906041,
+      "request_hex": "4436312101010000edbf7cd929000000220000007b22696e646578223a31372c226f70223a22615f63616d706169676e5f6c6f67227d1b69a0fd",
+      "sequence": 41,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.4170155,
+      "request_hex": "4436312101010000edbf7cd92a000000220000007b22696e646578223a31382c226f70223a22615f63616d706169676e5f6c6f67227da1e98e26",
+      "sequence": 42,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.477132916,
+      "request_hex": "4436312101010000edbf7cd92b000000220000007b22696e646578223a31392c226f70223a22615f63616d706169676e5f6c6f67227d68089206",
+      "sequence": 43,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.535450125,
+      "request_hex": "4436312101010000edbf7cd92c000000220000007b22696e646578223a32302c226f70223a22615f63616d706169676e5f6c6f67227daa7519b1",
+      "sequence": 44,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.5955665,
+      "request_hex": "4436312101010000edbf7cd92d000000220000007b22696e646578223a32312c226f70223a22615f63616d706169676e5f6c6f67227d63940591",
+      "sequence": 45,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.655678958,
+      "request_hex": "4436312101010000edbf7cd92e000000220000007b22696e646578223a32322c226f70223a22615f63616d706169676e5f6c6f67227d38b620f1",
+      "sequence": 46,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.715801208,
+      "request_hex": "4436312101010000edbf7cd92f000000220000007b22696e646578223a32332c226f70223a22615f63616d706169676e5f6c6f67227df1573cd1",
+      "sequence": 47,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.769336166,
+      "request_hex": "4436312101010000edbf7cd930000000220000007b22696e646578223a32342c226f70223a22615f63616d706169676e5f6c6f67227d57afc72b",
+      "sequence": 48,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.82906375,
+      "request_hex": "4436312101010000edbf7cd931000000220000007b22696e646578223a32352c226f70223a22615f63616d706169676e5f6c6f67227d9e4edb0b",
+      "sequence": 49,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.886516375,
+      "request_hex": "4436312101010000edbf7cd932000000220000007b22696e646578223a32362c226f70223a22615f63616d706169676e5f6c6f67227dc56cfe6b",
+      "sequence": 50,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464249.946629166,
+      "request_hex": "4436312101010000edbf7cd933000000220000007b22696e646578223a32372c226f70223a22615f63616d706169676e5f6c6f67227d0c8de24b",
+      "sequence": 51,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.006756458,
+      "request_hex": "4436312101010000edbf7cd934000000220000007b22696e646578223a32382c226f70223a22615f63616d706169676e5f6c6f67227dcd14b979",
+      "sequence": 52,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.066876416,
+      "request_hex": "4436312101010000edbf7cd935000000220000007b22696e646578223a32392c226f70223a22615f63616d706169676e5f6c6f67227d04f5a559",
+      "sequence": 53,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.124949791,
+      "request_hex": "4436312101010000edbf7cd936000000170000007b226f70223a22615f666c6173685f737461747573227d28dad101",
+      "sequence": 54,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.185073541,
+      "request_hex": "4436312101010000edbf7cd9370000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227da59d4cf6",
+      "sequence": 55,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.245207875,
+      "request_hex": "4436312101010000edbf7cd9380000000d0000007b226f70223a2273746f70227de51c0d91",
+      "sequence": 56,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.305329541,
+      "request_hex": "4436312101010000b21666a50b000000180000007b226f70223a227461726765745f73696d5f73746f70227d8dc26a2f",
+      "sequence": 11,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464250.365469375,
+      "request_hex": "4436312101010000edbf7cd9390000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d99f5d093",
+      "sequence": 57,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.4197495,
+      "request_hex": "4436312101010000b21666a50c0000001f0000007b226f70223a227175657279222c227175657279223a22737461747573227d82ad403e",
+      "sequence": 12,
+      "session": 2774931122
+    },
+    {
+      "monotonic_s": 2464250.478741916,
+      "request_hex": "4436312101010000edbf7cd93a000000170000007b226f70223a22615f666c6173685f737461747573227de43f714d",
+      "sequence": 58,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.529795625,
+      "request_hex": "4436312101010000edbf7cd93b0000000e0000007b226f70223a22636c6f7365227dcde0a12d",
+      "sequence": 59,
+      "session": 3648831469
+    },
+    {
+      "monotonic_s": 2464250.579903666,
+      "request_hex": "4436312101010000b21666a50d0000000e0000007b226f70223a22636c6f7365227d058a3b7b",
+      "sequence": 13,
+      "session": 2774931122
+    }
+  ],
+  "ram_layout": {
+    "attempt_records": 10,
+    "config_records": 20
+  },
+  "ram_records": [
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 20261212,
+      "event": 6,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 0,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 4,
+      "data1": 1,
+      "event": 6,
+      "flags": 1,
+      "kind": "OK",
+      "seq": 1,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 1,
+      "event": 6,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 2,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 6,
+      "data1": 2048,
+      "event": 6,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 3,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1000000,
+      "event": 6,
+      "flags": 4,
+      "kind": "OK",
+      "seq": 4,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1000000,
+      "data1": 0,
+      "event": 6,
+      "flags": 5,
+      "kind": "OK",
+      "seq": 5,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 1000000000,
+      "event": 6,
+      "flags": 6,
+      "kind": "OK",
+      "seq": 6,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 0,
+      "event": 6,
+      "flags": 7,
+      "kind": "OK",
+      "seq": 7,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 480,
+      "data1": 2,
+      "event": 6,
+      "flags": 8,
+      "kind": "OK",
+      "seq": 8,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 0,
+      "event": 6,
+      "flags": 9,
+      "kind": "OK",
+      "seq": 9,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 2048,
+      "event": 6,
+      "flags": 10,
+      "kind": "OK",
+      "seq": 10,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 48,
+      "event": 6,
+      "flags": 11,
+      "kind": "OK",
+      "seq": 11,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 9,
+      "event": 6,
+      "flags": 12,
+      "kind": "OK",
+      "seq": 12,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 2,
+      "event": 6,
+      "flags": 13,
+      "kind": "OK",
+      "seq": 13,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 480,
+      "data1": 0,
+      "event": 6,
+      "flags": 14,
+      "kind": "OK",
+      "seq": 14,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 32,
+      "data1": 0,
+      "event": 6,
+      "flags": 15,
+      "kind": "OK",
+      "seq": 15,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 0,
+      "event": 6,
+      "flags": 16,
+      "kind": "OK",
+      "seq": 16,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1200,
+      "event": 6,
+      "flags": 17,
+      "kind": "OK",
+      "seq": 17,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 1400,
+      "data1": 1,
+      "event": 6,
+      "flags": 18,
+      "kind": "OK",
+      "seq": 18,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 500,
+      "data1": 3305,
+      "event": 6,
+      "flags": 19,
+      "kind": "OK",
+      "seq": 19,
+      "uptime_ms": 257382
+    },
+    {
+      "attempt": 0,
+      "data0": 4,
+      "data1": 1,
+      "event": 1,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 20,
+      "uptime_ms": 257383
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 21,
+      "uptime_ms": 257387
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 998,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 22,
+      "uptime_ms": 257390
+    },
+    {
+      "attempt": 1,
+      "data0": 1,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 23,
+      "uptime_ms": 257391
+    },
+    {
+      "attempt": 1,
+      "data0": 2,
+      "data1": 999,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 24,
+      "uptime_ms": 257394
+    },
+    {
+      "attempt": 2,
+      "data0": 2,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 25,
+      "uptime_ms": 257395
+    },
+    {
+      "attempt": 2,
+      "data0": 2,
+      "data1": 1001,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 26,
+      "uptime_ms": 257398
+    },
+    {
+      "attempt": 3,
+      "data0": 3,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 27,
+      "uptime_ms": 257399
+    },
+    {
+      "attempt": 3,
+      "data0": 2,
+      "data1": 999,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 28,
+      "uptime_ms": 257401
+    },
+    {
+      "attempt": 4,
+      "data0": 4,
+      "data1": 0,
+      "event": 5,
+      "flags": 4,
+      "kind": "OK",
+      "seq": 29,
+      "uptime_ms": 257401
+    }
+  ],
+  "run_start": {
+    "attempt": 0,
+    "axes": 2,
+    "dac_on": 0,
+    "error": 0,
+    "events": 0,
+    "flash_free": 20,
+    "flash_status": 0,
+    "flash_used": 2028,
+    "kind": "OK",
+    "log_free": 107,
+    "log_used": 21,
+    "log_volatile": 1,
+    "mode": 1,
+    "offset_ms": 0,
+    "points": 1,
+    "pwm_error": 0,
+    "ready": 1,
+    "rule_nodes": 0,
+    "rule_samples": 0,
+    "rule_stage": 0,
+    "rule_stages": 0,
+    "state": 1,
+    "storage": "ram",
+    "total": 4,
+    "trig": 6,
+    "trig_attempt": 0,
+    "trig_cooldown": 0,
+    "trig_hi": 0,
+    "trig_loss": 0,
+    "trig_mv": 0,
+    "trig_n": 0,
+    "trig_per": 0,
+    "trig_period_steps": 0,
+    "trig_steps": 0,
+    "trig_wait": 0,
+    "volatile": 1
+  },
+  "success_attempt": 64,
+  "target_attempt_waveforms": [
+    {
+      "count": 16,
+      "hi_max": 156,
+      "hi_min": 155,
+      "hi_sum": 2495,
+      "index": 0,
+      "kind": "OK",
+      "mode": "line_to_sense_target_emulator",
+      "per_max": 252,
+      "per_min": 251,
+      "per_sum": 4029
+    },
+    {
+      "count": 16,
+      "hi_max": 159,
+      "hi_min": 158,
+      "hi_sum": 2540,
+      "index": 1,
+      "kind": "OK",
+      "mode": "line_to_sense_target_emulator",
+      "per_max": 252,
+      "per_min": 251,
+      "per_sum": 4029
+    },
+    {
+      "count": 16,
+      "hi_max": 158,
+      "hi_min": 157,
+      "hi_sum": 2524,
+      "index": 2,
+      "kind": "OK",
+      "mode": "line_to_sense_target_emulator",
+      "per_max": 252,
+      "per_min": 251,
+      "per_sum": 4029
+    },
+    {
+      "count": 16,
+      "hi_max": 161,
+      "hi_min": 160,
+      "hi_sum": 2574,
+      "index": 3,
+      "kind": "OK",
+      "mode": "line_to_sense_target_emulator",
+      "per_max": 252,
+      "per_min": 251,
+      "per_sum": 4030
+    }
+  ],
+  "target_final": {
+    "active": 1,
+    "attempts": 4,
+    "configured": 1,
+    "dac_s_mv": 1000,
+    "kind": "OK",
+    "lease_left_ms": 9767,
+    "loss": 0,
+    "matched": 0,
+    "mode": "line_to_sense_target_emulator",
+    "periods": 7307,
+    "result": 1
+  }
+}

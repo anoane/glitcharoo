@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-node-kind-reviewed.bin",
+  "application_bytes": 60608,
+  "application_sha256": "463e6c43ab8f7413f630270ae7b28e18ba6752d7813e5e6b59a1356bf9d86631",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 499,
+    "last_sequence": 1548,
+    "used": 1549
+  },
+  "previous": "qualification/development-20261212/board-a-after-node-kind-full-flash.bin",
+  "previous_journal_used": 1549,
+  "readback": "qualification/development-20261212/board-a-before-hash32-full-flash.bin",
+  "readback_sha256": "6b408a22bc95d116079b57a81c2508c076c5a426a00c96f5a3419b28d9226384"
+}

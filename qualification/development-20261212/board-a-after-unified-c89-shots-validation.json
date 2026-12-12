@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-unified-c89-source-only-us-dev.bin",
+  "application_bytes": 81668,
+  "application_sha256": "63c12dea7694c79e8455e77ce4e7602578531c4e0d3aa8b1e7a4ca5e6a328599",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-after-unified-c89-install-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-unified-c89-shots-full-flash.bin",
+  "readback_sha256": "6fe726df7567465f7a5827d6c106b1a79fdf9af132cd9150db4507c8468781ab"
+}

@@ -1,0 +1,33 @@
+{
+  "identical": true,
+  "reports": {
+    "after_analysis": {
+      "identical": true,
+      "sha256": {
+        "python_3_15": "35f3ab9ae61d350507a06944107ae4753f6680f680583d1b848ea3f031dd1551",
+        "python_3_9": "35f3ab9ae61d350507a06944107ae4753f6680f680583d1b848ea3f031dd1551"
+      }
+    },
+    "before_analysis": {
+      "identical": true,
+      "sha256": {
+        "python_3_15": "269080dedeff47be1f5e46c5952c876f12ea9c821e5b62916796eeea33c1479a",
+        "python_3_9": "269080dedeff47be1f5e46c5952c876f12ea9c821e5b62916796eeea33c1479a"
+      }
+    },
+    "filtered_analysis": {
+      "identical": true,
+      "sha256": {
+        "python_3_15": "e7513623203d66dbf31d8b2e6f1e433ea8eb1b28bd06489fb4888baa068a223a",
+        "python_3_9": "e7513623203d66dbf31d8b2e6f1e433ea8eb1b28bd06489fb4888baa068a223a"
+      }
+    },
+    "regression": {
+      "identical": true,
+      "sha256": {
+        "python_3_15": "b161bbbaccbac3bcafac48d4660ec21ef537d1b3ff4ae040ad128b40f5130f6c",
+        "python_3_9": "b161bbbaccbac3bcafac48d4660ec21ef537d1b3ff4ae040ad128b40f5130f6c"
+      }
+    }
+  }
+}

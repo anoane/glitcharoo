@@ -1,0 +1,16 @@
+PICO_SDK_PATH is /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-arm-s'.
+Build type is Release
+Using picotool from /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture/_deps/picotool/picotool
+TinyUSB available at /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+C library type is newlib
+-- Configuring done (0.4s)
+-- Generating done (0.3s)
+-- Build files have been written to: /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture
+[  1%] Built target bs2_default
+[  4%] Built target bs2_default_library
+[  5%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/bridge.c.o
+[  6%] Linking CXX executable pico_weact_stm32g474ceu6_fi_dev_dual.elf
+[100%] Built target pico_weact_stm32g474ceu6_fi_dev_dual

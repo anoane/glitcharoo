@@ -1,0 +1,28 @@
+{
+  "application_bytes": 67076,
+  "application_sha256": "6f3e63868a6833f8904c06d6451f135450c9e7b48e5ce0206ad6c7ab1f3087b4",
+  "archive_id": "f324f38efd7f13093da515786dedb1d8569234f2c1b7445045145dc6bc62912e",
+  "board": "HRTIM PWM-VID V4.3 / WeAct STM32G474CEU6 Long",
+  "epoch": 0,
+  "flash_bytes": 524288,
+  "full_flash_sha256": "dcacf1ab203d24790d334287a110a026253e587caa6f4b575608d81a42fbd49e",
+  "journal": {
+    "first_sequence": 0,
+    "free": 20,
+    "last_sequence": 2027,
+    "occupied_bytes": 64896,
+    "occupied_sha256": "a7cab5512dabf4021da0fb84e842c43474a26d45c8140cd11c4d47e94497b650",
+    "region_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11",
+    "used": 2028
+  },
+  "journal_address": "0x08070000",
+  "journal_bytes": 65536,
+  "parent": null,
+  "previous_checkpoint_sha256": "c776b530801f6c724f82d02606ab8266167c3ba8c00a91be731a1f19c739587d",
+  "readbacks": [
+    "qualification/development-20261212/board-a-post-new-features-full-flash.bin",
+    "qualification/development-20261212/board-a-post-new-features-second-full-flash.bin"
+  ],
+  "record_bytes": 32,
+  "schema": 1
+}

@@ -1,0 +1,1 @@
+{"mask":7,"interval_ms":100,"oversample":4,"mode":"finite","frames":20,"duration_ms":2500,"thresholds":[{"channel":0,"low_mv":500,"high_mv":2500},{"channel":1,"low_mv":500,"high_mv":2500},{"channel":2,"low_mv":500,"high_mv":2500}]}

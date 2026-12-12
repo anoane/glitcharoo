@@ -1,0 +1,586 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1026 610" width="1026" role="img" aria-label="Pico 2 W on its breadboard, letters A to J from top to bottom">
+<style type="text/css"><![CDATA[
+/* Plan: a bench drawing. Cool paper, ink text, wire colours carry the meaning; one column of text, wide figures that scroll sideways. */
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202b;--muted:#5a6876;--line:#c9d1db;--board:#e7ebf0;--strip:#cdd4dd;--accent:#1b66c9;--warn:#a8480f;
+--k:#1b2530;--r:#d23f3f;--y:#c48f00;--b:#2a79e2;--metal:#8d98a5;--gold:#e3c15a;--res:#ead9ad;--cap:#e9b95a;--swf:#d5dbe3;--adp:rgba(92,128,168,.24);--mcu:rgba(60,96,140,.13);--hdr:#39434f;--hole:#9aa5b1;
+--s-gnd:#aab3bd;--s-3v3:#f0b3b3;--s-1v8:#efd58c;--s-sig:#b3d0f6;
+--disp:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1319;--panel:#151c24;--ink:#e3e8ee;--muted:#93a0ae;--line:#2a3541;--board:#19212b;--strip:#2b3744;--accent:#62a6f7;--warn:#f0a468;--k:#d3dae2;--r:#ef6464;--y:#e2b53c;--b:#5b9df2;--metal:#7f8b98;--swf:#35414e;--adp:rgba(120,160,205,.22);--mcu:rgba(120,160,205,.12);--hdr:#0a0e13;--hole:#566270;--s-gnd:#55606c;--s-3v3:#6e3030;--s-1v8:#6a561b;--s-sig:#254b7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1319;--panel:#151c24;--ink:#e3e8ee;--muted:#93a0ae;--line:#2a3541;--board:#19212b;--strip:#2b3744;--accent:#62a6f7;--warn:#f0a468;--k:#d3dae2;--r:#ef6464;--y:#e2b53c;--b:#5b9df2;--metal:#7f8b98;--swf:#35414e;--adp:rgba(120,160,205,.22);--mcu:rgba(120,160,205,.12);--hdr:#0a0e13;--hole:#566270;--s-gnd:#55606c;--s-3v3:#6e3030;--s-1v8:#6a561b;--s-sig:#254b7a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15} h1{font-size:2.1rem} h2{font-size:1.45rem} p{margin:0;max-width:70ch}
+section{display:flex;flex-direction:column;gap:14px} code,.h,.ref{font-family:var(--mono)} a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lede{font-size:1.08rem} .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px}
+.facts b{display:block;font-family:var(--disp);font-size:1.05rem} .facts li.w{border-left-color:var(--warn)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px} .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.scroll svg{display:block;max-width:none} figcaption{color:var(--muted);font-size:.93rem;max-width:80ch}
+.pcb{fill:var(--board);stroke:var(--line);stroke-width:1.5} .silk-p{stroke:var(--r);stroke-width:1.4} .silk-n{stroke:var(--b);stroke-width:1.4} .silk-pt{fill:var(--r)} .silk-nt{fill:var(--b)}
+.strip{stroke:var(--strip);stroke-linecap:round;fill:none} .n-gnd{stroke:var(--s-gnd)} .n-3v3{stroke:var(--s-3v3)} .n-1v8{stroke:var(--s-1v8)} .n-sig{stroke:var(--s-sig)} .n-dead{stroke-dasharray:1 9}
+.hole{fill:var(--bg);stroke:var(--hole);stroke-width:1} .hole.used{stroke:var(--ink);stroke-width:1.4} .mount{fill:var(--bg);stroke:var(--muted);stroke-dasharray:4 3}
+.mcu{fill:var(--mcu);stroke:var(--ink);stroke-width:1.2} .usb{fill:var(--metal);stroke:var(--ink)} .hdr{fill:var(--hdr);opacity:.5}
+.t{font-family:var(--mono);fill:var(--ink)} .tm{fill:var(--muted)} .pk{fill:var(--accent);font-weight:700} .tag{fill:var(--ink)}
+.wire{stroke-linecap:round;fill:none} .w-k{stroke:var(--k)} .w-r{stroke:var(--r)} .w-y{stroke:var(--y)} .w-b{stroke:var(--b)} .wend{fill:var(--panel);stroke-width:2.5}
+.wl{paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round}
+.adp,.adp2{fill:var(--adp);stroke:var(--ink);stroke-width:1.2} .trace,.trace2{fill:none;stroke:var(--metal);stroke-width:2} .trace2{stroke-width:3} .leadp,.leg{fill:var(--ink)} .smd{fill:var(--gold);opacity:.8}
+.apin,.apin2{fill:var(--gold);stroke:var(--ink)} .apx{fill:var(--panel);stroke-dasharray:3 2} .pn{fill:#1a1a1a} .chip,.chip2{fill:#20262d;stroke:var(--ink)} .chipt{fill:#fff}
+.lead{stroke:var(--metal);stroke-width:2.5} .res{fill:var(--res);stroke:var(--ink);stroke-width:1.2} .rt{fill:#1a1a1a} .cap{fill:var(--cap);stroke:var(--ink);stroke-width:1.2}
+.pad{fill:var(--metal);stroke:var(--ink);stroke-width:.8} .sw{fill:var(--swf);stroke:var(--ink);stroke-width:1.2} .term{fill:none;stroke:var(--accent);stroke-width:3} .xmark{stroke:var(--r);stroke-width:2.2;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle} .legend .ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px} .pair .scroll svg{max-width:100%;height:auto;margin:0 auto}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-width:none}
+ol.steps{margin:0;padding-left:1.3em;max-width:74ch;display:flex;flex-direction:column;gap:6px}
+
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)} .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top} th{font-family:var(--disp);font-size:.95rem;white-space:nowrap}
+tr:last-child td{border-bottom:0} td.ref{font-weight:700;white-space:nowrap} td.h{white-space:nowrap} td.n{white-space:nowrap;font-variant-numeric:tabular-nums} .pn{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+[class^="sw-"]{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)} .sw-k{background:var(--k)} .sw-r{background:var(--r)} .sw-y{background:var(--y)} .sw-b{background:var(--b)}
+h3{font-family:var(--disp);font-size:1.12rem;margin:8px 0 0} .x{color:var(--r);font-weight:600}
+
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none} .sbox{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sfill{fill:var(--ink)} .scon{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sarm{stroke-width:2.6;stroke:var(--accent)}
+
+ul.notes{margin:0;padding-left:1.2em;max-width:76ch;display:flex;flex-direction:column;gap:8px}
+
+:root{--case:rgba(22,32,43,.55);--pcb:#b7d3c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--case:rgba(0,0,0,.7);--pcb:#24402f}}
+:root[data-theme="dark"]{--case:rgba(0,0,0,.7);--pcb:#24402f}
+.figw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.figw svg{display:block;max-width:none}
+svg .t{font-family:var(--mono);font-size:13px;fill:var(--ink)} svg .sm{font-size:11px;fill:var(--muted)} svg .lab{font-size:12px}
+svg .pin{font-size:10.5px;fill:var(--muted)} svg .pin.hot{fill:var(--ink);font-weight:700}
+.chip{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-2px}
+td .h, td.h, span.h{font-family:var(--mono);font-weight:600}
+ol.steps li, ul.notes li{margin:6px 0;max-width:75ch} p{max-width:75ch}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;font:13px/1.5 var(--mono)}
+
+
+svg{background:#fff;font-family:monospace}
+]]></style>
+
+<rect x="54" y="80" width="918" height="398" rx="8" fill="var(--board)" stroke="var(--line)"/>
+<line x1="78" x2="78" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="78" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="234" r="3" fill="var(--hole)"/>
+<line x1="78" x2="78" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="78" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="78" cy="444" r="3" fill="var(--hole)"/>
+<line x1="108" x2="108" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="108" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="234" r="3" fill="var(--hole)"/>
+<line x1="108" x2="108" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="108" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="108" cy="444" r="3" fill="var(--hole)"/>
+<line x1="138" x2="138" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="138" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="234" r="3" fill="var(--hole)"/>
+<line x1="138" x2="138" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="138" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="138" cy="444" r="3" fill="var(--hole)"/>
+<line x1="168" x2="168" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="168" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="234" r="3" fill="var(--hole)"/>
+<line x1="168" x2="168" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="168" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="168" cy="444" r="3" fill="var(--hole)"/>
+<line x1="198" x2="198" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="198" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="234" r="3" fill="var(--hole)"/>
+<line x1="198" x2="198" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="198" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="198" cy="444" r="3" fill="var(--hole)"/>
+<line x1="228" x2="228" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="228" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="234" r="3" fill="var(--hole)"/>
+<line x1="228" x2="228" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="228" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="228" cy="444" r="3" fill="var(--hole)"/>
+<line x1="258" x2="258" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="258" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="234" r="3" fill="var(--hole)"/>
+<line x1="258" x2="258" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="258" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="258" cy="444" r="3" fill="var(--hole)"/>
+<line x1="288" x2="288" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="288" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="234" r="3" fill="var(--hole)"/>
+<line x1="288" x2="288" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="288" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="288" cy="444" r="3" fill="var(--hole)"/>
+<line x1="318" x2="318" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="318" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="234" r="3" fill="var(--hole)"/>
+<line x1="318" x2="318" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="318" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="318" cy="444" r="3" fill="var(--hole)"/>
+<line x1="348" x2="348" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="348" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="234" r="3" fill="var(--hole)"/>
+<line x1="348" x2="348" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="348" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="348" cy="444" r="3" fill="var(--hole)"/>
+<line x1="378" x2="378" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="378" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="234" r="3" fill="var(--hole)"/>
+<line x1="378" x2="378" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="378" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="378" cy="444" r="3" fill="var(--hole)"/>
+<line x1="408" x2="408" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="408" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="234" r="3" fill="var(--hole)"/>
+<line x1="408" x2="408" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="408" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="408" cy="444" r="3" fill="var(--hole)"/>
+<line x1="438" x2="438" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="438" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="234" r="3" fill="var(--hole)"/>
+<line x1="438" x2="438" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="438" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="438" cy="444" r="3" fill="var(--hole)"/>
+<line x1="468" x2="468" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="468" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="234" r="3" fill="var(--hole)"/>
+<line x1="468" x2="468" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="468" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="468" cy="444" r="3" fill="var(--hole)"/>
+<line x1="498" x2="498" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="498" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="234" r="3" fill="var(--hole)"/>
+<line x1="498" x2="498" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="498" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="498" cy="444" r="3" fill="var(--hole)"/>
+<line x1="528" x2="528" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="528" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="234" r="3" fill="var(--hole)"/>
+<line x1="528" x2="528" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="528" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="528" cy="444" r="3" fill="var(--hole)"/>
+<line x1="558" x2="558" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="558" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="234" r="3" fill="var(--hole)"/>
+<line x1="558" x2="558" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="558" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="558" cy="444" r="3" fill="var(--hole)"/>
+<line x1="588" x2="588" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="588" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="234" r="3" fill="var(--hole)"/>
+<line x1="588" x2="588" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="588" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="588" cy="444" r="3" fill="var(--hole)"/>
+<line x1="618" x2="618" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="618" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="234" r="3" fill="var(--hole)"/>
+<line x1="618" x2="618" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="618" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="618" cy="444" r="3" fill="var(--hole)"/>
+<line x1="648" x2="648" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="648" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="234" r="3" fill="var(--hole)"/>
+<line x1="648" x2="648" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="648" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="648" cy="444" r="3" fill="var(--hole)"/>
+<line x1="678" x2="678" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="678" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="234" r="3" fill="var(--hole)"/>
+<line x1="678" x2="678" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="678" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="678" cy="444" r="3" fill="var(--hole)"/>
+<line x1="708" x2="708" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="708" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="234" r="3" fill="var(--hole)"/>
+<line x1="708" x2="708" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="708" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="708" cy="444" r="3" fill="var(--hole)"/>
+<line x1="738" x2="738" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="738" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="234" r="3" fill="var(--hole)"/>
+<line x1="738" x2="738" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="738" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="738" cy="444" r="3" fill="var(--hole)"/>
+<line x1="768" x2="768" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="768" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="234" r="3" fill="var(--hole)"/>
+<line x1="768" x2="768" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="768" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="768" cy="444" r="3" fill="var(--hole)"/>
+<line x1="798" x2="798" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="798" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="234" r="3" fill="var(--hole)"/>
+<line x1="798" x2="798" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="798" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="798" cy="444" r="3" fill="var(--hole)"/>
+<line x1="828" x2="828" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="828" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="234" r="3" fill="var(--hole)"/>
+<line x1="828" x2="828" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="828" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="828" cy="444" r="3" fill="var(--hole)"/>
+<line x1="858" x2="858" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="858" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="234" r="3" fill="var(--hole)"/>
+<line x1="858" x2="858" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="858" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="858" cy="444" r="3" fill="var(--hole)"/>
+<line x1="888" x2="888" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="888" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="234" r="3" fill="var(--hole)"/>
+<line x1="888" x2="888" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="888" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="888" cy="444" r="3" fill="var(--hole)"/>
+<line x1="918" x2="918" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="918" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="234" r="3" fill="var(--hole)"/>
+<line x1="918" x2="918" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="918" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="918" cy="444" r="3" fill="var(--hole)"/>
+<line x1="948" x2="948" y1="114" y2="234" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="948" cy="114" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="144" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="174" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="204" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="234" r="3" fill="var(--hole)"/>
+<line x1="948" x2="948" y1="324" y2="444" stroke="var(--strip)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="948" cy="324" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="354" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="384" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="414" r="3" fill="var(--hole)"/>
+<circle cx="948" cy="444" r="3" fill="var(--hole)"/>
+<text x="38" y="118" class="t sm" font-weight="700">A</text><text x="982" y="118" class="t sm" font-weight="700">A</text>
+<text x="38" y="148" class="t sm" font-weight="700">B</text><text x="982" y="148" class="t sm" font-weight="700">B</text>
+<text x="38" y="178" class="t sm" font-weight="700">C</text><text x="982" y="178" class="t sm" font-weight="700">C</text>
+<text x="38" y="208" class="t sm" font-weight="700">D</text><text x="982" y="208" class="t sm" font-weight="700">D</text>
+<text x="38" y="238" class="t sm" font-weight="700">E</text><text x="982" y="238" class="t sm" font-weight="700">E</text>
+<text x="38" y="328" class="t sm" font-weight="700">F</text><text x="982" y="328" class="t sm" font-weight="700">F</text>
+<text x="38" y="358" class="t sm" font-weight="700">G</text><text x="982" y="358" class="t sm" font-weight="700">G</text>
+<text x="38" y="388" class="t sm" font-weight="700">H</text><text x="982" y="388" class="t sm" font-weight="700">H</text>
+<text x="38" y="418" class="t sm" font-weight="700">I</text><text x="982" y="418" class="t sm" font-weight="700">I</text>
+<text x="38" y="448" class="t sm" font-weight="700">J</text><text x="982" y="448" class="t sm" font-weight="700">J</text>
+<rect x="65" y="163" width="596" height="232" rx="6" fill="var(--pcb)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="48" y="257.0" width="26" height="44" rx="3" fill="var(--metal)" stroke="var(--ink)"/><text x="61" y="251.0" class="t sm" text-anchor="middle">USB</text>
+<text x="363.0" y="284.0" class="t" text-anchor="middle" font-weight="700">Pico 2 W</text>
+<rect x="73" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(82,186) rotate(-90)" class="t pin" text-anchor="end">VBUS</text>
+<rect x="73" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(82,372) rotate(-90)" class="t pin hot" text-anchor="start">GP0</text>
+<rect x="103" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(112,186) rotate(-90)" class="t pin" text-anchor="end">VSYS</text>
+<rect x="103" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(112,372) rotate(-90)" class="t pin hot" text-anchor="start">GP1</text>
+<rect x="133" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(142,186) rotate(-90)" class="t pin hot" text-anchor="end">GND</text>
+<rect x="133" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(142,372) rotate(-90)" class="t pin hot" text-anchor="start">GND</text>
+<rect x="163" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(172,186) rotate(-90)" class="t pin" text-anchor="end">3V3_EN</text>
+<rect x="163" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(172,372) rotate(-90)" class="t pin hot" text-anchor="start">GP2</text>
+<rect x="193" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(202,186) rotate(-90)" class="t pin" text-anchor="end">3V3</text>
+<rect x="193" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(202,372) rotate(-90)" class="t pin hot" text-anchor="start">GP3</text>
+<rect x="223" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(232,186) rotate(-90)" class="t pin" text-anchor="end">ADC_VREF</text>
+<rect x="223" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(232,372) rotate(-90)" class="t pin hot" text-anchor="start">GP4</text>
+<rect x="253" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(262,186) rotate(-90)" class="t pin hot" text-anchor="end">GP28</text>
+<rect x="253" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(262,372) rotate(-90)" class="t pin hot" text-anchor="start">GP5</text>
+<rect x="283" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(292,186) rotate(-90)" class="t pin" text-anchor="end">AGND</text>
+<rect x="283" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(292,372) rotate(-90)" class="t pin hot" text-anchor="start">GND</text>
+<rect x="313" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(322,186) rotate(-90)" class="t pin hot" text-anchor="end">GP27</text>
+<rect x="313" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(322,372) rotate(-90)" class="t pin hot" text-anchor="start">GP6</text>
+<rect x="343" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(352,186) rotate(-90)" class="t pin hot" text-anchor="end">GP26</text>
+<rect x="343" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(352,372) rotate(-90)" class="t pin hot" text-anchor="start">GP7</text>
+<rect x="373" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(382,186) rotate(-90)" class="t pin" text-anchor="end">RUN</text>
+<rect x="373" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(382,372) rotate(-90)" class="t pin hot" text-anchor="start">GP8</text>
+<rect x="403" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(412,186) rotate(-90)" class="t pin" text-anchor="end">GP22</text>
+<rect x="403" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(412,372) rotate(-90)" class="t pin hot" text-anchor="start">GP9</text>
+<rect x="433" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(442,186) rotate(-90)" class="t pin" text-anchor="end">GND</text>
+<rect x="433" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(442,372) rotate(-90)" class="t pin hot" text-anchor="start">GND</text>
+<rect x="463" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(472,186) rotate(-90)" class="t pin" text-anchor="end">GP21</text>
+<rect x="463" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(472,372) rotate(-90)" class="t pin hot" text-anchor="start">GP10</text>
+<rect x="493" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(502,186) rotate(-90)" class="t pin" text-anchor="end">GP20</text>
+<rect x="493" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(502,372) rotate(-90)" class="t pin hot" text-anchor="start">GP11</text>
+<rect x="523" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(532,186) rotate(-90)" class="t pin" text-anchor="end">GP19</text>
+<rect x="523" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(532,372) rotate(-90)" class="t pin" text-anchor="start">GP12</text>
+<rect x="553" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(562,186) rotate(-90)" class="t pin" text-anchor="end">GP18</text>
+<rect x="553" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(562,372) rotate(-90)" class="t pin" text-anchor="start">GP13</text>
+<rect x="583" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(592,186) rotate(-90)" class="t pin" text-anchor="end">GND</text>
+<rect x="583" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(592,372) rotate(-90)" class="t pin hot" text-anchor="start">GND</text>
+<rect x="613" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(622,186) rotate(-90)" class="t pin" text-anchor="end">GP17</text>
+<rect x="613" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(622,372) rotate(-90)" class="t pin" text-anchor="start">GP14</text>
+<rect x="643" y="169" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(652,186) rotate(-90)" class="t pin" text-anchor="end">GP16</text>
+<rect x="643" y="379" width="10" height="10" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><text transform="translate(652,372) rotate(-90)" class="t pin" text-anchor="start">GP15</text>
+<path d="M318,144 L670.5,144 L670.5,414 L498,414" fill="none" stroke="var(--case)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,144 L670.5,144 L670.5,414 L498,414" fill="none" stroke="#f7f7f4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="318" cy="144" r="4.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1.2"/>
+<circle cx="498" cy="414" r="4.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1.2"/>
+<text x="682.5" y="275.0" class="t lab"><tspan font-weight="700">LINK</tspan> B9 to I15</text><text x="682.5" y="292.0" class="t sm">joins GP27 and GP11</text>
+<text x="682.5" y="319.0" class="t sm">numbers 22 to 30: parked leads,</text>
+<text x="682.5" y="335.0" class="t sm">one lead per number</text>
+<path d="M138,114 L138,62" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M138,114 L138,62" fill="none" stroke="#20262d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="114" r="4.5" fill="#20262d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M258,114 L258,62" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M258,114 L258,62" fill="none" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="258" cy="114" r="4.5" fill="#8b5a2b" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M348,114 L348,36" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M348,114 L348,36" fill="none" stroke="#98a2ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="348" cy="114" r="4.5" fill="#98a2ad" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M78,444 L78,496" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,444 L78,496" fill="none" stroke="#f08a24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="444" r="4.5" fill="#f08a24" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M108,444 L108,522" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M108,444 L108,522" fill="none" stroke="#f2c81d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="444" r="4.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M138,444 L138,548" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M138,444 L138,548" fill="none" stroke="#20262d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="444" r="4.5" fill="#20262d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M168,444 L168,574" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M168,444 L168,574" fill="none" stroke="#8e5ad6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="444" r="4.5" fill="#8e5ad6" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M198,444 L198,496" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M198,444 L198,496" fill="none" stroke="#f7f7f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="444" r="4.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M228,444 L228,522" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M228,444 L228,522" fill="none" stroke="#f08a24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="228" cy="444" r="4.5" fill="#f08a24" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M258,444 L258,548" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M258,444 L258,548" fill="none" stroke="#f2c81d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="258" cy="444" r="4.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M288,444 L288,574" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M288,444 L288,574" fill="none" stroke="#20262d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="288" cy="444" r="4.5" fill="#20262d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M318,444 L318,496" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M318,444 L318,496" fill="none" stroke="#98a2ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="318" cy="444" r="4.5" fill="#98a2ad" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M348,444 L348,522" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M348,444 L348,522" fill="none" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="348" cy="444" r="4.5" fill="#8b5a2b" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M378,444 L378,548" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M378,444 L378,548" fill="none" stroke="#2f9e44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="378" cy="444" r="4.5" fill="#2f9e44" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M408,444 L408,574" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M408,444 L408,574" fill="none" stroke="#2a79e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408" cy="444" r="4.5" fill="#2a79e2" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M438,444 L438,496" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M438,444 L438,496" fill="none" stroke="#20262d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="444" r="4.5" fill="#20262d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M468,444 L468,522" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M468,444 L468,522" fill="none" stroke="#f7f7f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="468" cy="444" r="4.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M498,444 L498,548" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M498,444 L498,548" fill="none" stroke="#f2c81d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498" cy="444" r="4.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M588,444 L588,496" fill="none" stroke="var(--case)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M588,444 L588,496" fill="none" stroke="#20262d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="588" cy="444" r="4.5" fill="#20262d" stroke="var(--ink)" stroke-width="1.2"/>
+<line x1="798" x2="798" y1="444" y2="496" stroke="var(--muted)" stroke-dasharray="2 3"/>
+<rect x="68" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="78" y="97" class="t sm" text-anchor="middle">1</text>
+<rect x="68" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="78" y="469" class="t sm" text-anchor="middle">1</text>
+<rect x="98" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="108" y="97" class="t sm" text-anchor="middle">2</text>
+<rect x="98" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="108" y="469" class="t sm" text-anchor="middle">2</text>
+<rect x="128" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="138" y="97" class="t sm" text-anchor="middle">3</text>
+<rect x="128" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="138" y="469" class="t sm" text-anchor="middle">3</text>
+<rect x="158" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="168" y="97" class="t sm" text-anchor="middle">4</text>
+<rect x="158" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="168" y="469" class="t sm" text-anchor="middle">4</text>
+<rect x="188" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="198" y="97" class="t sm" text-anchor="middle">5</text>
+<rect x="188" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="198" y="469" class="t sm" text-anchor="middle">5</text>
+<rect x="218" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="228" y="97" class="t sm" text-anchor="middle">6</text>
+<rect x="218" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="228" y="469" class="t sm" text-anchor="middle">6</text>
+<rect x="248" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="258" y="97" class="t sm" text-anchor="middle">7</text>
+<rect x="248" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="258" y="469" class="t sm" text-anchor="middle">7</text>
+<rect x="278" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="288" y="97" class="t sm" text-anchor="middle">8</text>
+<rect x="278" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="288" y="469" class="t sm" text-anchor="middle">8</text>
+<rect x="308" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="318" y="97" class="t sm" text-anchor="middle">9</text>
+<rect x="308" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="318" y="469" class="t sm" text-anchor="middle">9</text>
+<rect x="338" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="348" y="97" class="t sm" text-anchor="middle">10</text>
+<rect x="338" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="348" y="469" class="t sm" text-anchor="middle">10</text>
+<rect x="368" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="378" y="97" class="t sm" text-anchor="middle">11</text>
+<rect x="368" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="378" y="469" class="t sm" text-anchor="middle">11</text>
+<rect x="398" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="408" y="97" class="t sm" text-anchor="middle">12</text>
+<rect x="398" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="408" y="469" class="t sm" text-anchor="middle">12</text>
+<rect x="428" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="438" y="97" class="t sm" text-anchor="middle">13</text>
+<rect x="428" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="438" y="469" class="t sm" text-anchor="middle">13</text>
+<rect x="458" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="468" y="97" class="t sm" text-anchor="middle">14</text>
+<rect x="458" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="468" y="469" class="t sm" text-anchor="middle">14</text>
+<rect x="488" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="498" y="97" class="t sm" text-anchor="middle">15</text>
+<rect x="488" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="498" y="469" class="t sm" text-anchor="middle">15</text>
+<rect x="518" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="528" y="97" class="t sm" text-anchor="middle">16</text>
+<rect x="518" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="528" y="469" class="t sm" text-anchor="middle">16</text>
+<rect x="548" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="558" y="97" class="t sm" text-anchor="middle">17</text>
+<rect x="548" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="558" y="469" class="t sm" text-anchor="middle">17</text>
+<rect x="578" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="588" y="97" class="t sm" text-anchor="middle">18</text>
+<rect x="578" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="588" y="469" class="t sm" text-anchor="middle">18</text>
+<rect x="608" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="618" y="97" class="t sm" text-anchor="middle">19</text>
+<rect x="608" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="618" y="469" class="t sm" text-anchor="middle">19</text>
+<rect x="638" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="648" y="97" class="t sm" text-anchor="middle">20</text>
+<rect x="638" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="648" y="469" class="t sm" text-anchor="middle">20</text>
+<rect x="668" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="678" y="97" class="t sm" text-anchor="middle">21</text>
+<rect x="668" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="678" y="469" class="t sm" text-anchor="middle">21</text>
+<rect x="698" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="708" y="97" class="t sm" text-anchor="middle">22</text>
+<rect x="698" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="708" y="469" class="t sm" text-anchor="middle">22</text>
+<rect x="728" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="738" y="97" class="t sm" text-anchor="middle">23</text>
+<rect x="728" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="738" y="469" class="t sm" text-anchor="middle">23</text>
+<rect x="758" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="768" y="97" class="t sm" text-anchor="middle">24</text>
+<rect x="758" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="768" y="469" class="t sm" text-anchor="middle">24</text>
+<rect x="788" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="798" y="97" class="t sm" text-anchor="middle">25</text>
+<rect x="788" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="798" y="469" class="t sm" text-anchor="middle">25</text>
+<rect x="818" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="828" y="97" class="t sm" text-anchor="middle">26</text>
+<rect x="818" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="828" y="469" class="t sm" text-anchor="middle">26</text>
+<rect x="848" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="858" y="97" class="t sm" text-anchor="middle">27</text>
+<rect x="848" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="858" y="469" class="t sm" text-anchor="middle">27</text>
+<rect x="878" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="888" y="97" class="t sm" text-anchor="middle">28</text>
+<rect x="878" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="888" y="469" class="t sm" text-anchor="middle">28</text>
+<rect x="908" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="918" y="97" class="t sm" text-anchor="middle">29</text>
+<rect x="908" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="918" y="469" class="t sm" text-anchor="middle">29</text>
+<rect x="938" y="85" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="948" y="97" class="t sm" text-anchor="middle">30</text>
+<rect x="938" y="457" width="20" height="16" rx="4" fill="var(--panel)" stroke="var(--line)"/><text x="948" y="469" class="t sm" text-anchor="middle">30</text>
+<rect x="86" y="51" width="103" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="98" cy="62" r="5.5" fill="#20262d" stroke="var(--ink)" stroke-width="1"/><text x="110" y="66" class="t lab">G-BUS · A3</text>
+<rect x="210" y="51" width="96" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="222" cy="62" r="5.5" fill="#8b5a2b" stroke="var(--ink)" stroke-width="1"/><text x="233" y="66" class="t lab">CTRL · A7</text>
+<rect x="286" y="25" width="125" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="298" cy="36" r="5.5" fill="#98a2ad" stroke="var(--ink)" stroke-width="1"/><text x="309" y="40" class="t lab">DUMMY-P · A10</text>
+<rect x="34" y="485" width="88" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="46" cy="496" r="5.5" fill="#f08a24" stroke="var(--ink)" stroke-width="1"/><text x="57" y="500" class="t lab">RXA · J1</text>
+<rect x="64" y="511" width="88" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="76" cy="522" r="5.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1"/><text x="87" y="526" class="t lab">TXA · J2</text>
+<rect x="86" y="537" width="103" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="98" cy="548" r="5.5" fill="#20262d" stroke="var(--ink)" stroke-width="1"/><text x="110" y="552" class="t lab">GND-P · J3</text>
+<rect x="116" y="563" width="103" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="128" cy="574" r="5.5" fill="#8e5ad6" stroke="var(--ink)" stroke-width="1"/><text x="140" y="578" class="t lab">PWM-P · J4</text>
+<rect x="154" y="485" width="88" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="166" cy="496" r="5.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1"/><text x="177" y="500" class="t lab">RST · J5</text>
+<rect x="187" y="511" width="81" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="199" cy="522" r="5.5" fill="#f08a24" stroke="var(--ink)" stroke-width="1"/><text x="210" y="526" class="t lab">S1 · J6</text>
+<rect x="217" y="537" width="81" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="229" cy="548" r="5.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1"/><text x="240" y="552" class="t lab">S2 · J7</text>
+<rect x="247" y="563" width="81" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="259" cy="574" r="5.5" fill="#20262d" stroke="var(--ink)" stroke-width="1"/><text x="270" y="578" class="t lab">S3 · J8</text>
+<rect x="274" y="485" width="88" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="286" cy="496" r="5.5" fill="#98a2ad" stroke="var(--ink)" stroke-width="1"/><text x="297" y="500" class="t lab">SDA · J9</text>
+<rect x="300" y="511" width="96" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="312" cy="522" r="5.5" fill="#8b5a2b" stroke="var(--ink)" stroke-width="1"/><text x="323" y="526" class="t lab">SCL · J10</text>
+<rect x="334" y="537" width="88" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="346" cy="548" r="5.5" fill="#2f9e44" stroke="var(--ink)" stroke-width="1"/><text x="357" y="552" class="t lab">HB · J11</text>
+<rect x="353" y="563" width="110" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="365" cy="574" r="5.5" fill="#2a79e2" stroke="var(--ink)" stroke-width="1"/><text x="376" y="578" class="t lab">STATE · J12</text>
+<rect x="379" y="485" width="118" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="391" cy="496" r="5.5" fill="#20262d" stroke="var(--ink)" stroke-width="1"/><text x="402" y="500" class="t lab">G-LINE · J13</text>
+<rect x="420" y="511" width="96" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="432" cy="522" r="5.5" fill="#f7f7f4" stroke="var(--ink)" stroke-width="1"/><text x="443" y="526" class="t lab">PA9 · J14</text>
+<rect x="439" y="537" width="118" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/><circle cx="451" cy="548" r="5.5" fill="#f2c81d" stroke="var(--ink)" stroke-width="1"/><text x="462" y="552" class="t lab">LINE-P · J15</text>
+<rect x="533" y="485" width="110" height="22" rx="5" fill="var(--panel)" stroke="var(--warn)" stroke-dasharray="5 3"/><circle cx="545" cy="496" r="5.5" fill="#20262d" stroke="var(--ink)" stroke-width="1"/><text x="556" y="500" class="t lab">G-PWM · J18</text>
+<rect x="674" y="485" width="249" height="22" rx="5" fill="var(--panel)" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="684" y="500" class="t lab">JUMP + SENSE, when asked · J25</text>
+</svg>

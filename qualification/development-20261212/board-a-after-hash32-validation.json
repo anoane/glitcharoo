@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-rule-hash32-reviewed.bin",
+  "application_bytes": 60684,
+  "application_sha256": "66b72f57a21b48589d4afb2a58ed9c789e51e9ab7cf682de1e7bdcc63d381903",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 499,
+    "last_sequence": 1548,
+    "used": 1549
+  },
+  "previous": "qualification/development-20261212/board-a-before-hash32-full-flash.bin",
+  "previous_journal_used": 1549,
+  "readback": "qualification/development-20261212/board-a-after-hash32-full-flash.bin",
+  "readback_sha256": "abf23cd6fc9608b16dd84caaf916819d0f74e4c03239a555a2d87c17f4105e89"
+}

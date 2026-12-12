@@ -1,0 +1,9 @@
+{
+  "free_records": 633,
+  "image_sha256": "0bd6663f5ef3246d1ea59a4c5001042934a824a23804c01cffdc6c209a7a9bee",
+  "new_records_since_previous_readback": 31,
+  "period_config_record_count_since_period_install": 12,
+  "prior_records_preserved": 1384,
+  "readback_sha256": "5940c23ae0a3d20e08a18069bbd023d54e237bf3adf5f63030bfd95115efd2d0",
+  "valid_records": 1415
+}

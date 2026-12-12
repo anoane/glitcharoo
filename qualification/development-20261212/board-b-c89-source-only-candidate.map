@@ -1,0 +1,671 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 _estack = ORIGIN(RAM) + LENGTH(RAM)
+ 8002000  8002000      1d8     4 .isr_vector
+ 8002000  8002000      1d8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/startup-e8f511.o:(.isr_vector)
+ 8002000  8002000      1d8     1                 vectors
+ 80021d8  80021d8    12e8c     4 .text
+ 80021d8  80021d8       d0     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.adc_conv_checked)
+ 80021d8  80021d8        0     1                 $t
+ 80021d9  80021d9       d0     1                 adc_conv_checked
+ 80022a8  80022a8       1c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.adc_vdda_last)
+ 80022a8  80022a8        0     1                 $t
+ 80022a9  80022a9       1c     1                 adc_vdda_last
+ 80022c4  80022c4      102     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.adc_vdda_mv)
+ 80022c4  80022c4        0     1                 $t
+ 80022c5  80022c5      102     1                 adc_vdda_mv
+ 80023c8  80023c8       74     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.adc_init)
+ 80023c8  80023c8        0     1                 $t
+ 80023c9  80023c9       74     1                 adc_init
+ 800243c  800243c      2a4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.one_adc)
+ 800243c  800243c        0     1                 $t
+ 800243d  800243d      2a4     1                 one_adc
+ 80026e0  80026e0      53e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.text.adc_stats_smp)
+ 80026e0  80026e0        0     1                 $t
+ 80026e1  80026e1      53e     1                 adc_stats_smp
+ 8002c20  8002c20       38     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/comp-44f087.o:(.text.comp_set)
+ 8002c20  8002c20        0     1                 $t
+ 8002c21  8002c21       38     1                 comp_set
+ 8002c58  8002c58       14     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/comp-44f087.o:(.text.comp_out)
+ 8002c58  8002c58        0     1                 $t
+ 8002c59  8002c59       14     1                 comp_out
+ 8002c6c  8002c6c       ce     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/comp-44f087.o:(.text.comp_thr)
+ 8002c6c  8002c6c        0     1                 $t
+ 8002c6d  8002c6d       ce     1                 comp_thr
+ 8002d3c  8002d3c       22     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/comp-44f087.o:(.text.sel_ok)
+ 8002d3c  8002d3c        0     1                 $t
+ 8002d3d  8002d3d       22     1                 sel_ok
+ 8002d60  8002d60       ea     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.evt)
+ 8002d60  8002d60        0     1                 $t
+ 8002d61  8002d61       ea     1                 evt
+ 8002e4c  8002e4c      3d4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.health_boot)
+ 8002e4c  8002e4c        0     1                 $t
+ 8002e4d  8002e4d      3d4     1                 health_boot
+ 8003220  8003220      140     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.crc32_mem)
+ 8003220  8003220        0     1                 $t
+ 8003221  8003221      140     1                 crc32_mem
+ 8003360  8003360       1e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.health_pass)
+ 8003360  8003360        0     1                 $t
+ 8003361  8003361       1e     1                 health_pass
+ 8003380  8003380      11a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.temp_c10)
+ 8003380  8003380        0     1                 $t
+ 8003381  8003381      11a     1                 temp_c10
+ 800349c  800349c        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.selftest_board)
+ 800349c  800349c        0     1                 $t
+ 800349d  800349d        4     1                 selftest_board
+ 80034a0  80034a0       38     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.fault_c)
+ 80034a0  80034a0        0     1                 $t
+ 80034a1  80034a1       38     1                 fault_c
+ 80034d8  80034d8       2a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.__NVIC_SystemReset)
+ 80034d8  80034d8        0     1                 $t
+ 80034d9  80034d9       2a     1                 __NVIC_SystemReset
+ 8003504  8003504      a86     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.text.health_cmd)
+ 8003504  8003504        0     1                 $t
+ 8003505  8003505      a86     1                 health_cmd
+ 8003f8c  8003f8c      1ae     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.text.hrpwm_init)
+ 8003f8c  8003f8c        0     1                 $t
+ 8003f8d  8003f8d      1ae     1                 hrpwm_init
+ 800413c  800413c      134     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.text.hrpwm_tick)
+ 800413c  800413c        0     1                 $t
+ 800413d  800413d      134     1                 hrpwm_tick
+ 8004270  8004270      8ea     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.text.hrpwm_cmd)
+ 8004270  8004270        0     1                 $t
+ 8004271  8004271      8ea     1                 hrpwm_cmd
+ 8004b5c  8004b5c       a8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.text.mod_reply)
+ 8004b5c  8004b5c        0     1                 $t
+ 8004b5d  8004b5d       a8     1                 mod_reply
+ 8004c04  8004c04      14a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.stat_sd_ps)
+ 8004c04  8004c04        0     1                 $t
+ 8004c05  8004c05      14a     1                 stat_sd_ps
+ 8004d50  8004d50       f8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.cap_start)
+ 8004d50  8004d50        0     1                 $t
+ 8004d51  8004d51       f8     1                 cap_start
+ 8004e48  8004e48       80     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.cap_stop)
+ 8004e48  8004e48        0     1                 $t
+ 8004e49  8004e49       80     1                 cap_stop
+ 8004ec8  8004ec8       42     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.cap_snap)
+ 8004ec8  8004ec8        0     1                 $t
+ 8004ec9  8004ec9       42     1                 cap_snap
+ 8004f0c  8004f0c      34a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.cap_reply)
+ 8004f0c  8004f0c        0     1                 $t
+ 8004f0d  8004f0d      34a     1                 cap_reply
+ 8005258  8005258       28     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.scope_dt_ps)
+ 8005258  8005258        0     1                 $t
+ 8005259  8005259       28     1                 scope_dt_ps
+ 8005280  8005280      16e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.scope_run)
+ 8005280  8005280        0     1                 $t
+ 8005281  8005281      16e     1                 scope_run
+ 80053f0  80053f0       1e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.scope_get)
+ 80053f0  80053f0        0     1                 $t
+ 80053f1  80053f1       1e     1                 scope_get
+ 8005410  8005410        a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.text.inst_buf16)
+ 8005410  8005410        0     1                 $t
+ 8005411  8005411        a     1                 inst_buf16
+ 800541c  800541c       28     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.log_busy)
+ 800541c  800541c        0     1                 $t
+ 800541d  800541d       28     1                 log_busy
+ 8005444  8005444       2a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.log_tick)
+ 8005444  8005444        0     1                 $t
+ 8005445  8005445       2a     1                 log_tick
+ 8005470  8005470       80     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.put_v)
+ 8005470  8005470        0     1                 $t
+ 8005471  8005471       80     1                 put_v
+ 80054f0  80054f0       fc     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.log_poll)
+ 80054f0  80054f0        0     1                 $t
+ 80054f1  80054f1       fc     1                 log_poll
+ 80055ec  80055ec       2c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.finish)
+ 80055ec  80055ec        0     1                 $t
+ 80055ed  80055ed       2c     1                 finish
+ 8005618  8005618      446     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.text.log_cmd)
+ 8005618  8005618        0     1                 $t
+ 8005619  8005619      446     1                 log_cmd
+ 8005a60  8005a60       86     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/meter-b0f03e.o:(.text.meter_open)
+ 8005a60  8005a60        0     1                 $t
+ 8005a61  8005a61       86     1                 meter_open
+ 8005ae8  8005ae8       22     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/meter-b0f03e.o:(.text.meter_read)
+ 8005ae8  8005ae8        0     1                 $t
+ 8005ae9  8005ae9       22     1                 meter_read
+ 8005b0c  8005b0c       1c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/meter-b0f03e.o:(.text.meter_close)
+ 8005b0c  8005b0c        0     1                 $t
+ 8005b0d  8005b0d       1c     1                 meter_close
+ 8005b28  8005b28      158     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/meter-b0f03e.o:(.text.meter_run)
+ 8005b28  8005b28        0     1                 $t
+ 8005b29  8005b29      158     1                 meter_run
+ 8005c80  8005c80       f4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.text.shape_of)
+ 8005c80  8005c80        0     1                 $t
+ 8005c81  8005c81       f4     1                 shape_of
+ 8005d74  8005d74       2c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.text.shape_phase)
+ 8005d74  8005d74        0     1                 $t
+ 8005d75  8005d75       2c     1                 shape_phase
+ 8005da0  8005da0       9e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.text.shape_y)
+ 8005da0  8005da0        0     1                 $t
+ 8005da1  8005da1       9e     1                 shape_y
+ 8005dac  8005dac        0     1                 $d
+ 8005db6  8005db6        0     1                 $t
+ 8005e40  8005e40       2c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.text.shape_between)
+ 8005e40  8005e40        0     1                 $t
+ 8005e41  8005e41       2c     1                 shape_between
+ 8005e6c  8005e6c       36     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.SysTick_Handler)
+ 8005e6c  8005e6c        0     1                 $t
+ 8005e6d  8005e6d       36     1                 SysTick_Handler
+ 8005ea4  8005ea4        c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.millis)
+ 8005ea4  8005ea4        0     1                 $t
+ 8005ea5  8005ea5        c     1                 millis
+ 8005eb0  8005eb0       34     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.delay_us)
+ 8005eb0  8005eb0        0     1                 $t
+ 8005eb1  8005eb1       34     1                 delay_us
+ 8005ee4  8005ee4      16a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.delay_ms)
+ 8005ee4  8005ee4        0     1                 $t
+ 8005ee5  8005ee5      16a     1                 delay_ms
+ 8006050  8006050      2f4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.udiv64)
+ 8006050  8006050        0     1                 $t
+ 8006051  8006051      2f4     1                 udiv64
+ 8006344  8006344       44     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.pin_mode)
+ 8006344  8006344        0     1                 $t
+ 8006345  8006345       44     1                 pin_mode
+ 8006388  8006388       18     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.pin_pull)
+ 8006388  8006388        0     1                 $t
+ 8006389  8006389       18     1                 pin_pull
+ 80063a0  80063a0      27c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.sys_init)
+ 80063a0  80063a0        0     1                 $t
+ 80063a1  80063a1      27c     1                 sys_init
+ 800661c  800661c       5e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.text.memset)
+ 800661c  800661c        0     1                 $t
+ 800661d  800661d       5e     1                 memset
+ 800667c  800667c       b4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.USART3_IRQHandler)
+ 800667c  800667c        0     1                 $t
+ 800667d  800667d       b4     1                 USART3_IRQHandler
+ 8006730  8006730       a2     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.uart_init)
+ 8006730  8006730        0     1                 $t
+ 8006731  8006731       a2     1                 uart_init
+ 80067d4  80067d4      25e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.uart_line)
+ 80067d4  80067d4        0     1                 $t
+ 80067d5  80067d5      25e     1                 uart_line
+ 8006a34  8006a34       2e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.put)
+ 8006a34  8006a34        0     1                 $t
+ 8006a35  8006a35       2e     1                 put
+ 8006a64  8006a64       fe     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.put_int)
+ 8006a64  8006a64        0     1                 $t
+ 8006a65  8006a65       fe     1                 put_int
+ 8006b64  8006b64      13a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.kv)
+ 8006b64  8006b64        0     1                 $t
+ 8006b65  8006b65      13a     1                 kv
+ 8006ca0  8006ca0       6c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.kvs)
+ 8006ca0  8006ca0        0     1                 $t
+ 8006ca1  8006ca1       6c     1                 kvs
+ 8006d0c  8006d0c       2e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.ok)
+ 8006d0c  8006d0c        0     1                 $t
+ 8006d0d  8006d0d       2e     1                 ok
+ 8006d3c  8006d3c       1e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.done)
+ 8006d3c  8006d3c        0     1                 $t
+ 8006d3d  8006d3d       1e     1                 done
+ 8006d5c  8006d5c      10e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.err)
+ 8006d5c  8006d5c        0     1                 $t
+ 8006d5d  8006d5d      10e     1                 err
+ 8006e6c  8006e6c       7a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.eq)
+ 8006e6c  8006e6c        0     1                 $t
+ 8006e6d  8006e6d       7a     1                 eq
+ 8006ee8  8006ee8       b2     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.tokens)
+ 8006ee8  8006ee8        0     1                 $t
+ 8006ee9  8006ee9       b2     1                 tokens
+ 8006f9c  8006f9c       82     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.to_int)
+ 8006f9c  8006f9c        0     1                 $t
+ 8006f9d  8006f9d       82     1                 to_int
+ 8007020  8007020        e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.kvu)
+ 8007020  8007020        0     1                 $t
+ 8007021  8007021        e     1                 kvu
+ 8007030  8007030       84     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.put_hex)
+ 8007030  8007030        0     1                 $t
+ 8007031  8007031       84     1                 put_hex
+ 80070b4  80070b4      1d0     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.hex_arg)
+ 80070b4  80070b4        0     1                 $t
+ 80070b5  80070b5      1d0     1                 hex_arg
+ 8007284  8007284       2a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.tx_flush)
+ 8007284  8007284        0     1                 $t
+ 8007285  8007285       2a     1                 tx_flush
+ 80072b0  80072b0      37c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.text.common_cmd)
+ 80072b0  80072b0        0     1                 $t
+ 80072b1  80072b1      37c     1                 common_cmd
+ 800762c  800762c       ca     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/lab-9d63cd.o:(.text.lab_table_begin)
+ 800762c  800762c        0     1                 $t
+ 800762d  800762d       ca     1                 lab_table_begin
+ 80076f8  80076f8       28     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/lab-9d63cd.o:(.text.lab_table_set)
+ 80076f8  80076f8        0     1                 $t
+ 80076f9  80076f9       28     1                 lab_table_set
+ 8007720  8007720       56     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/lab-9d63cd.o:(.text.lab_table_ready)
+ 8007720  8007720        0     1                 $t
+ 8007721  8007721       56     1                 lab_table_ready
+ 8007778  8007778       12     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/startup-e8f511.o:(.text.Default_Handler)
+ 8007778  8007778        0     1                 $t
+ 8007779  8007779       12     1                 Default_Handler
+ 800778c  800778c      14e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/startup-e8f511.o:(.text.Reset_Handler)
+ 800778c  800778c        0     1                 $t
+ 800778d  800778d      14e     1                 Reset_Handler
+ 80078dc  80078dc      302     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.tick_1ms)
+ 80078dc  80078dc        0     1                 $t
+ 80078dd  80078dd      302     1                 tick_1ms
+ 8007be0  8007be0        8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.uart_idle)
+ 8007be0  8007be0        0     1                 $t
+ 8007be1  8007be1        8     1                 uart_idle
+ 8007be8  8007be8       2a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.fault_safe)
+ 8007be8  8007be8        0     1                 $t
+ 8007be9  8007be9       2a     1                 fault_safe
+ 8007c14  8007c14      3fc     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.main)
+ 8007c14  8007c14        0     1                 $t
+ 8007c15  8007c15      3fc     1                 main
+ 8008010  8008010       b6     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.source_off)
+ 8008010  8008010        0     1                 $t
+ 8008011  8008011       b6     1                 source_off
+ 80080c8  80080c8     1f5c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.command)
+ 80080c8  80080c8        0     1                 $t
+ 80080c9  80080c9     1f5c     1                 command
+ 800a024  800a024       fc     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.source_snapshot)
+ 800a024  800a024        0     1                 $t
+ 800a025  800a025       fc     1                 source_snapshot
+ 800a120  800a120       8c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.busy_word)
+ 800a120  800a120        0     1                 $t
+ 800a121  800a121       8c     1                 busy_word
+ 800a1ac  800a1ac      378     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.gpu_blip)
+ 800a1ac  800a1ac        0     1                 $t
+ 800a1ad  800a1ad      378     1                 gpu_blip
+ 800a524  800a524       80     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.dac)
+ 800a524  800a524        0     1                 $t
+ 800a525  800a525       80     1                 dac
+ 800a5a4  800a5a4      152     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.dac_code)
+ 800a5a4  800a5a4        0     1                 $t
+ 800a5a5  800a5a5      152     1                 dac_code
+ 800a6f8  800a6f8       e4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.adc_ch)
+ 800a6f8  800a6f8        0     1                 $t
+ 800a6f9  800a6f9       e4     1                 adc_ch
+ 800a7dc  800a7dc       4a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.src_of)
+ 800a7dc  800a7dc        0     1                 $t
+ 800a7dd  800a7dd       4a     1                 src_of
+ 800a828  800a828       74     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.cap_begin)
+ 800a828  800a828        0     1                 $t
+ 800a829  800a829       74     1                 cap_begin
+ 800a89c  800a89c       34     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.run_for)
+ 800a89c  800a89c        0     1                 $t
+ 800a89d  800a89d       34     1                 run_for
+ 800a8d0  800a8d0       3a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.cap_end)
+ 800a8d0  800a8d0        0     1                 $t
+ 800a8d1  800a8d1       3a     1                 cap_end
+ 800a90c  800a90c       48     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.glitch_arm)
+ 800a90c  800a90c        0     1                 $t
+ 800a90d  800a90d       48     1                 glitch_arm
+ 800a954  800a954      1b4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.latency)
+ 800a954  800a954        0     1                 $t
+ 800a955  800a955      1b4     1                 latency
+ 800ab08  800ab08       2a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.__NVIC_SystemReset)
+ 800ab08  800ab08        0     1                 $t
+ 800ab09  800ab09       2a     1                 __NVIC_SystemReset
+ 800ab34  800ab34       fc     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.target_sim_report)
+ 800ab34  800ab34        0     1                 $t
+ 800ab35  800ab35       fc     1                 target_sim_report
+ 800ac30  800ac30      108     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.target_sim_shutdown)
+ 800ac30  800ac30        0     1                 $t
+ 800ac31  800ac31      108     1                 target_sim_shutdown
+ 800ad38  800ad38      2dc     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.dac_s_program_report)
+ 800ad38  800ad38        0     1                 $t
+ 800ad39  800ad39      2dc     1                 dac_s_program_report
+ 800b014  800b014      110     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.kv_u32_full)
+ 800b014  800b014        0     1                 $t
+ 800b015  800b015      110     1                 kv_u32_full
+ 800b124  800b124       40     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.text.duty_src)
+ 800b124  800b124        0     1                 $t
+ 800b125  800b125       40     1                 duty_src
+ 800b164  800b164       94     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_init)
+ 800b164  800b164        0     1                 $t
+ 800b165  800b165       94     1                 b_acq_init
+ 800b1f8  800b1f8       10     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_feed)
+ 800b1f8  800b1f8        0     1                 $t
+ 800b1f9  800b1f9       10     1                 b_acq_feed
+ 800b208  800b208       20     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_busy)
+ 800b208  800b208        0     1                 $t
+ 800b209  800b209       20     1                 b_acq_busy
+ 800b228  800b228       80     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_status_suffix)
+ 800b228  800b228        0     1                 $t
+ 800b229  800b229       80     1                 b_acq_status_suffix
+ 800b2a8  800b2a8      822     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_command)
+ 800b2a8  800b2a8        0     1                 $t
+ 800b2a9  800b2a9      822     1                 b_acq_command
+ 800bacc  800bacc     380a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.report_status)
+ 800bacc  800bacc        0     1                 $t
+ 800bacd  800bacd     380a     1                 report_status
+ 800f2d8  800f2d8      6ae     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.text.b_acq_poll)
+ 800f2d8  800f2d8        0     1                 $t
+ 800f2d9  800f2d9      6ae     1                 b_acq_poll
+ 800f988  800f988       26     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_init)
+ 800f988  800f988        0     1                 $t
+ 800f989  800f989       26     1                 acquisition_init
+ 800f9b0  800f9b0       36     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_wire_bytes)
+ 800f9b0  800f9b0        0     1                 $t
+ 800f9b1  800f9b1       36     1                 acquisition_wire_bytes
+ 800f9e8  800f9e8       f6     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_plan_valid)
+ 800f9e8  800f9e8        0     1                 $t
+ 800f9e9  800f9e9       f6     1                 acquisition_plan_valid
+ 800fae0  800fae0       c8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_configure)
+ 800fae0  800fae0        0     1                 $t
+ 800fae1  800fae1       c8     1                 acquisition_configure
+ 800fba8  800fba8       80     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_start)
+ 800fba8  800fba8        0     1                 $t
+ 800fba9  800fba9       80     1                 acquisition_start
+ 800fc28  800fc28       22     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_stop)
+ 800fc28  800fc28        0     1                 $t
+ 800fc29  800fc29       22     1                 acquisition_stop
+ 800fc4c  800fc4c       d8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_due)
+ 800fc4c  800fc4c        0     1                 $t
+ 800fc4d  800fc4d       d8     1                 acquisition_due
+ 800fd24  800fd24       4e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_finish_frame)
+ 800fd24  800fd24        0     1                 $t
+ 800fd25  800fd25       4e     1                 acquisition_finish_frame
+ 800fd74  800fd74      1c0     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_record_validate)
+ 800fd74  800fd74        0     1                 $t
+ 800fd75  800fd75      1c0     1                 acquisition_record_validate
+ 800ff34  800ff34       78     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_push)
+ 800ff34  800ff34        0     1                 $t
+ 800ff35  800ff35       78     1                 acquisition_push
+ 800ffac  800ffac       16     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_peek)
+ 800ffac  800ffac        0     1                 $t
+ 800ffad  800ffad       16     1                 acquisition_peek
+ 800ffc4  800ffc4       20     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_pop)
+ 800ffc4  800ffc4        0     1                 $t
+ 800ffc5  800ffc5       20     1                 acquisition_pop
+ 800ffe4  800ffe4       5a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_is_complete)
+ 800ffe4  800ffe4        0     1                 $t
+ 800ffe5  800ffe5       5a     1                 acquisition_is_complete
+ 8010040  8010040       1a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_elapsed_us)
+ 8010040  8010040        0     1                 $t
+ 8010041  8010041       1a     1                 acquisition_elapsed_us
+ 801005c  801005c      144     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_crc32)
+ 801005c  801005c        0     1                 $t
+ 801005d  801005d      144     1                 acquisition_crc32
+ 80101a0  80101a0     2be2     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_format_record)
+ 80101a0  80101a0        0     1                 $t
+ 80101a1  80101a1     2be2     1                 acquisition_format_record
+ 8012d84  8012d84       60     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_parse_u32)
+ 8012d84  8012d84        0     1                 $t
+ 8012d85  8012d85       60     1                 acquisition_parse_u32
+ 8012de4  8012de4       1c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_reason_name)
+ 8012de4  8012de4        0     1                 $t
+ 8012de5  8012de5       1c     1                 acquisition_reason_name
+ 8012e00  8012e00       1c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.text.acquisition_state_name)
+ 8012e00  8012e00        0     1                 $t
+ 8012e01  8012e01       1c     1                 acquisition_state_name
+ 8012e1c  8012e1c       30     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_mode-5b6379.o:(.text.b_source_is_passive)
+ 8012e1c  8012e1c        0     1                 $t
+ 8012e1d  8012e1d       30     1                 b_source_is_passive
+ 8012e4c  8012e4c       28     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_mode-5b6379.o:(.text.b_source_is_driving)
+ 8012e4c  8012e4c        0     1                 $t
+ 8012e4d  8012e4d       28     1                 b_source_is_driving
+ 8012e74  8012e74        8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_mode-5b6379.o:(.text.b_acquisition_blocks_source)
+ 8012e74  8012e74        0     1                 $t
+ 8012e75  8012e75        8     1                 b_acquisition_blocks_source
+ 8012e7c  8012e7c      636     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_mode-5b6379.o:(.text.b_command_requires_source_lease)
+ 8012e7c  8012e7c        0     1                 $t
+ 8012e7d  8012e7d      636     1                 b_command_requires_source_lease
+ 80134b4  80134b4       30     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_lease-d09952.o:(.text.b_lease_configure)
+ 80134b4  80134b4        0     1                 $t
+ 80134b5  80134b5       30     1                 b_lease_configure
+ 80134e4  80134e4       3a     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_lease-d09952.o:(.text.b_lease_live)
+ 80134e4  80134e4        0     1                 $t
+ 80134e5  80134e5       3a     1                 b_lease_live
+ 8013520  8013520       38     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_lease-d09952.o:(.text.b_lease_expire)
+ 8013520  8013520        0     1                 $t
+ 8013521  8013521       38     1                 b_lease_expire
+ 8013558  8013558       2c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_output-a0e4c0.o:(.text.b_output_cut)
+ 8013558  8013558        0     1                 $t
+ 8013559  8013559       2c     1                 b_output_cut
+ 8013584  8013584       c8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_target_sim-1dc7c4.o:(.text.b_target_sim_config_valid)
+ 8013584  8013584        0     1                 $t
+ 8013585  8013585       c8     1                 b_target_sim_config_valid
+ 801364c  801364c       9e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_target_sim-1dc7c4.o:(.text.b_target_sim_init)
+ 801364c  801364c        0     1                 $t
+ 801364d  801364d       9e     1                 b_target_sim_init
+ 80136ec  80136ec      120     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_target_sim-1dc7c4.o:(.text.b_target_sim_feed)
+ 80136ec  80136ec        0     1                 $t
+ 80136ed  80136ed      120     1                 b_target_sim_feed
+ 801380c  801380c       26     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/b_target_sim-1dc7c4.o:(.text.b_target_sim_get_attempt)
+ 801380c  801380c        0     1                 $t
+ 801380d  801380d       26     1                 b_target_sim_get_attempt
+ 8013834  8013834       10     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_init)
+ 8013834  8013834        0     1                 $t
+ 8013835  8013835       10     1                 playback_init
+ 8013844  8013844      106     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_table_crc)
+ 8013844  8013844        0     1                 $t
+ 8013845  8013845      106     1                 playback_table_crc
+ 801394c  801394c      15e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.crc_word)
+ 801394c  801394c        0     1                 $t
+ 801394d  801394d      15e     1                 crc_word
+ 8013aac  8013aac       2e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_table_begin)
+ 8013aac  8013aac        0     1                 $t
+ 8013aad  8013aad       2e     1                 playback_table_begin
+ 8013adc  8013adc       36     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_table_set)
+ 8013adc  8013adc        0     1                 $t
+ 8013add  8013add       36     1                 playback_table_set
+ 8013b14  8013b14       3c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_table_commit)
+ 8013b14  8013b14        0     1                 $t
+ 8013b15  8013b15       3c     1                 playback_table_commit
+ 8013b50  8013b50       94     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_program_begin)
+ 8013b50  8013b50        0     1                 $t
+ 8013b51  8013b51       94     1                 playback_program_begin
+ 8013be4  8013be4       c8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_segment_set)
+ 8013be4  8013be4        0     1                 $t
+ 8013be5  8013be5       c8     1                 playback_segment_set
+ 8013cac  8013cac      13e     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_program_commit)
+ 8013cac  8013cac        0     1                 $t
+ 8013cad  8013cad      13e     1                 playback_program_commit
+ 8013dec  8013dec       46     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_start)
+ 8013dec  8013dec        0     1                 $t
+ 8013ded  8013ded       46     1                 playback_start
+ 8013e34  8013e34       14     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_cancel)
+ 8013e34  8013e34        0     1                 $t
+ 8013e35  8013e35       14     1                 playback_cancel
+ 8013e48  8013e48      172     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/playback-5dd8a7.o:(.text.playback_step)
+ 8013e48  8013e48        0     1                 $t
+ 8013e49  8013e49      172     1                 playback_step
+ 8013fbc  8013fbc       82     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/runtime-5c321b.o:(.text.__aeabi_memcpy4)
+ 8013fbc  8013fbc        0     1                 $t
+ 8013fbd  8013fbd       82     1                 __aeabi_memcpy4
+ 8014040  8014040        a     4         <internal>:(.text.thunk)
+ 801404c  801404c       20     4         <internal>:(.rodata.cst32)
+ 801406c  801406c      cfb     1         <internal>:(.rodata.str1.1)
+ 8014d68  8014d68       10     2         <internal>:(.rodata.cst16)
+ 8014d78  8014d78       10     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.rodata.KIND)
+ 8014d78  8014d78       10     1                 KIND
+ 8014d88  8014d88       30     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.rodata.SHAPE_NAME)
+ 8014d88  8014d88       30     1                 SHAPE_NAME
+ 8014db8  8014db8      202     2         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/shape-a877ab.o:(.rodata.SINE_TAB)
+ 8014db8  8014db8      202     1                 SINE_TAB
+ 8014fbc  8014fbc        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.rodata.uart_boot_baud)
+ 8014fbc  8014fbc        4     1                 uart_boot_baud
+ 8014fc0  8014fc0        c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.rodata.LOG_HOOKS)
+ 8014fc0  8014fc0        c     1                 LOG_HOOKS
+ 8014fcc  8014fcc       60     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.rodata.adc_ch.T)
+ 8014fcc  8014fcc       60     1                 adc_ch.T
+ 801502c  801502c       24     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.rodata..Lswitch.table.acquisition_reason_name)
+ 801502c  801502c       24     1                 .Lswitch.table.acquisition_reason_name
+ 8015050  8015050       14     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acquisition-260115.o:(.rodata..Lswitch.table.acquisition_state_name)
+ 8015050  8015050       14     1                 .Lswitch.table.acquisition_state_name
+ 8015064  8015064        0     1         . = ALIGN(4)
+ 8015064  8015064       10     4 .ARM.exidx
+ 8015064  8015064       10     4         <internal>:(.ARM.exidx)
+ 8015074  8015074        0     1 _sidata = LOADADDR(.data)
+20000010  8015074       60     4 .data
+20000010  8015074        0     1         . = ALIGN(4)
+20000010  8015074        0     1         _sdata = .
+20000010  8015074        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.data.fw_name)
+20000010  8015074        4     1                 fw_name
+20000014  8015078        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.data.fw_feat)
+20000014  8015078        4     1                 fw_feat
+20000018  801507c       40     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.data.pwm)
+20000018  801507c       40     1                 pwm
+20000058  80150bc        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.data.clk_name)
+20000058  80150bc        4     1                 clk_name
+2000005c  80150c0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.data.rst_name)
+2000005c  80150c0        4     1                 rst_name
+20000060  80150c4        c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.data.dac_now)
+20000060  80150c4        c     1                 dac_now
+2000006c  80150d0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.data.gpu_z)
+2000006c  80150d0        4     1                 gpu_z
+20000070  80150d4        0     1         . = ALIGN(4)
+20000070  80150d4        0     1         _edata = .
+20000070  80150d4        0     1 _siccmtext = LOADADDR(.ccmtext)
+10000000  80150d4      9e8     4 .ccmtext
+10000000  80150d4        0     1         . = ALIGN(4)
+10000000  80150d4        0     1         _sccmtext = .
+10000000  80150d4      9e8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.ccm.text)
+10000000  80150d4        0     1                 $t
+10000001  80150d5      992     1                 cap_poll
+10000995  8015a69       54     1                 fold
+100009e8  8015abc        0     1         . = ALIGN(4)
+100009e8  8015abc        0     1         _eccmtext = .
+100009e8 100009e8     1fcc     4 .ccm
+100009e8 100009e8        0     1         . = ALIGN(4)
+100009e8 100009e8        0     1         _sccm = .
+100009e8 100009e8      460     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.ccm)
+100009e8 100009e8      460     1                 dac_s_program
+10000e48 10000e48     1b6c     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.ccm)
+10000e48 10000e48     1b6c     1                 current
+100029b4 100029b4        0     1         . = ALIGN(4)
+100029b4 100029b4        0     1         _eccm = .
+20000070 20000070    1508c     8 .bss
+20000070 20000070        0     1         . = ALIGN(4)
+20000070 20000070        0     1         _sbss = .
+20000070 20000070        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.bss.adc_ready)
+20000070 20000070        4     1                 adc_ready
+20000074 20000074        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.bss.vdda)
+20000074 20000074        4     1                 vdda
+20000078 20000078     1000     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/adc-97afb5.o:(.bss.hist)
+20000078 20000078     1000     1                 hist
+20001078 20001078        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.fw_ver)
+20001078 20001078        4     1                 fw_ver
+2000107c 2000107c        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.nv_was_valid)
+2000107c 2000107c        4     1                 nv_was_valid
+20001080 20001080        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.img_len)
+20001080 20001080        4     1                 img_len
+20001084 20001084        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.crc_boot)
+20001084 20001084        4     1                 crc_boot
+20001088 20001088        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.cmd_max_cyc)
+20001088 20001088        4     1                 cmd_max_cyc
+2000108c 2000108c        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.loop_max_cyc)
+2000108c 2000108c        4     1                 loop_max_cyc
+20001090 20001090        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.cnt_cmd)
+20001090 20001090        4     1                 cnt_cmd
+20001094 20001094        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.cnt_err)
+20001094 20001094        4     1                 cnt_err
+20001098 20001098        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.cnt_unknown)
+20001098 20001098        4     1                 cnt_unknown
+2000109c 2000109c        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.cnt_rxerr)
+2000109c 2000109c        4     1                 cnt_rxerr
+200010a0 200010a0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.bss.tick_max_cyc)
+200010a0 200010a0        4     1                 tick_max_cyc
+200010a4 200010a4        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.bss.has_out2)
+200010a4 200010a4        4     1                 has_out2
+200010a8 200010a8        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.bss.hrpwm_dll)
+200010a8 200010a8        4     1                 hrpwm_dll
+200010ac 200010ac        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.bss.tab_n)
+200010ac 200010ac        4     1                 tab_n
+200010b0 200010b0      200     2         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/hrpwm-b9e8b6.o:(.bss.tab)
+200010b0 200010b0      200     1                 tab
+200012b0 200012b0     8000     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.bufA)
+200012b0 200012b0     8000     1                 bufA
+200092b0 200092b0     8000     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.bufB)
+200092b0 200092b0     8000     1                 bufB
+200112b0 200112b0       d8     8         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.cap)
+200112b0 200112b0       d8     1                 cap
+20011388 20011388      800     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.tper)
+20011388 20011388      800     1                 tper
+20011b88 20011b88      800     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.thi)
+20011b88 20011b88      800     1                 thi
+20012388 20012388     1000     2         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.snapP)
+20012388 20012388     1000     1                 snapP
+20013388 20013388     1000     2         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.snapH)
+20013388 20013388     1000     1                 snapH
+20014388 20014388        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/inst-639722.o:(.bss.scope_n)
+20014388 20014388        4     1                 scope_n
+2001438c 2001438c       54     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/log-40820e.o:(.bss.L)
+2001438c 2001438c       54     1                 L
+200143e0 200143e0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/meter-b0f03e.o:(.bss.meter_comp)
+200143e0 200143e0        4     1                 meter_comp
+200143e4 200143e4        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/sys-2cf758.o:(.bss.ms_ticks)
+200143e4 200143e4        4     1                 ms_ticks
+200143e8 200143e8        1     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.rx_poisoned)
+200143e8 200143e8        1     1                 rx_poisoned
+200143e9 200143e9        1     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.rx_drop_until_newline)
+200143e9 200143e9        1     1                 rx_drop_until_newline
+200143ea 200143ea        1     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.rx_w)
+200143ea 200143ea        1     1                 rx_w
+200143eb 200143eb        1     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.rx_r)
+200143eb 200143eb        1     1                 rx_r
+200143ec 200143ec      100     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.rx)
+200143ec 200143ec      100     1                 rx
+200144ec 200144ec        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.ll)
+200144ec 200144ec        4     1                 ll
+200144f0 200144f0        1     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.line_bad)
+200144f0 200144f0        1     1                 line_bad
+200144f4 200144f4        1     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.line_cr_pending)
+200144f4 200144f4        1     1                 line_cr_pending
+200144f5 200144f5       80     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/uart-877479.o:(.bss.line)
+200144f5 200144f5       80     1                 line
+20014578 20014578        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.blip_active)
+20014578 20014578        4     1                 blip_active
+2001457c 2001457c       80     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.main.line)
+2001457c 2001457c       80     1                 main.line
+200145fc 200145fc        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.crashed)
+200145fc 200145fc        4     1                 crashed
+20014600 20014600        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.dll_ok)
+20014600 20014600        4     1                 dll_ok
+20014604 20014604       24     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.dm)
+20014604 20014604       24     1                 dm
+20014628 20014628        8     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.source_lease)
+20014628 20014628        8     1                 source_lease
+20014630 20014630       18     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.dac_s_play)
+20014630 20014630       18     1                 dac_s_play
+20014648 20014648        2     2         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.dac_s_code)
+20014648 20014648        2     1                 dac_s_code
+2001464c 2001464c        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_active)
+2001464c 2001464c        4     1                 target_sim_active
+20014650 20014650        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_stop_pending)
+20014650 20014650        4     1                 target_sim_stop_pending
+20014654 20014654        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_result)
+20014654 20014654        4     1                 target_sim_result
+20014658 20014658        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.log_active_hint)
+20014658 20014658        4     1                 log_active_hint
+2001465c 2001465c      758     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim)
+2001465c 2001465c      758     1                 target_sim
+20014db4 20014db4       24     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_config)
+20014db4 20014db4       24     1                 target_sim_config
+20014dd8 20014dd8        1     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_configured)
+20014dd8 20014dd8        1     1                 target_sim_configured
+20014ddc 20014ddc        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_loss)
+20014ddc 20014ddc        4     1                 target_sim_loss
+20014de0 20014de0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.target_sim_read_periods)
+20014de0 20014de0        4     1                 target_sim_read_periods
+20014de4 20014de4        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/main-2c16c5.o:(.bss.watch_src)
+20014de4 20014de4        4     1                 watch_src
+20014de8 20014de8        1     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.watchdog_ready)
+20014de8 20014de8        1     1                 watchdog_ready
+20014dec 20014dec        1     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.terminal_pending)
+20014dec 20014dec        1     1                 terminal_pending
+20014df0 20014df0        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.serial_errors_at_start)
+20014df0 20014df0        4     1                 serial_errors_at_start
+20014df4 20014df4        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.transmit_bytes)
+20014df4 20014df4        4     1                 transmit_bytes
+20014df8 20014df8        4     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.transmit_bytes_at_start)
+20014df8 20014df8        4     1                 transmit_bytes_at_start
+20014dfc 20014dfc      300     1         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/acq_bridge-2c0118.o:(.bss.record_line)
+20014dfc 20014dfc      300     1                 record_line
+200150fc 200150fc        0     1         . = ALIGN(4)
+200150fc 200150fc        0     1         _ebss = .
+200150fc 200150fc      224     4 .noinit
+200150fc 200150fc        0     1         . = ALIGN(4)
+200150fc 200150fc      224     4         /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T/health-d674a3.o:(.noinit)
+200150fc 200150fc      224     1                 nv
+20015320 20015320        0     1         . = ALIGN(4)
+20015320 20015320        0     1         _enoinit = .
+20015320 20015320        0     1 _eimage = LOADADDR(.ccmtext) + SIZEOF(.ccmtext)
+       0        0     1b10     4 .symtab
+       0        0     1b10     4         <internal>:(.symtab)
+       0        0       59     1 .shstrtab
+       0        0       59     1         <internal>:(.shstrtab)
+       0        0      e9c     1 .strtab
+       0        0      e9c     1         <internal>:(.strtab)

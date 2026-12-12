@@ -1,0 +1,28 @@
+{
+  "fingerprint_sha256": "0da6309f016fdbbc9153dd247ffba00c0393ec4871198ccc08edcf61c242410e",
+  "full_flash": {
+    "application_tail_erased": true,
+    "candidate_prefix_bytes": 86844,
+    "full_flash_sha256": "4556f656f37372c9a82709a4685cc388cb97029bc2859a00b81e1a81c0e58af8",
+    "journal_region": "0x70000..0x80000",
+    "journal_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11"
+  },
+  "limits": "Board A-only no-output timeout; no Board B or LINE waveform evidence",
+  "passed": true,
+  "ram": {
+    "campaign_records": 2,
+    "config_records": 42,
+    "vdda_mv": 3306
+  },
+  "report_sha256": "c5d5f3279d90d21d40ba43e608f52f6f81ae0de6af5597b97151b6d0b10957dd",
+  "state": {
+    "rule_samples": 748,
+    "terminal_error": 7,
+    "terminal_state": 6,
+    "tim3_events": 0
+  },
+  "transport": {
+    "crc_valid_pico_frames": 120,
+    "uart_operations_checked": 111
+  }
+}

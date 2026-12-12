@@ -1,0 +1,17 @@
+platform/inst.c:109:21:resync	8	static
+platform/inst.c:56:21:fold	20	static
+platform/inst.c:6:26:cap_dma_buffer	0	static
+platform/inst.c:19:10:ticks_ps	8	static
+platform/inst.c:24:10:ticks_ns	8	static
+platform/inst.c:25:10:stat_mean_ps	8	static
+platform/inst.c:39:10:stat_sd_ps	24	static
+platform/inst.c:84:6:cap_start	32	static
+platform/inst.c:117:14:cap_poll	120	static
+platform/inst.c:220:6:cap_stop	16	static
+platform/inst.c:230:5:cap_snap	8	static
+platform/inst.c:251:5:cap_tpos	0	static
+platform/inst.c:238:6:cap_reply	8	static
+platform/inst.c:255:10:scope_dt_ps	8	static
+platform/inst.c:256:10:scope_run	16	static
+platform/inst.c:281:10:scope_get	0	static
+platform/inst.c:282:11:inst_buf16	0	static

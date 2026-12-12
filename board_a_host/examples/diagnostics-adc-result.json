@@ -1,0 +1,105 @@
+{
+  "schema": "demotest.board-a-adc/1",
+  "classification": "calculated",
+  "trace": {
+    "classification": "calculated",
+    "instrument_id": "simulated-standalone-a-adc",
+    "timebase_id": "board-a-adc-5bead0d1400ec775",
+    "description": "ADC codes scaled by a declared reference; nominal sample-counter time grid, unknown epoch",
+    "channels": [
+      {
+        "name": "ADC_PA0",
+        "unit": "V",
+        "sample_interval_s": 0.001,
+        "time_tolerance_s": 0.0,
+        "voltage_u_v": 0.02,
+        "samples": [
+          [
+            0,
+            0.1,
+            0.0
+          ],
+          [
+            1,
+            0.101,
+            1.1
+          ],
+          [
+            2,
+            0.102,
+            2.2
+          ],
+          [
+            3,
+            0.103,
+            3.3
+          ]
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "source_sha256": "5bead0d1400ec775ba814b0f7e8ac893239f9552a498f70e23258abc7b4dbff8",
+    "raw_hex": "4f4b2041444320706572696f645f75733d3130303020636f6d706c6574653d312066697273743d31303020636f756e743d340a414443203020300a414443203120313336350a414443203220323733300a414443203320343039350a454e440a",
+    "source_classification": "simulated",
+    "instrument_id": "simulated-standalone-a-adc",
+    "firmware_header": {
+      "period_us": 1000,
+      "complete": 1,
+      "first": 100,
+      "count": 4
+    },
+    "physical_qualification": false,
+    "independent_time_uncertainty_s": null,
+    "timing_uncertainty_provenance": "unavailable",
+    "export_slice_complete": true,
+    "export_offset": 0,
+    "export_count": 4,
+    "declared_acquisition_total": 4,
+    "firmware_acquisition_complete": true,
+    "exported_whole_acquisition": true,
+    "acquisition_evidence_complete": true,
+    "source_records": [
+      {
+        "index": 0,
+        "code": 0,
+        "unwrapped_sample_counter": 100,
+        "counter_mod32": 100
+      },
+      {
+        "index": 1,
+        "code": 1365,
+        "unwrapped_sample_counter": 101,
+        "counter_mod32": 101
+      },
+      {
+        "index": 2,
+        "code": 2730,
+        "unwrapped_sample_counter": 102,
+        "counter_mod32": 102
+      },
+      {
+        "index": 3,
+        "code": 4095,
+        "unwrapped_sample_counter": 103,
+        "counter_mod32": 103
+      }
+    ],
+    "voltage_conversion": "code * user_declared_reference_v / 4095",
+    "reference_v": 3.3,
+    "voltage_resolution_v": 0.0008058608058608059,
+    "declared_combined_voltage_uncertainty_v": 0.02,
+    "voltage_uncertainty_provenance": "user-declared; not inferred from code width",
+    "time_representation": "derived_from_sample_counter_and_nominal_period",
+    "timestamp_epoch_known": false,
+    "nominal_timer_tick_s": 1e-06,
+    "sample_interval_s": 0.001,
+    "electrical_sample_instant_measured": false,
+    "limitations": [
+      "Raw samples do not independently calibrate the ADC reference or clock.",
+      "ADC first/index counters are not per-sample electrical timestamps.",
+      "A complete exported slice may be only part of a complete acquisition.",
+      "The ADC conversion aperture and initial trigger-to-conversion delay are not supplied in this export."
+    ]
+  }
+}

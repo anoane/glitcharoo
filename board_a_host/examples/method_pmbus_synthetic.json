@@ -1,0 +1,35 @@
+{
+  "schema": "glitcharoo.method-preview/1",
+  "method": "pmbus",
+  "profile": {
+    "identity": "synthetic-fixture-only",
+    "calibration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "controller": "MP2888B_GA100",
+    "address_7bit": 37,
+    "nominal_mv": 750,
+    "minimum_mv": 300,
+    "maximum_mv": 900,
+    "maximum_step_mv": 500,
+    "vout_lsb_uv": 6250,
+    "maximum_quantization_error_uv": 3000,
+    "write_worst_us": 47,
+    "trigger_worst_us": 2,
+    "rail_lag_min_us": 0,
+    "rail_lag_max_us": 300,
+    "trigger_guard_us": 4,
+    "maximum_window_us": 5000
+  },
+  "plan": {
+    "v_dip_mv": 331,
+    "v_restore_mv": 650,
+    "t_dip_us": -60,
+    "pulse_width_us": 198,
+    "gap_us": 150,
+    "pulse_count": 3,
+    "burst_count": 1,
+    "interval_us": 0,
+    "delay_us": 117,
+    "final_nominal_gap_us": 50,
+    "owns_trigger": true
+  }
+}

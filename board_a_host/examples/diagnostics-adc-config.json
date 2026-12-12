@@ -1,0 +1,7 @@
+{
+  "instrument_id": "simulated-standalone-a-adc",
+  "reference_v": 3.3,
+  "voltage_u_v": 0.02,
+  "classification": "simulated",
+  "acquisition_total": 4
+}

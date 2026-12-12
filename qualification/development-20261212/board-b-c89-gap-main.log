@@ -1,0 +1,149 @@
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:28:52: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   28 | struct lab_table { uint16_t values[LAB_TABLE_MAX]; bool written[LAB_TABLE_MAX]; uint32_t length; };
+      |                                                    ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:31:61: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   31 | struct lab_gate { enum lab_mode mode; enum lab_fault fault; bool armed, limits_set;
+      |                                                             ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:35:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   35 | bool lab_u32(const char *s, uint32_t *v);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   37 | bool lab_pwm_plan(uint32_t hz, uint32_t permille, struct lab_pwm *p);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   38 | bool lab_dac_valid(const struct lab_dac *p, const struct lab_table *t);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   39 | bool lab_table_begin(struct lab_table *t, uint32_t n);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:40:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   40 | bool lab_table_set(struct lab_table *t, uint32_t i, uint32_t v);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   41 | bool lab_table_ready(const struct lab_table *t);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   44 | bool lab_elapsed(uint32_t now, uint32_t deadline);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   48 | bool lab_gate_limits(struct lab_gate *g, uint32_t lo, uint32_t hi);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:50:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   50 | bool lab_gate_clear(struct lab_gate *g, uint32_t now);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:51:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   51 | bool lab_gate_arm(struct lab_gate *g, uint32_t duration, uint32_t now);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:52:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   52 | bool lab_gate_start(struct lab_gate *g, enum lab_mode mode, uint32_t now);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+In file included from other-dev-boards/board-b/firmware/playback.h:3:
+board-a/firmware/waveform/lab.h:53:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   53 | bool lab_gate_tick(struct lab_gate *g, uint32_t now);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/playback.h:16:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   16 |     bool committed;
+      |     ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/playback.h:22:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   22 |     bool written;
+      |     ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/playback.h:29:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   29 |     bool committed;
+      |     ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/playback.h:34:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   34 |     bool running, complete, cancelled;
+      |     ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/playback.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+   37 | bool playback_table_begin(struct playback_program *p, uint32_t bank, uint32_t length);
+      | ^
+/opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+   24 | #define bool _Bool
+      |              ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

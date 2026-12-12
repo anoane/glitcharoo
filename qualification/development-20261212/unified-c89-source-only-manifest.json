@@ -1,0 +1,708 @@
+{
+  "board_b_c89_loader_validation": {
+    "application_length_field": 80576,
+    "crc32_calculated": "0x27e65fb9",
+    "crc32_stored": "0x27e65fb9",
+    "mark": "0x32545354",
+    "passed": true,
+    "reset_vector": "0x800778d",
+    "stack_pointer": "0x20018000"
+  },
+  "build_evidence": [
+    "board-a-unified-bool-final-build-check.log",
+    "board-b-unified-bool-final-build-check.log",
+    "board-a-unified-bool-incremental-rebuild.log",
+    "board-b-unified-bool-incremental-rebuild.log",
+    "board-b-c89-arm-layout-check.log",
+    "board-b-bool-abi-c89.txt",
+    "board-b-bool-abi-c11.txt"
+  ],
+  "candidate_artifacts": {
+    "board-a-unified-c89-source-only-default.bin": {
+      "bytes": 77732,
+      "sha256": "d26de705f8d82aac9e95adeccf2f76cf5bbadab80549912e0f8882db4711c941"
+    },
+    "board-a-unified-c89-source-only-default.elf": {
+      "bytes": 117888,
+      "sha256": "6dc3ec6683195d940e2e41c0d95ce1257fa0f064c25c03bb79766d26aaf66028"
+    },
+    "board-a-unified-c89-source-only-default.map": {
+      "bytes": 110629,
+      "sha256": "9d68d65651eecc13d17ca35b2376dcee462a34987140b3ca88b0a829aece2255"
+    },
+    "board-a-unified-c89-source-only-us-dev.bin": {
+      "bytes": 81668,
+      "sha256": "63c12dea7694c79e8455e77ce4e7602578531c4e0d3aa8b1e7a4ca5e6a328599"
+    },
+    "board-a-unified-c89-source-only-us-dev.elf": {
+      "bytes": 124068,
+      "sha256": "3cf4fb8c8c2b8c291c329c098f5c4e7b81f39854439b6d9b955dd2bc545693b7"
+    },
+    "board-a-unified-c89-source-only-us-dev.map": {
+      "bytes": 114921,
+      "sha256": "273d0faf1c206f9f9a3dc48db382fa81625238ec52a3f670794924c1e1c43f35"
+    },
+    "board-b-c89-migration-c11-source-only-candidate.bin": {
+      "bytes": 79208,
+      "sha256": "ec36fd6c9d8f3e14d0e1a5023746fda1b4a1deaf6236698b6d300731f27668ce"
+    },
+    "board-b-c89-migration-c11-source-only-candidate.elf": {
+      "bytes": 90776,
+      "sha256": "f34febe33d3f13047759e35ce49cf9821df729bf6a4010c4b783242eac3dfc0e"
+    },
+    "board-b-c89-migration-c11-source-only-candidate.map": {
+      "bytes": 54444,
+      "sha256": "e086a5bbff8a4adac8e209d0ef401b2a6755c7b9719d2246274f1f78491a064f"
+    },
+    "board-b-c89-source-only-candidate.bin": {
+      "bytes": 80584,
+      "sha256": "171f55af24f18b80789a3962ab05133eb3de2aa6fded70d8b2ec2cc60166d310"
+    },
+    "board-b-c89-source-only-candidate.elf": {
+      "bytes": 92152,
+      "sha256": "20b32b4921b604b78f992596a681b175f3b5703992e1d5ccb6b2aa8d80bcf54c"
+    },
+    "board-b-c89-source-only-candidate.map": {
+      "bytes": 54444,
+      "sha256": "3832509649c3535d03a08f7bc3f08e55f03717f462ca87fbd863ed6b1b26e900"
+    }
+  },
+  "date": "2026-12-12",
+  "installed_unchanged": {
+    "board_a_us_dev": {
+      "bytes": 81652,
+      "sha256": "e220b7866693f410ddd21951734fc764324317017474a63e57f1a425b75ae996"
+    },
+    "board_b_uart_crlf": {
+      "bytes": 79208,
+      "sha256": "a7e46f3be8bef9d2933e1f22393f67e53ae1b289fa256d1e833c8a7b3fac6c85"
+    }
+  },
+  "kind": "unified_c89_source_only_candidate_manifest",
+  "owned_source_snapshot": {
+    "board-a/firmware/Makefile": {
+      "bytes": 3865,
+      "sha256": "aa27f07011c1fa59849f7ff451b9d412555f3b66ec964fdb587a91eaefac920d"
+    },
+    "board-a/firmware/app/main.c": {
+      "bytes": 204913,
+      "sha256": "f16df0ae3fb2321de63bcf7a4fdd5c9e35f4c105dafc7fda997a532fa450fa1a"
+    },
+    "board-a/firmware/control/duty.c": {
+      "bytes": 1915,
+      "sha256": "6cd1613b33caab3ae9b975d1e6fb8aa25e13d9a299471368a09765850d412e9b"
+    },
+    "board-a/firmware/control/duty.h": {
+      "bytes": 530,
+      "sha256": "31ee31969f44a7501a2064086c15ee1cd285e119582c2a21225ab35895fd35bc"
+    },
+    "board-a/firmware/control/profile.c": {
+      "bytes": 2865,
+      "sha256": "49d0ad6825520b6c6b4abf5c74f3bc95f29c4b65c1a4390518fba69b15c1a68d"
+    },
+    "board-a/firmware/control/profile.h": {
+      "bytes": 1249,
+      "sha256": "a477311518c943fbcc0bb642ddf996bc5a5fad56d31feaed2eb88cd650976049"
+    },
+    "board-a/firmware/control/protocol.c": {
+      "bytes": 1817,
+      "sha256": "42e90a979f2ee765f2500dd76c351d5bbbe3ba75e8051d47a4f4f74206a41806"
+    },
+    "board-a/firmware/control/protocol.h": {
+      "bytes": 520,
+      "sha256": "1688082c7d1ca4bdd00ecfc4c007edebe9b62abf435179a95a79d99eac9f5bfe"
+    },
+    "board-a/firmware/control/session.c": {
+      "bytes": 1559,
+      "sha256": "e35c9a917f24da48fca0904e8d81da1239111a54651c0136641b96a5d1647b75"
+    },
+    "board-a/firmware/control/session.h": {
+      "bytes": 880,
+      "sha256": "b418fd2edd540ff11919da5d6806f4108b4683d0760ad61a0cb174c036218641"
+    },
+    "board-a/firmware/control/table.c": {
+      "bytes": 1166,
+      "sha256": "50633b2323e70578a36594056d60bc061b357ecf244b22e6021d9c5f333c286b"
+    },
+    "board-a/firmware/control/tests/test_duty.c": {
+      "bytes": 3531,
+      "sha256": "346aa2faff452f7c6c6e63cbfe55eae0e122441d23e3b3f555321be0accec265"
+    },
+    "board-a/firmware/control/tests/test_flow.c": {
+      "bytes": 4053,
+      "sha256": "7fb6323d1fac6bff572077ed75230c2297a2566505f72f59d0864cd035d2b842"
+    },
+    "board-a/firmware/control/tests/test_profile.c": {
+      "bytes": 2301,
+      "sha256": "0aed4c509e7bae110c8e2203ae3880fdf3231e0490f008f883c799f05fc7188c"
+    },
+    "board-a/firmware/control/tests/test_protocol.c": {
+      "bytes": 2696,
+      "sha256": "0490173df02a9502c79567ee52999ad491d4068e70ec9a050c3a81f7a9342688"
+    },
+    "board-a/firmware/control/tests/test_session.c": {
+      "bytes": 3035,
+      "sha256": "7ebdffa7a914876fcb46e0a8521d8ca125ba41ad3197329f42fd99406130d692"
+    },
+    "board-a/firmware/fault/board_a_fault.ld": {
+      "bytes": 1175,
+      "sha256": "a26a9b92719c63840abf5bd493a5d4ac3d0334cdcff7ccc1b94f90be5341f5c6"
+    },
+    "board-a/firmware/fault/fi_adaptive.c": {
+      "bytes": 15473,
+      "sha256": "a1d5a93c17e97bcfb3ef3e4474e4064d86be63355aa0b4e9b034fc0d72c0b31d"
+    },
+    "board-a/firmware/fault/fi_adaptive.h": {
+      "bytes": 3033,
+      "sha256": "e7e723d5c1db6d47b562cfe439c90265970e52cc23c79a7fea7049c91b9edc9c"
+    },
+    "board-a/firmware/fault/fi_analog.c": {
+      "bytes": 4557,
+      "sha256": "cec992d4529581b5c6e65f158848de40d13f2f5229fb615a1e37e1c6d9e220a7"
+    },
+    "board-a/firmware/fault/fi_analog.h": {
+      "bytes": 1543,
+      "sha256": "ca43adf3914c7adc33bedba69ead3232566b8a359d0f32591d638adc98ccd1ab"
+    },
+    "board-a/firmware/fault/fi_campaign.c": {
+      "bytes": 13031,
+      "sha256": "6782f070a1186cf73c8a267efffd21b10477935dceeb6ba35574d223496c8865"
+    },
+    "board-a/firmware/fault/fi_campaign.h": {
+      "bytes": 3351,
+      "sha256": "1272736dd21353a92a7b9fcbfc1c65f0931b07ae4f7ea2abaaca069c239fe008"
+    },
+    "board-a/firmware/fault/fi_clone_sweep.c": {
+      "bytes": 4166,
+      "sha256": "2e76a908a9d9c16ac006f01f2cf072c06715f132a03ac79680330fa4f0bb2073"
+    },
+    "board-a/firmware/fault/fi_clone_sweep.h": {
+      "bytes": 1584,
+      "sha256": "02cae11699f06192fb4b3c778ac86db11c0f4f2e9cb439494e709d882a5aab74"
+    },
+    "board-a/firmware/fault/fi_clone_train.c": {
+      "bytes": 3083,
+      "sha256": "c6dcd7cb195521432a428b246904bb93530b8bc95fe0d152e7897ab9cccdffa1"
+    },
+    "board-a/firmware/fault/fi_clone_train.h": {
+      "bytes": 1467,
+      "sha256": "1a5f886301d83049249940ec451f16b59ae99867d15c419128c819fbc2a705e7"
+    },
+    "board-a/firmware/fault/fi_config.c": {
+      "bytes": 3987,
+      "sha256": "334874354401f369adc49a19b6df9b1a4534cb2495c930fe92370a5c0ebc7502"
+    },
+    "board-a/firmware/fault/fi_config.h": {
+      "bytes": 2529,
+      "sha256": "930b7ac8dffdb4d0e67088b7214d23e6ba9aeed2b69d24e20b2291db3e219f9c"
+    },
+    "board-a/firmware/fault/fi_diag.c": {
+      "bytes": 6404,
+      "sha256": "109defecc07ec4b7ef25405012d58797047a4395095ec2997a1c98441cdbbf5b"
+    },
+    "board-a/firmware/fault/fi_diag.h": {
+      "bytes": 1820,
+      "sha256": "6ed3161f8e605397ffc639ba1da570967a4ba15416bdd15f11f203847d406db4"
+    },
+    "board-a/firmware/fault/fi_follow.c": {
+      "bytes": 7423,
+      "sha256": "1d41995e44b2b019e46a993d03a817b4055ee37f9ddce690833b4fc54674cbee"
+    },
+    "board-a/firmware/fault/fi_follow.h": {
+      "bytes": 3299,
+      "sha256": "6c782b0652a6004f005433129e50c92ccca5ed64fb00a13bb728536835f3e1bd"
+    },
+    "board-a/firmware/fault/fi_journal.c": {
+      "bytes": 4898,
+      "sha256": "e0dabda64ed0fa1d1c31c272ef104d9ea9955d180f2955a39ad3f24fcfe5b269"
+    },
+    "board-a/firmware/fault/fi_journal.h": {
+      "bytes": 1404,
+      "sha256": "86b635bba3ad046582996dc927177cd56b48c985688c646355932fa44985a332"
+    },
+    "board-a/firmware/fault/fi_pattern.c": {
+      "bytes": 3910,
+      "sha256": "d1eac2e849fa8b82c709fa84d2684101cf43050d322bdb02df320616a24bfc21"
+    },
+    "board-a/firmware/fault/fi_pattern.h": {
+      "bytes": 1562,
+      "sha256": "9c1f89e706fe00fc92a1814d446988fee98d43ee62c3c174a2dc5b6c0ee2e94c"
+    },
+    "board-a/firmware/fault/fi_plan.c": {
+      "bytes": 6522,
+      "sha256": "e64786435e63f3261735f0cbe7de2318b05818e7420f181835aa9f90a24e5a90"
+    },
+    "board-a/firmware/fault/fi_plan.h": {
+      "bytes": 2782,
+      "sha256": "5ea6700db4cd069965c8dd56e534a41a40834b3b74021e61ee174b8fc0139fd8"
+    },
+    "board-a/firmware/fault/fi_pmbus.c": {
+      "bytes": 5554,
+      "sha256": "2786a93695444ab3ff60fefccd723d741cac23b464d9bf558e55270ee47ccdc4"
+    },
+    "board-a/firmware/fault/fi_pmbus.h": {
+      "bytes": 1552,
+      "sha256": "7863c3a20b18e4770edbc32710efe0c13f6f201b23123c172b02e1c5c241915a"
+    },
+    "board-a/firmware/fault/fi_pwm_input.c": {
+      "bytes": 4116,
+      "sha256": "c9218d3179d4430433aa6f200b3c8107f777d9c5521dd668771bce1587288592"
+    },
+    "board-a/firmware/fault/fi_pwm_input.h": {
+      "bytes": 1223,
+      "sha256": "fe29b8e544c01a0ba4ad6b14c730a1da9695cf52881b56f27bd0714a6bfce5aa"
+    },
+    "board-a/firmware/fault/fi_pwm_pulse.c": {
+      "bytes": 2409,
+      "sha256": "17f435904e9e59ef022bef7be753b5bea9f4578963415439ff3e1408a851a97b"
+    },
+    "board-a/firmware/fault/fi_pwm_pulse.h": {
+      "bytes": 888,
+      "sha256": "17b97afc2a31eeef2c987f36ba3c39a5659dcc34a08dfe8d4950148d96e8f3f2"
+    },
+    "board-a/firmware/fault/fi_pwm_sequence.c": {
+      "bytes": 3435,
+      "sha256": "169c67a7d8d9ed192932ed58b3d4d58e20ccd3daddb7f27de28018da0acb8e8e"
+    },
+    "board-a/firmware/fault/fi_pwm_sequence.h": {
+      "bytes": 1286,
+      "sha256": "d2352e950dbfda83ad9afa25162427d978213a51ae52d35fe73d4e59afb9bc4b"
+    },
+    "board-a/firmware/fault/fi_ram_record_store.c": {
+      "bytes": 2499,
+      "sha256": "cef94e329214b61218173f2e65daaa23ace8090cf5ee21460df31235001b4fe7"
+    },
+    "board-a/firmware/fault/fi_ram_record_store.h": {
+      "bytes": 1249,
+      "sha256": "521ad679ec4c86ffd4b42295d518117c4bbfdd4d48ebf90786a81981687ffcbb"
+    },
+    "board-a/firmware/fault/fi_replay.c": {
+      "bytes": 3644,
+      "sha256": "db7f4e9d2328ba71c6219180d9d59c86afb80e3144740735198ac2b88ecd278d"
+    },
+    "board-a/firmware/fault/fi_replay.h": {
+      "bytes": 1467,
+      "sha256": "a7d36bb7d5e80b416d04353749b3eab02f64da76e4a7c1b51176fc372b5c1510"
+    },
+    "board-a/firmware/fault/fi_response_rules.c": {
+      "bytes": 13624,
+      "sha256": "6c5c0f388295f05d9cbf9489762f76e8254650281f3513cfcb33f8e0f50abac8"
+    },
+    "board-a/firmware/fault/fi_response_rules.h": {
+      "bytes": 3495,
+      "sha256": "e0de06306737306345a81e76de3362add85047388cfd85be05d9daebdf50a51e"
+    },
+    "board-a/firmware/fault/fi_sense_condition.c": {
+      "bytes": 1107,
+      "sha256": "4417bb45762bb2517bce8ec770bafccceec6fe1e9e0ffcfc3be7a43cb9464717"
+    },
+    "board-a/firmware/fault/fi_sense_condition.h": {
+      "bytes": 603,
+      "sha256": "1808d94de80293dcc92b0e9cea08d063c27ee1c9c854e8714dcad896006464c3"
+    },
+    "board-a/firmware/fault/fi_stm32_dac.c": {
+      "bytes": 938,
+      "sha256": "2ec981aba2223987ab52fd39816497daaf2b321c6e6ae1178cbe5a82ee21fb62"
+    },
+    "board-a/firmware/fault/fi_stm32_dac.h": {
+      "bytes": 435,
+      "sha256": "4687d325600591767a54886b7d4b63e9b1d5a2f4406cd88aefe811914703277c"
+    },
+    "board-a/firmware/fault/fi_stm32_flash.c": {
+      "bytes": 4259,
+      "sha256": "535498bcac532537ce233ee8e35fe1ac1d1d47c81096440dd08a7a7ac319db4c"
+    },
+    "board-a/firmware/fault/fi_stm32_flash.h": {
+      "bytes": 1016,
+      "sha256": "9daeb98c78de130686781bb3129f4318e782209b44004afab37e3629e6734730"
+    },
+    "board-a/firmware/fault/fi_stm32_i2c1.c": {
+      "bytes": 7721,
+      "sha256": "a0c86e119b692c0790dc3b31e4105194ac74f3d55a190b805afdd5d6f4d5ec35"
+    },
+    "board-a/firmware/fault/fi_stm32_i2c1.h": {
+      "bytes": 1551,
+      "sha256": "aab13191f907730207a20c0cf469be2fa90818b579c7d431bfc3c463969ac87a"
+    },
+    "board-a/firmware/fault/fi_stm32_pwm_high.c": {
+      "bytes": 5769,
+      "sha256": "838c64911490ee23ee526315f108ab17aaeaa570e74a52a52fc1376b3d765fdc"
+    },
+    "board-a/firmware/fault/fi_stm32_pwm_high.h": {
+      "bytes": 1387,
+      "sha256": "55bbf4718a08aa7dabf7538939f052598d2e7ec53620b7ea23197e87c01f11ea"
+    },
+    "board-a/firmware/fault/fi_stm32_us_executor.c": {
+      "bytes": 6793,
+      "sha256": "f4083b76be610904f32ac35f21210ac9df73eaad98b40da597090308a1f32c46"
+    },
+    "board-a/firmware/fault/fi_stm32_us_executor.h": {
+      "bytes": 2559,
+      "sha256": "cf5cb3a7a1574194afef40ac8cf38238d144225d5b4f954f40b4c5eeee33f2b1"
+    },
+    "board-a/firmware/fault/fi_store.c": {
+      "bytes": 3115,
+      "sha256": "6f1862fa0e422ca82f80d428cb7e704bd9d0f284fc8119b13b5ee3133aae246f"
+    },
+    "board-a/firmware/fault/fi_store.h": {
+      "bytes": 1260,
+      "sha256": "3f4efd8ff52aedb414362220dd04875ed38cce9aaf351665dade0876dd84946a"
+    },
+    "board-a/firmware/fault/fi_sweep.c": {
+      "bytes": 5180,
+      "sha256": "cafb148fb93f762c1c9b96ad3ca7cdfc71417795814532a598930b60a65979f6"
+    },
+    "board-a/firmware/fault/fi_sweep.h": {
+      "bytes": 1476,
+      "sha256": "8b07fd2ad92a97c31e99638c0e3882d83b5fd6b0730c7feef302151218d343bd"
+    },
+    "board-a/firmware/fault/fi_train_log.c": {
+      "bytes": 3424,
+      "sha256": "4915ab15c75d6f08f9e233d7344e7a9e922eb74ca5ba57d4bd781b9f94c867a9"
+    },
+    "board-a/firmware/fault/fi_train_log.h": {
+      "bytes": 1224,
+      "sha256": "0a89a056f88c742c15a2410bbf62c090a98fec3c326397b1cd0a95ede0f924b6"
+    },
+    "board-a/firmware/fault/fi_trigger_rules.c": {
+      "bytes": 27088,
+      "sha256": "463e58ef895e8990e03412ae12e93eee03d77817904ce78b76c36f8fe5cbf7c5"
+    },
+    "board-a/firmware/fault/fi_trigger_rules.h": {
+      "bytes": 5134,
+      "sha256": "0c5b1529a08fff213fc527fa7d2bd36db913e5e6040bbd99cfd9ec21f9ab3dc0"
+    },
+    "board-a/firmware/fault/fi_us_schedule.c": {
+      "bytes": 4929,
+      "sha256": "ebd5c703704c8a3b8e3bb62a97da7cb2142ee0ae67e5875cdaeca4ef9508a8b7"
+    },
+    "board-a/firmware/fault/fi_us_schedule.h": {
+      "bytes": 1769,
+      "sha256": "3451d5bf77a58646f57b988133cbd6c09bf66b71fa3653df077934e8aa5194ba"
+    },
+    "board-a/firmware/fault/simulation/test_roles.c": {
+      "bytes": 15115,
+      "sha256": "5e991045d91e32c618c6232a4585b83516d324d19b25984d376af659aaa47069"
+    },
+    "board-a/firmware/fault/tests/stm32g474xx.h": {
+      "bytes": 2608,
+      "sha256": "af61441fed9194cba7bcd5fa04c62977d7b6dee378cdc0e65b1d17431af85eb9"
+    },
+    "board-a/firmware/fault/tests/test_fi_adaptive.c": {
+      "bytes": 25768,
+      "sha256": "088433a0535e641325f24d0af76eb41f129f577a669ba31338f496626614f9dd"
+    },
+    "board-a/firmware/fault/tests/test_fi_analog.c": {
+      "bytes": 2913,
+      "sha256": "e7f7e6f4a434d3ccd99500817754ee3a757005b6ce5c9908949a3243330b8283"
+    },
+    "board-a/firmware/fault/tests/test_fi_campaign.c": {
+      "bytes": 15803,
+      "sha256": "0591b52b887167320cd32c9e982fcd1c25f3e280243f25af4f27b22dd22e9dcc"
+    },
+    "board-a/firmware/fault/tests/test_fi_clone_sweep.c": {
+      "bytes": 2197,
+      "sha256": "722fe0a734ae4c7b6dfbad7697f3be28709181ccca90dfc4ac7274911801a852"
+    },
+    "board-a/firmware/fault/tests/test_fi_clone_train.c": {
+      "bytes": 3307,
+      "sha256": "5a674fa4029e04a5910ff9445a70d81ff7dc5a194e649ee6e756c87486577943"
+    },
+    "board-a/firmware/fault/tests/test_fi_config.c": {
+      "bytes": 12847,
+      "sha256": "d787c36acf038ccce301f9028bcced429592c18553d30ec94929563ee412fb68"
+    },
+    "board-a/firmware/fault/tests/test_fi_diag.c": {
+      "bytes": 7305,
+      "sha256": "b52eb7c1ad12f3a3e525ea78b54c759e7138a032b64f0544af25f3414837ffd7"
+    },
+    "board-a/firmware/fault/tests/test_fi_follow.c": {
+      "bytes": 7449,
+      "sha256": "14d0611949b38d9244b7470115a3ab90f04778d82f2d8afe73b239342d642deb"
+    },
+    "board-a/firmware/fault/tests/test_fi_journal.c": {
+      "bytes": 4326,
+      "sha256": "f7cfe24a951e5eee19fef2409b00a8b88cc35463c12f9714cfd9263d45f8a4da"
+    },
+    "board-a/firmware/fault/tests/test_fi_pattern.c": {
+      "bytes": 2562,
+      "sha256": "407ed7fe3f45f5efcd6b90e3b348cca4ddbdf6d95b2c7fd41e44b4c537501baa"
+    },
+    "board-a/firmware/fault/tests/test_fi_plan.c": {
+      "bytes": 8738,
+      "sha256": "9da6653f5af622e084fed781a4a8ce5b3f3c4489aa3557146c42ddcb74ec8c80"
+    },
+    "board-a/firmware/fault/tests/test_fi_pmbus.c": {
+      "bytes": 2992,
+      "sha256": "5d29e68af957d89525ea4a57c4608fe0a715ec991c5d094f51a8b5358c4764a3"
+    },
+    "board-a/firmware/fault/tests/test_fi_pwm_input.c": {
+      "bytes": 1748,
+      "sha256": "bee10bbb04ddfde983bf65cd7ea2d5ac80dcbcad58d3b0ebc79c6f25066048f3"
+    },
+    "board-a/firmware/fault/tests/test_fi_pwm_pulse.c": {
+      "bytes": 4785,
+      "sha256": "375aabb3d67a6841d4d589809d9f58c5beb41c24dcf65236c91556f18e3d0811"
+    },
+    "board-a/firmware/fault/tests/test_fi_pwm_sequence.c": {
+      "bytes": 5087,
+      "sha256": "184f386af195bd6f38fc9a9c0f08d8a3fc8fe48dc708b59ce7ac683708adde29"
+    },
+    "board-a/firmware/fault/tests/test_fi_ram_record_store.c": {
+      "bytes": 3739,
+      "sha256": "4acd22e927dc363726bd20eeac92e36e1939c1f3a24bd3e1d3870ff30777edec"
+    },
+    "board-a/firmware/fault/tests/test_fi_replay.c": {
+      "bytes": 2953,
+      "sha256": "12348c7ae2b3585d13161f51b39c79f2454e6f2f3fa12e2ba2edbce3d148cef7"
+    },
+    "board-a/firmware/fault/tests/test_fi_response_rules.c": {
+      "bytes": 8869,
+      "sha256": "9f68011a5afc9fb47ea710e5bf87d6271669569fccddc856b0ef747872ee937a"
+    },
+    "board-a/firmware/fault/tests/test_fi_sense_condition.c": {
+      "bytes": 1948,
+      "sha256": "d64ee943ca7b61cce3b73d9ed32621ea7cfec513137c8f46e9d39bddde128a4c"
+    },
+    "board-a/firmware/fault/tests/test_fi_stm32_i2c1.c": {
+      "bytes": 3837,
+      "sha256": "f8febbe2fc233238856a5a6728b0255d5a04e95ebec08cc9cad5a9d3856849ed"
+    },
+    "board-a/firmware/fault/tests/test_fi_stm32_us_executor.c": {
+      "bytes": 10715,
+      "sha256": "4a7999bcdbb4201d8dc810cb3f94e636a03c99ad3e0eaa808972864f541c9425"
+    },
+    "board-a/firmware/fault/tests/test_fi_store.c": {
+      "bytes": 7815,
+      "sha256": "de1362d48f08c1d8f1fc250329f02835901e75b303b249c17347cd2d62e6685a"
+    },
+    "board-a/firmware/fault/tests/test_fi_sweep.c": {
+      "bytes": 7324,
+      "sha256": "9df4c1d95893353471d119d68f2edb772a8f63c872adabfd5b68f0b79e02e0bf"
+    },
+    "board-a/firmware/fault/tests/test_fi_train_log.c": {
+      "bytes": 2769,
+      "sha256": "096166a1f1b19be5ae10d039182a73d3a6e63eb5e84331a757815eae4ea76e6a"
+    },
+    "board-a/firmware/fault/tests/test_fi_trigger_rules.c": {
+      "bytes": 32679,
+      "sha256": "92f8eb674f0c909a9848914fcca74260f8405e7167033ea013db946319cb9f33"
+    },
+    "board-a/firmware/fault/tests/test_fi_us_schedule.c": {
+      "bytes": 14626,
+      "sha256": "568e6733dcc02c63b7343233d89a4e35594d1a7eb30392365b20240ae09e7858"
+    },
+    "board-a/firmware/fault/tests/test_parse_i32.c": {
+      "bytes": 1552,
+      "sha256": "1f6bfcaf8dce5d01cde87b0d8e07962ded8fa1f55b00d058966166d3693aceb9"
+    },
+    "board-a/firmware/include/compat_bool.h": {
+      "bytes": 541,
+      "sha256": "2f6a2361ba15e0491c632d9569cd793e1d02cc960f96ba9bbd912fdc70f09bd6"
+    },
+    "board-a/firmware/include/compile_compat.h": {
+      "bytes": 429,
+      "sha256": "47dd8feaee77a18c5bef4a35f6c24ee0504d7faf3d04d1d9213accf43dbc90de"
+    },
+    "board-a/firmware/include/tests/test_compile_compat.c": {
+      "bytes": 262,
+      "sha256": "428b6c3f9d4edbe90d3cf0778498c845551c55d735e4d89d3d56d23a1ebb9d5f"
+    },
+    "board-a/firmware/platform/adc.c": {
+      "bytes": 6229,
+      "sha256": "f56c1b9fed0a507ef250f87a6a4b2c225d53efc17d49436109b3f8c3ba55d363"
+    },
+    "board-a/firmware/platform/bsp.h": {
+      "bytes": 10621,
+      "sha256": "d9c95c9e65c057ea7c40794f9cdfc40cceb671876c7cbdd0b7936aa8e45e9864"
+    },
+    "board-a/firmware/platform/comp.c": {
+      "bytes": 1875,
+      "sha256": "1be8e761277928fe5ee0ed6bea0e985f9bfa3bee2886c6ec6f2a8489ac84c06c"
+    },
+    "board-a/firmware/platform/health.c": {
+      "bytes": 10837,
+      "sha256": "b467829cc316c544ed4b76cb45e73292f934fb4273dd7fcccbefc7220c3b1ceb"
+    },
+    "board-a/firmware/platform/hrpwm.c": {
+      "bytes": 11105,
+      "sha256": "ecbdd783c7285a0c896dfe0f228359de63b90a1a690ffb8b9fa58c79266b40e9"
+    },
+    "board-a/firmware/platform/inst.c": {
+      "bytes": 15984,
+      "sha256": "27e50f49018979f5cafc68ece8c7c14295d2a7d97e2fe1d5dc5d14256cfd1605"
+    },
+    "board-a/firmware/platform/log.c": {
+      "bytes": 6852,
+      "sha256": "6fd844dea41071d58ed64c732e4308ce0d027dc6f86839d6ddfdf50f5a5f4f26"
+    },
+    "board-a/firmware/platform/meter.c": {
+      "bytes": 2345,
+      "sha256": "fec7ad3cf77ba1e1f35b2fa3a74faa7ad47673987b8089e9f2a168f5fcce98b1"
+    },
+    "board-a/firmware/platform/parse_i32.h": {
+      "bytes": 1189,
+      "sha256": "1a815243b08280e4985a30c4e9ea55be4c380110e1ecddb2c0648680f0f935e2"
+    },
+    "board-a/firmware/platform/shape.c": {
+      "bytes": 2220,
+      "sha256": "81f07130cdae060c4eaa2906c1d45a3c88be28f3fbeae8772e694de639b634b5"
+    },
+    "board-a/firmware/platform/sine_tab.h": {
+      "bytes": 2130,
+      "sha256": "5d2552f7c66832e1afd26accb2e9397dc186deef85c316570e2343c23852ce0c"
+    },
+    "board-a/firmware/platform/startup.c": {
+      "bytes": 2663,
+      "sha256": "95f83a36033c61c1b6d9b31951c0eea13971b217b575c121f48056274aa2f899"
+    },
+    "board-a/firmware/platform/sys.c": {
+      "bytes": 4377,
+      "sha256": "27af35939311353eca380826a2fbcd91dceef378987558d26cde551ca05c6b59"
+    },
+    "board-a/firmware/platform/tests/test_adc_timeout.c": {
+      "bytes": 3023,
+      "sha256": "cfb8a97dcfc1ab328e740f98553d5dd524bdaf4e01a99d90e216de0a8865b4a4"
+    },
+    "board-a/firmware/platform/tests/test_uart_receive.c": {
+      "bytes": 7370,
+      "sha256": "5eacc5ffefb435bfdd44cda29660fbd8f6a1702c7493025f2809fffab5d73fdb"
+    },
+    "board-a/firmware/platform/uart.c": {
+      "bytes": 8751,
+      "sha256": "4967fa1d1a539e93f4893ef77e06fe2ecb91fa3f27053dec0bdbc5b0c1f9d5bb"
+    },
+    "board-a/firmware/waveform/lab.c": {
+      "bytes": 7211,
+      "sha256": "395214c5a52e725bd8697ce718c7516594cbe1265c59b4dfeadf1396d7e7eade"
+    },
+    "board-a/firmware/waveform/lab.h": {
+      "bytes": 2614,
+      "sha256": "af2d737288e2b0a612f29abead7267fd067641ac8c65d1c22acc615deef75050"
+    },
+    "board-a/firmware/waveform/playback.c": {
+      "bytes": 6612,
+      "sha256": "a4bb3f693f24a8c6e9d379289aaef21f7b21f104cb20ffc3e3abe561a5fea354"
+    },
+    "board-a/firmware/waveform/playback.h": {
+      "bytes": 1777,
+      "sha256": "023694363b0e51a9ff137a07223361255089c3642b01ac2299de41d7a5975739"
+    },
+    "board-a/firmware/waveform/tests/test_lab.c": {
+      "bytes": 4984,
+      "sha256": "4d63b0e201727584bd2e6f7246edf8c674ede39ce9352be8cbc6b3c7e3e64f18"
+    },
+    "board-a/firmware/waveform/tests/test_playback.c": {
+      "bytes": 2871,
+      "sha256": "e764e8b158a06aaf3fa4230da2e678aad7fdef60c42fb80730a236581ba9f89b"
+    },
+    "other-dev-boards/board-b/firmware/Makefile": {
+      "bytes": 8363,
+      "sha256": "dd5b1637b6626f6c1c3740cada87822326256dfdf60f56ce0a452ef9dfd85737"
+    },
+    "other-dev-boards/board-b/firmware/acq_bridge.c": {
+      "bytes": 17269,
+      "sha256": "1bd0fb11192651a1ab6c2f3cad246ae3a52c64aa7ea0db47b3bee9024af3b541"
+    },
+    "other-dev-boards/board-b/firmware/acq_bridge.h": {
+      "bytes": 369,
+      "sha256": "ee87d89bd07f65331adf5196f5d1ce2c21aa8bcbb53a8073c34753f12d389a86"
+    },
+    "other-dev-boards/board-b/firmware/acquisition.c": {
+      "bytes": 12726,
+      "sha256": "d66c40bd2bcc40473db9f9bef7a5fb534af480bbdd9c5ee1cb3bb5b6604a897b"
+    },
+    "other-dev-boards/board-b/firmware/acquisition.h": {
+      "bytes": 3661,
+      "sha256": "270c8c14524781a67ee22d6b8035be9239451ee04fd6b314d9036287ac3362b0"
+    },
+    "other-dev-boards/board-b/firmware/b_lease.c": {
+      "bytes": 949,
+      "sha256": "f391dee245dba56dc923574b9b22a3e6734293a3d2a81bf00f31a08099a05598"
+    },
+    "other-dev-boards/board-b/firmware/b_lease.h": {
+      "bytes": 447,
+      "sha256": "ced0772b9bd49a03f330badf66d93cbecead2568a3b2b45b421364d48d146560"
+    },
+    "other-dev-boards/board-b/firmware/b_mode.c": {
+      "bytes": 1686,
+      "sha256": "0ab2a89fe73aaf7d7d590f139076953322c63bab0b02a41e169b5870f1fe0416"
+    },
+    "other-dev-boards/board-b/firmware/b_mode.h": {
+      "bytes": 708,
+      "sha256": "6ba18933657217031e188c308a22c6fa6ede3057b76d01a887c74b9a5db5aeb2"
+    },
+    "other-dev-boards/board-b/firmware/b_output.c": {
+      "bytes": 495,
+      "sha256": "fdf9e8bfcf82f725617dc44bd8cb55ace400bf02563c6eda5d22512064176ca8"
+    },
+    "other-dev-boards/board-b/firmware/b_output.h": {
+      "bytes": 358,
+      "sha256": "2d0077441201c06c946146b688d6eff997cc123e4ce41948277f3086b445163a"
+    },
+    "other-dev-boards/board-b/firmware/b_target_sim.c": {
+      "bytes": 7370,
+      "sha256": "71461842f1453271c01e25cc52c62e994536af4ec5d835772e829c41b8d5ffa1"
+    },
+    "other-dev-boards/board-b/firmware/b_target_sim.h": {
+      "bytes": 1738,
+      "sha256": "324cd6e9736a47cb748d348506c92d06e62b267165125f9f61c929ba43a75d12"
+    },
+    "other-dev-boards/board-b/firmware/connected_b_v61.ld": {
+      "bytes": 1439,
+      "sha256": "9316a20d379c253d9afacaa32ea742dc48c6cf67d4f3e311e81b648b789f15fd"
+    },
+    "other-dev-boards/board-b/firmware/main.c": {
+      "bytes": 48696,
+      "sha256": "54214e8fd0b359cfbe91f0e6117bd8b74b560e57987b55552c27cf8c855a618e"
+    },
+    "other-dev-boards/board-b/firmware/playback.c": {
+      "bytes": 6740,
+      "sha256": "614089d8df8793f887a3afc084992c056ccf00f376991de7dca7f05f4d7dee88"
+    },
+    "other-dev-boards/board-b/firmware/playback.h": {
+      "bytes": 1777,
+      "sha256": "023694363b0e51a9ff137a07223361255089c3642b01ac2299de41d7a5975739"
+    },
+    "other-dev-boards/board-b/firmware/runtime.c": {
+      "bytes": 367,
+      "sha256": "26f0d81bdc7bb0482b8441893369b71501032b4f6b9a5127d038f1af1c79e359"
+    },
+    "other-dev-boards/board-b/firmware/startup.c": {
+      "bytes": 2732,
+      "sha256": "9351678567c12c3d3890a1c45042bbf61559124ed77b8a979562b4b1f180c4d9"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_acquisition.c": {
+      "bytes": 9293,
+      "sha256": "3c7b30224c6c65d111059eb469832716bcb635df9f399a5e5acbab1ec40bcfbd"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_bool_abi.c": {
+      "bytes": 3736,
+      "sha256": "8f7fa426288c2148faffc309f4ba1892187ff2a7d591a665981797a41a8584d3"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_bool_abi_target.c": {
+      "bytes": 2659,
+      "sha256": "912072dbda2c2a261e5587937151e1f60f9b95bac04ea5aaac1d67ab62059188"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_dac_program.c": {
+      "bytes": 3329,
+      "sha256": "aa6f36467d2213c53f53e249da2f7af70a8866c62202b40a9cd3b2a0e5830520"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_policy.c": {
+      "bytes": 5526,
+      "sha256": "b0ce6cee54e4686890cfb95d2cf5367ff9d71152730c3ac60a993349f166ffbc"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_target_campaign.c": {
+      "bytes": 7362,
+      "sha256": "60927718cb230e5481dd0e0ab82e6bbe37279d7a249b2096a9896233cc0594e7"
+    },
+    "other-dev-boards/board-b/firmware/tests/test_target_sim.c": {
+      "bytes": 3418,
+      "sha256": "e7d3b9ed955f9691d6bcddcc528af9768f1410a1fbf2aa89f021570f8fa4e421"
+    }
+  },
+  "toolchain": {
+    "arm_gcc": "arm-none-eabi-gcc (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623",
+    "clang": "Homebrew clang version 23.1.1"
+  }
+}

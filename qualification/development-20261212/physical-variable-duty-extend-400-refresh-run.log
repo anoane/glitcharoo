@@ -1,0 +1,50 @@
+{
+  "comparison": {
+    "expected_extension_ps": 73529,
+    "extended_high_bias_ps": 115439,
+    "falling_mean_delta_ps": 73610,
+    "identity_high_bias_ps": 41810,
+    "line_high_max_delta_ps": 70588,
+    "line_high_min_delta_ps": 76471,
+    "rising_mean_delta_ps": -19
+  },
+  "error": null,
+  "final_a": {
+    "armed": 0,
+    "cause": 1,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "final_b": {
+    "acq_busy": 0,
+    "acq_capture": 0,
+    "acq_state": "idle",
+    "cmp": 2418,
+    "dacg": "-1",
+    "dacs": "-1",
+    "drive": 0,
+    "kind": "OK",
+    "level": "P",
+    "mod": 0,
+    "out": "Z",
+    "passive": 1,
+    "per": 8059,
+    "smod": 0,
+    "source_lease_active": 0,
+    "source_lease_enforced": 1,
+    "source_lease_left_ms": 0,
+    "target_sim": 0,
+    "target_sim_result": 5,
+    "up": 6344505,
+    "vdda": 3297,
+    "watch": 0
+  },
+  "passed": true
+}

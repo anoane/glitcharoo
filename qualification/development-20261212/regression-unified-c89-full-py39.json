@@ -1,0 +1,216 @@
+{
+  "a_off_b_passive_after_each_shot": true,
+  "a_off_b_passive_after_stack_reset": true,
+  "board_a_full_flash": {
+    "application_bytes": 81668,
+    "application_sha256": "63c12dea7694c79e8455e77ce4e7602578531c4e0d3aa8b1e7a4ca5e6a328599",
+    "full_flash_identical_after_all_physical_runs": true,
+    "full_readback_bytes": 524288,
+    "journal_crc_valid_records": 2028,
+    "journal_erased_slots": 20
+  },
+  "board_a_stack": {
+    "criterion_untouched_prefix_bytes": 2048,
+    "observed_untouched_prefix_bytes": 5284,
+    "observed_written_suffix_bytes": 1384,
+    "static_stack_gap_bytes": 6668
+  },
+  "board_b_loader_install": {
+    "a_off_b_passive_post_install": true,
+    "application_bytes": 80584,
+    "application_sha256": "171f55af24f18b80789a3962ab05133eb3de2aa6fded70d8b2ec2cc60166d310",
+    "contiguous_verified_write_chunks": 1679,
+    "crc_valid_pico_frames": 2371,
+    "full_independent_board_b_flash_readback": false,
+    "resident_loader_verified_full_image": true
+  },
+  "inputs_sha256": {
+    "board-a-after-both-unified-c89-regression-full-flash.bin": "6fe726df7567465f7a5827d6c106b1a79fdf9af132cd9150db4507c8468781ab",
+    "board-a-after-both-unified-c89-regression-stack.bin": "5700b79a89d2f181beb8e5b03ed3890acae2e1e6e9201c238e445c3ae609f35e",
+    "board-a-after-both-unified-c89-regression-validation.json": "a8e68e4d8290f243b00009056f2f30ec01651ff07bf79b9b0a7853b640f697d0",
+    "board-a-after-follower-extend-full-flash.bin": "7e4e45f923bb402d6bc11fef251552cfa96f8848f04b8441bd02cc7631e5d41a",
+    "board-a-after-unified-c89-install-full-flash.bin": "6fe726df7567465f7a5827d6c106b1a79fdf9af132cd9150db4507c8468781ab",
+    "board-a-after-unified-c89-install-validation.json": "7cfab3d47d7065a0fe7b3f2b8a00e1128b832365cbcc034ff6700c7ccdab2bce",
+    "board-a-after-unified-c89-shots-full-flash.bin": "6fe726df7567465f7a5827d6c106b1a79fdf9af132cd9150db4507c8468781ab",
+    "board-a-after-unified-c89-shots-validation.json": "f99d314067f972a7058b292678e687a2e9348fc138707a9a431c1c76eba83c8a",
+    "board-a-unified-c89-source-only-us-dev.bin": "63c12dea7694c79e8455e77ce4e7602578531c4e0d3aa8b1e7a4ca5e6a328599",
+    "board-b-c89-install.json": "9fe23c44d8cbebd03131d608354ce9de2bd9356a9fd4910f7008cd82a55634f2",
+    "board-b-c89-source-only-candidate.bin": "171f55af24f18b80789a3962ab05133eb3de2aa6fded70d8b2ec2cc60166d310",
+    "physical-active-diag-sense-both-unified-c89.json": "75694a365dab89b993c36495f98fcb0355e6023cfd4f8674ba6096dc9aef85ea",
+    "physical-after-a-unified-c89-install-safe-readback.json": "d1eab4230900ba0c6ac94f9e4ed0b097755b4659e55e788d626893f0be836847",
+    "physical-after-b-unified-c89-install-safe-readback.json": "574ba8cac0a21f04cc12b09fe255c7ef0968fc86ec8e659741005adc6d6c002f",
+    "physical-after-both-unified-c89-regression-safe-readback.json": "8032b9ecdded3f19a4ba6df71efce2537daccc9f6f011be1c57094c9df3a4019",
+    "physical-after-both-unified-c89-stack-safe-readback.json": "8cb35338bc12f94baf87a294598cc6594bc6d03b461233871d44ad0014de35cd",
+    "physical-ram-campaign-exhausted-both-unified-c89.json": "a10d89cc4974621e6611b511072cf58e58a744250403d8a797f8398e22b4a5f0",
+    "physical-ram-campaign-found-both-unified-c89.json": "403e049996700ea83a2e7c6ad7055e82f9509b18fbb7711d88d0108dbd2d17a1",
+    "physical-us-three-pulse-down-unified-c89.json": "ef0895be8be2a203eca7fb59db28386b32eb3bebf50a8decdb834b919e64d488",
+    "physical-us-three-pulse-up-both-unified-c89.json": "69e105020d3e52cf741481bca378be2f7d719a3c4cbe0f0a65148782478a9b1a",
+    "physical-us-three-pulse-up-unified-c89.json": "721dc113fc30dc1b3938dc7a47ff7ddbdc4f2e21dc7e44e1c4bebf1d68a4b473",
+    "physical-variable-duty-extend-both-unified-c89.json": "55dc98443da9bf913755a1554f6341f0a580f8fedf695245b6dd7f6b77f3cc4a",
+    "physical-variable-duty-follower-both-unified-c89.json": "ea1fe6782e5fcae7b4ac662d5148d7b8cc72b56ceeed2e1ff54df683edf351be",
+    "pico2-us-watch-candidate.uf2": "e44256e9758635c6140021a1a07b5c7ce0d64a85dedbd9f040a721d447356494"
+  },
+  "limits": [
+    "No target MCU, regulator rail or target-voltage measurement was connected.",
+    "Board B measured LINE periods with its own 170 MHz TIM2 clock.",
+    "WATCH starts at a passive-to-baseline handoff, not a common electrical trigger.",
+    "Measured widths and gaps are rounded to complete carrier periods.",
+    "This does not qualify trigger-to-LINE latency, rail voltage or a hardware cutoff.",
+    "Stack high water is observed across exercised paths only, not a worst-case proof."
+  ],
+  "negative_duty": {
+    "line": {
+      "action_high_ticks": [
+        106,
+        106,
+        106
+      ],
+      "baseline_high_ticks": 126,
+      "captured_periods_total": 167050,
+      "gaps_us": [
+        149.624,
+        149.624
+      ],
+      "passive_high_ticks": 76,
+      "period_outliers": [
+        {
+          "high_ticks": 76,
+          "index": 1022,
+          "period_ticks": 236
+        }
+      ],
+      "pulse_widths_us": [
+        198.518,
+        198.518,
+        198.594
+      ],
+      "restored_high_ticks": 76,
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "positive_duty": {
+    "line": {
+      "action_high_ticks": [
+        146,
+        146,
+        146
+      ],
+      "baseline_high_ticks": 126,
+      "captured_periods_total": 157679,
+      "gaps_us": [
+        149.629,
+        149.629
+      ],
+      "passive_high_ticks": 76,
+      "period_outliers": [
+        {
+          "high_ticks": 76,
+          "index": 1023,
+          "period_ticks": 173
+        },
+        {
+          "high_ticks": 24,
+          "index": 1024,
+          "period_ticks": 150
+        },
+        {
+          "high_ticks": 88,
+          "index": 1829,
+          "period_ticks": 178
+        }
+      ],
+      "pulse_widths_us": [
+        197.035,
+        198.512,
+        197.029
+      ],
+      "restored_high_ticks": 76,
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "positive_duty_after_board_b_c89_install": {
+    "line": {
+      "action_high_ticks": [
+        146,
+        146,
+        146
+      ],
+      "baseline_high_ticks": 126,
+      "captured_periods_total": 158678,
+      "gaps_us": [
+        151.106,
+        151.106
+      ],
+      "passive_high_ticks": 76,
+      "period_outliers": [
+        {
+          "high_ticks": 76,
+          "index": 1023,
+          "period_ticks": 92
+        },
+        {
+          "high_ticks": 13,
+          "index": 1024,
+          "period_ticks": 139
+        },
+        {
+          "high_ticks": 19,
+          "index": 1828,
+          "period_ticks": 24
+        }
+      ],
+      "pulse_widths_us": [
+        197.035,
+        197.035,
+        197.035
+      ],
+      "restored_high_ticks": 76,
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "qualified_targetless_three_pulses_both_directions": true,
+  "schema": "glitcharoo.targetless-unified-c89-tim3-adjudication/1",
+  "supplemental_runs": {
+    "diagnostic": {
+      "flash_status_same": true,
+      "runner_passed": true,
+      "safe_final": true
+    },
+    "exhausted": {
+      "flash_status_same": true,
+      "runner_passed": true,
+      "safe_final": true
+    },
+    "extension": {
+      "flash_status_same": true,
+      "runner_passed": true,
+      "safe_final": true
+    },
+    "follower": {
+      "flash_status_same": true,
+      "runner_passed": true,
+      "safe_final": true
+    },
+    "found": {
+      "flash_status_same": true,
+      "runner_passed": true,
+      "safe_final": true
+    },
+    "scope": "Saved runner outcomes and final safety/journal fields are checked; supplemental waveforms and all Pico frames are not independently re-adjudicated here."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "board_a_application_sha256": "3cc327a2ef62e964bd0477721fc3c5caabd102572b262ee59033cde61a484aa6",
+  "board_a_journal_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11",
+  "board_b_uart_available": false,
+  "candidate_count": 88,
+  "case_count": 6,
+  "cases": [
+    {
+      "axes": 2,
+      "candidates": 4,
+      "config": "shape_campaign_331.json",
+      "evidence": "physical-shape-grid-commit-only-second.json",
+      "ram_record_reserve": 44,
+      "raw_usb_requests": 105,
+      "shape": 1
+    },
+    {
+      "axes": 3,
+      "candidates": 32,
+      "config": "shape_campaign_32_commit_only.json",
+      "evidence": "physical-shape-grid-commit-only-32.json",
+      "ram_record_reserve": 125,
+      "raw_usb_requests": 111,
+      "shape": 2
+    },
+    {
+      "axes": 8,
+      "candidates": 16,
+      "config": "shape_campaign_piecewise_anchor_commit_only.json",
+      "evidence": "physical-shape-grid-commit-only-piecewise.json",
+      "ram_record_reserve": 87,
+      "raw_usb_requests": 165,
+      "shape": 4
+    },
+    {
+      "axes": 7,
+      "candidates": 16,
+      "config": "shape_campaign_ramp_triangle_fields_commit_only.json",
+      "evidence": "physical-shape-grid-commit-only-ramp-triangle.json",
+      "ram_record_reserve": 111,
+      "raw_usb_requests": 135,
+      "shape": 2
+    },
+    {
+      "axes": 4,
+      "candidates": 16,
+      "config": "shape_campaign_six_fields_a_commit_only.json",
+      "evidence": "physical-shape-grid-commit-only-six-fields-a.json",
+      "ram_record_reserve": 82,
+      "raw_usb_requests": 117,
+      "shape": 1
+    },
+    {
+      "axes": 2,
+      "candidates": 4,
+      "config": "shape_campaign_six_fields_b_commit_only.json",
+      "evidence": "physical-shape-grid-commit-only-six-fields-b.json",
+      "ram_record_reserve": 44,
+      "raw_usb_requests": 105,
+      "shape": 1
+    }
+  ],
+  "classification": "physical_configuration_and_readback_only_no_output_start",
+  "journal_byte_identical": true,
+  "kind": "offline_shape_grid_commit_regression",
+  "line_and_rail_waveform_qualified": false,
+  "passed": true,
+  "raw_pico_usb_requests": 738,
+  "stack_observed_used_upper_bound_bytes": 4696,
+  "stack_untouched_leading_bytes": 1676,
+  "varied_shape_fields": [
+    "anchor_at_us",
+    "anchor_count",
+    "anchor_delta_code",
+    "baseline_code",
+    "burst_count",
+    "delay_us",
+    "delta_code",
+    "gap_us",
+    "interval_us",
+    "kind",
+    "lease_ms",
+    "max_lateness_us",
+    "offset_us",
+    "pulse_count",
+    "steps",
+    "width_us"
+  ],
+  "watcher_output_cases": 0,
+  "watcher_polls": 40
+}

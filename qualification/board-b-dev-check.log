@@ -1,0 +1,21 @@
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+	  -I. b_mode.c b_lease.c b_output.c tests/test_policy.c -o build/test_policy
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+	  -I. acquisition.c ../monitor_v61/tests/test_acquisition.c -o build/test_acquisition
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+	  -I. -I../lab_v53 playback.c ../lab_v53/lab.c b_lease.c b_mode.c b_output.c \
+	  tests/test_dac_program.c -o build/test_dac_program
+ASAN_OPTIONS=detect_leaks=0 ./build/test_policy
+connected B policy: pass
+ASAN_OPTIONS=detect_leaks=0 ./build/test_acquisition
+monitor_v61 acquisition: 363 assertions passed; simulated core only
+ASAN_OPTIONS=detect_leaks=0 ./build/test_dac_program
+connected B DAC S playlist: pass
+/Library/Developer/CommandLineTools/usr/bin/make -C ../lab_v61 check
+mkdir -p build
+cc -std=c11 -O1 -g -Wall -Wextra -Werror -Wno-misleading-indentation -fsanitize=address,undefined -I. -I../lab_v53 playback.c ../lab_v53/lab.c tests/test_playback.c -o build/test_playback
+ASAN_OPTIONS=detect_leaks=0 ./build/test_playback
+V6.1 playback tests passed: interpolation, playlist boundaries, wrap, finite lease, CRC and cancellation

@@ -1,0 +1,350 @@
+Checking board-a/firmware/fault/fi_shape_compile.c ...
+Checking board-a/firmware/fault/fi_shape_compile.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+board-a/firmware/fault/fi_shape_compile.c:41:29: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-10.4]
+    scaled = (int64_t)delta * numerator;
+                            ^
+board-a/firmware/fault/fi_shape_compile.c:64:56: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-10.8]
+            result = fi_shape_append(plan, origin_us + (uint64_t)(index - 1u) * quantum_us,
+                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:21:15: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (at_us > UINT32_MAX / FI_US_SCHEDULE_QUANTUM_NS || delta < INT32_MIN || delta > INT32_MAX)
+              ^
+board-a/firmware/fault/fi_shape_compile.c:21:56: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (at_us > UINT32_MAX / FI_US_SCHEDULE_QUANTUM_NS || delta < INT32_MIN || delta > INT32_MAX)
+                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:21:77: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (at_us > UINT32_MAX / FI_US_SCHEDULE_QUANTUM_NS || delta < INT32_MIN || delta > INT32_MAX)
+                                                                            ^
+board-a/firmware/fault/fi_shape_compile.c:42:39: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    magnitude = (uint64_t)(scaled < 0 ? -scaled : scaled);
+                                      ^
+board-a/firmware/fault/fi_shape_compile.c:43:26: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    rounded = (magnitude + spec->steps / 2u) / spec->steps;
+                         ^
+board-a/firmware/fault/fi_shape_compile.c:44:23: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    return scaled < 0 ? -(int32_t)rounded : (int32_t)rounded;
+                      ^
+board-a/firmware/fault/fi_shape_compile.c:81:32: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        for (index = 1u; index < 2u * spec->steps; ++index)
+                               ^
+board-a/firmware/fault/fi_shape_compile.c:83:45: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+            fraction = index <= spec->steps ? index : 2u * spec->steps - index;
+                                            ^
+board-a/firmware/fault/fi_shape_compile.c:83:53: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+            fraction = index <= spec->steps ? index : 2u * spec->steps - index;
+                                                    ^
+board-a/firmware/fault/fi_shape_compile.c:83:72: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+            fraction = index <= spec->steps ? index : 2u * spec->steps - index;
+                                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:112:51: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->kind < (uint32_t)FI_SHAPE_RECTANGLE || spec->kind > (uint32_t)FI_SHAPE_PIECEWISE)
+                                                  ^
+board-a/firmware/fault/fi_shape_compile.c:118:31: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        if (spec->steps != 0u || spec->anchor_count == 0u ||
+                              ^
+board-a/firmware/fault/fi_shape_compile.c:118:59: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        if (spec->steps != 0u || spec->anchor_count == 0u ||
+                                                          ^
+board-a/firmware/fault/fi_shape_compile.c:119:55: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+            spec->anchor_count > FI_SHAPE_MAX_ANCHORS || spec->anchors[0].at_us != 0u)
+                                                      ^
+board-a/firmware/fault/fi_shape_compile.c:126:62: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+            if (spec->anchors[index].at_us >= spec->width_us ||
+                                                             ^
+board-a/firmware/fault/fi_shape_compile.c:127:29: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+                (index > 0u && (spec->anchors[index].at_us <= previous ||
+                            ^
+board-a/firmware/fault/fi_shape_compile.c:127:72: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+                (index > 0u && (spec->anchors[index].at_us <= previous ||
+                                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:128:71: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+                                spec->anchors[index].at_us - previous < min_dwell_us)))
+                                                                      ^
+board-a/firmware/fault/fi_shape_compile.c:134:42: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        return spec->width_us - previous < min_dwell_us ? FI_ERR_SHAPE : FI_OK;
+                                         ^
+board-a/firmware/fault/fi_shape_compile.c:134:57: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        return spec->width_us - previous < min_dwell_us ? FI_ERR_SHAPE : FI_OK;
+                                                        ^
+board-a/firmware/fault/fi_shape_compile.c:136:34: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->anchor_count != 0u || spec->delta_code == 0)
+                                 ^
+board-a/firmware/fault/fi_shape_compile.c:142:34: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        return spec->steps == 0u ? FI_OK : FI_ERR_SHAPE;
+                                 ^
+board-a/firmware/fault/fi_shape_compile.c:144:26: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->steps < 2u || spec->steps > FI_SHAPE_MAX_STEPS)
+                         ^
+board-a/firmware/fault/fi_shape_compile.c:148:49: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    amplitude = (uint32_t)(spec->delta_code < 0 ? -(int64_t)spec->delta_code : spec->delta_code);
+                                                ^
+board-a/firmware/fault/fi_shape_compile.c:153:67: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    divisor = spec->kind == (uint32_t)FI_SHAPE_RAMP ? spec->steps : 2u * spec->steps;
+                                                                  ^
+board-a/firmware/fault/fi_shape_compile.c:154:34: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->width_us % divisor != 0u || spec->width_us / divisor < min_dwell_us)
+                                 ^
+board-a/firmware/fault/fi_shape_compile.c:154:40: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->width_us % divisor != 0u || spec->width_us / divisor < min_dwell_us)
+                                       ^
+board-a/firmware/fault/fi_shape_compile.c:154:68: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->width_us % divisor != 0u || spec->width_us / divisor < min_dwell_us)
+                                                                   ^
+board-a/firmware/fault/fi_shape_compile.c:174:22: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec == NULL || capability == NULL || out_plan == NULL || event_count == NULL)
+                     ^
+board-a/firmware/fault/fi_shape_compile.c:174:44: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec == NULL || capability == NULL || out_plan == NULL || event_count == NULL)
+                                           ^
+board-a/firmware/fault/fi_shape_compile.c:174:64: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec == NULL || capability == NULL || out_plan == NULL || event_count == NULL)
+                                                               ^
+board-a/firmware/fault/fi_shape_compile.c:178:56: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (capability->mode != (uint32_t)FI_MODE_PWM_DUTY ||
+                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:179:61: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->quantum_ns != FI_US_SCHEDULE_QUANTUM_NS ||
+                                                            ^
+board-a/firmware/fault/fi_shape_compile.c:180:61: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->min_dwell_ns < FI_STM32_US_MIN_DWELL_NS ||
+                                                            ^
+board-a/firmware/fault/fi_shape_compile.c:181:62: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->min_dwell_ns % FI_US_SCHEDULE_QUANTUM_NS != 0u || capability->value_min < 0 ||
+                                                             ^
+board-a/firmware/fault/fi_shape_compile.c:181:68: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->min_dwell_ns % FI_US_SCHEDULE_QUANTUM_NS != 0u || capability->value_min < 0 ||
+                                                                   ^
+board-a/firmware/fault/fi_shape_compile.c:181:97: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->min_dwell_ns % FI_US_SCHEDULE_QUANTUM_NS != 0u || capability->value_min < 0 ||
+                                                                                                ^
+board-a/firmware/fault/fi_shape_compile.c:182:38: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        capability->value_max > 4095 || capability->value_min > capability->value_max)
+                                     ^
+board-a/firmware/fault/fi_shape_compile.c:187:52: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->trigger != (uint32_t)FI_TRIGGER_RULE && spec->trigger != (uint32_t)FI_TRIGGER_TIMER)
+                                                   ^
+board-a/firmware/fault/fi_shape_compile.c:191:53: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (spec->baseline_code < capability->value_min ||
+                                                    ^
+board-a/firmware/fault/fi_shape_compile.c:192:53: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->baseline_code > capability->value_max || spec->delta_code < -4095 ||
+                                                    ^
+board-a/firmware/fault/fi_shape_compile.c:192:81: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->baseline_code > capability->value_max || spec->delta_code < -4095 ||
+                                                                                ^
+board-a/firmware/fault/fi_shape_compile.c:193:33: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->delta_code > 4095 || spec->delay_us > 58000u || spec->offset_us < -58000 ||
+                                ^
+board-a/firmware/fault/fi_shape_compile.c:193:60: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->delta_code > 4095 || spec->delay_us > 58000u || spec->offset_us < -58000 ||
+                                                           ^
+board-a/firmware/fault/fi_shape_compile.c:193:88: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->delta_code > 4095 || spec->delay_us > 58000u || spec->offset_us < -58000 ||
+                                                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:194:33: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->offset_us > 58000 || spec->width_us < 40u || spec->width_us > 10000u ||
+                                ^
+board-a/firmware/fault/fi_shape_compile.c:194:57: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->offset_us > 58000 || spec->width_us < 40u || spec->width_us > 10000u ||
+                                                        ^
+board-a/firmware/fault/fi_shape_compile.c:194:84: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->offset_us > 58000 || spec->width_us < 40u || spec->width_us > 10000u ||
+                                                                                   ^
+board-a/firmware/fault/fi_shape_compile.c:195:31: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->gap_us > 10000u || spec->interval_us > 10000u || spec->pulse_count == 0u ||
+                              ^
+board-a/firmware/fault/fi_shape_compile.c:195:61: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->gap_us > 10000u || spec->interval_us > 10000u || spec->pulse_count == 0u ||
+                                                            ^
+board-a/firmware/fault/fi_shape_compile.c:195:88: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->gap_us > 10000u || spec->interval_us > 10000u || spec->pulse_count == 0u ||
+                                                                                       ^
+board-a/firmware/fault/fi_shape_compile.c:196:49: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->pulse_count > FI_SHAPE_MAX_PULSES || spec->burst_count == 0u ||
+                                                ^
+board-a/firmware/fault/fi_shape_compile.c:196:76: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->pulse_count > FI_SHAPE_MAX_PULSES || spec->burst_count == 0u ||
+                                                                           ^
+board-a/firmware/fault/fi_shape_compile.c:197:49: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->burst_count > FI_SHAPE_MAX_BURSTS || spec->lease_ms < 100u ||
+                                                ^
+board-a/firmware/fault/fi_shape_compile.c:197:74: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->burst_count > FI_SHAPE_MAX_BURSTS || spec->lease_ms < 100u ||
+                                                                         ^
+board-a/firmware/fault/fi_shape_compile.c:198:32: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->lease_ms > 1000u ||
+                               ^
+board-a/firmware/fault/fi_shape_compile.c:199:31: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        spec->max_lateness_us > FI_STM32_US_MAX_LATENESS_NS / FI_US_SCHEDULE_QUANTUM_NS)
+                              ^
+board-a/firmware/fault/fi_shape_compile.c:203:34: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if ((spec->pulse_count == 1u && spec->gap_us != 0u) ||
+                                 ^
+board-a/firmware/fault/fi_shape_compile.c:204:33: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        (spec->pulse_count > 1u && spec->gap_us < min_dwell_us) ||
+                                ^
+board-a/firmware/fault/fi_shape_compile.c:205:34: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        (spec->burst_count == 1u && spec->interval_us != 0u) ||
+                                 ^
+board-a/firmware/fault/fi_shape_compile.c:206:33: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        (spec->burst_count > 1u && spec->interval_us < min_dwell_us))
+                                ^
+board-a/firmware/fault/fi_shape_compile.c:215:62: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    period_us = (uint64_t)spec->pulse_count * spec->width_us +
+                                                             ^
+board-a/firmware/fault/fi_shape_compile.c:217:19: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (period_us > FI_STM32_US_MAX_SHOT_NS / FI_US_SCHEDULE_QUANTUM_NS)
+                  ^
+board-a/firmware/fault/fi_shape_compile.c:239:24: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+        if (index + 1u < spec->pulse_count)
+                       ^
+board-a/firmware/fault/fi_shape_compile.c:259:58: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+    if (checked.pending.at_ns < FI_STM32_US_MIN_FIRST_NS ||
+                                                         ^
+board-a/firmware/fault/fi_shape_compile.c:19:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:23:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_OVERFLOW;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:57:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return fi_shape_append(plan, origin_us, spec->delta_code);
+        ^
+board-a/firmware/fault/fi_shape_compile.c:68:17: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+                return result;
+                ^
+board-a/firmware/fault/fi_shape_compile.c:71:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_OK;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:79:13: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+            return result;
+            ^
+board-a/firmware/fault/fi_shape_compile.c:88:17: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+                return result;
+                ^
+board-a/firmware/fault/fi_shape_compile.c:91:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_OK;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:99:13: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+            return result;
+            ^
+board-a/firmware/fault/fi_shape_compile.c:114:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:121:13: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+            return FI_ERR_SHAPE;
+            ^
+board-a/firmware/fault/fi_shape_compile.c:130:17: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+                return FI_ERR_SHAPE;
+                ^
+board-a/firmware/fault/fi_shape_compile.c:134:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return spec->width_us - previous < min_dwell_us ? FI_ERR_SHAPE : FI_OK;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:138:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:142:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return spec->steps == 0u ? FI_OK : FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:146:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:151:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:156:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_QUANTIZATION;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:176:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_POINTER;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:184:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_CAPABILITY;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:189:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_TRIGGER;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:201:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_RANGE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:208:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:213:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return result;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:219:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_RANGE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:237:13: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+            return result;
+            ^
+board-a/firmware/fault/fi_shape_compile.c:244:17: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+                return result;
+                ^
+board-a/firmware/fault/fi_shape_compile.c:251:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_SHAPE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:257:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return result;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:262:9: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-15.5]
+        return FI_ERR_RANGE;
+        ^
+board-a/firmware/fault/fi_shape_compile.c:10:36: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-12.1]
+_Static_assert(FI_SHAPE_MAX_EVENTS >= FI_MAX_POINTS + 1u, "event budget too small");
+                                   ^
+board-a/firmware/fault/fi_plan.h:10:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_plan.h:20:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_plan.h:47:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_shape_compile.h:15:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_us_schedule.h:23:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_trigger_rules.h:16:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_stm32_us_executor.h:21:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_stm32_us_executor.h:32:1: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.4]
+{
+^
+board-a/firmware/fault/fi_stm32_us_executor.h:12:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_STM32_US_TIMER_PERIOD_US 60000u
+^
+board-a/firmware/fault/fi_stm32_us_executor.h:17:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_STM32_US_ARM_LEAD_US 5u
+^
+board-a/firmware/fault/fi_stm32_us_executor.h:18:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_STM32_US_MAX_RULE_HANDOFF_US 250u
+^
+board-a/firmware/fault/fi_us_schedule.h:9:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_US_SCHEDULE_MAX_COUNT 64u
+^
+board-a/firmware/fault/fi_trigger_rules.h:8:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_TRIGGER_RULE_MAX_SPAN_TICKS 0x7fffffffu
+^
+board-a/firmware/fault/fi_trigger_rules.h:10:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_TRIGGER_RULE_PWM_VALID 0x01u
+^
+board-a/firmware/fault/fi_trigger_rules.h:11:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_TRIGGER_RULE_SENSE_VALID 0x02u
+^
+board-a/firmware/fault/fi_trigger_rules.h:12:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_TRIGGER_RULE_EVENTS_VALID 0x04u
+^
+board-a/firmware/fault/fi_trigger_rules.h:13:0: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-2.5]
+#define FI_TRIGGER_RULE_KNOWN_VALID_MASK 0x07u
+^
+board-a/firmware/fault/fi_shape_compile.c:161:16: style: misra violation (use --rule-texts=<file> to get proper output) [misra-c2012-8.7]
+enum fi_result fi_shape_compile(const struct fi_shape_spec *spec,
+               ^

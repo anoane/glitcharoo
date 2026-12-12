@@ -1,0 +1,1326 @@
+Archive member included to satisfy reference by file (symbol)
+
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+                              /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o (__aeabi_uldivmod)
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+                              /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+                              /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .text.adc_stats
+                0x00000000       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .text.selftest_board
+                0x00000000        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .text.fault_safe
+                0x00000000        0x2 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .text.pin_od   0x00000000       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .data.SystemCoreClock
+                0x00000000        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .text          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .data          0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .bss           0x00000000        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .text.tx_flush
+                0x00000000       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .comment       0x00000000       0x47 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .ARM.attributes
+                0x00000000       0x2e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .data          0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x00000000       0x1e /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+ .text          0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+ .bss           0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+ .ARM.extab.text.__udivmoddi4
+                0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x00000000       0x2e /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x00000000       0x1e /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00070000         xr
+JOURNAL          0x08070000         0x00010000         r
+RAM              0x20000000         0x00018000         xrw
+CCM              0x10000000         0x00008000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+LOAD /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x20018000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000      0x1d8
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x1d8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+                0x08000000                vectors
+
+.text           0x080001d8     0xcadc
+ *(.text*)
+ .text.fi_camp_running
+                0x080001d8       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_sweep_required
+                0x080001f0       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_dac_stop
+                0x08000208       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.disarm   0x08000238      0x138 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_start_failed
+                0x08000370       0x2c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.poll_faults
+                0x0800039c       0x64 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_safe
+                0x08000400       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_observe
+                0x08000434       0xe0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.gpu_watch_init
+                0x08000514       0x38 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.trip_cfg
+                0x0800054c       0xb4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.comps_back
+                0x08000600       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ *fill*         0x08000612        0x2 
+ .text.fi_dac_pulse_plan
+                0x08000614       0x98 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_safe_confirm
+                0x080006ac       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_sweep_append
+                0x080006dc       0x5c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_read_only
+                0x08000738      0x1b0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.adc_ch   0x080008e8       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_dac_start_allowed
+                0x08000950       0x70 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_guard
+                0x080009c0       0xa8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_sweep_report
+                0x08000a68      0x134 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_report
+                0x08000b9c      0x120 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_program_ready
+                0x08000cbc       0x48 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_sweep_command
+                0x08000d04      0x4b8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_report
+                0x080011bc      0x1dc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_put_u32
+                0x08001398       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_kvu_full
+                0x080013ac       0x2c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_log_report
+                0x080013d8       0x64 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_program_report
+                0x0800143c      0x17c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_profile_report
+                0x080015b8      0x1d8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_commit
+                0x08001790      0x338 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_enable_output
+                0x08001ac8      0x154 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_dac_begin
+                0x08001c1c       0xf4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_dac_report
+                0x08001d10      0x188 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_append
+                0x08001e98       0x70 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_run_hrpwm
+                0x08001f08       0xb8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_start_program
+                0x08001fc0      0x14c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.run_for  0x0800210c       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_take_clone_capture
+                0x08002134       0x90 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_capture
+                0x080021c4      0x1f8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_train_start_plan
+                0x080023bc      0x2c4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_trigger_start_capture
+                0x08002680       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_trigger_stop_capture
+                0x080026b4       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_clear
+                0x080026cc      0x10c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_trigger_fault
+                0x080027d8       0x6c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_clone_sweep_finish
+                0x08002844       0x60 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.src_of   0x080028a4       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_trigger_arm
+                0x080028cc       0xa0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_dac_pulse_start_plan
+                0x0800296c       0xcc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.connected_command
+                0x08002a38     0x1d4c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_start.part.0
+                0x08004784      0x15c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .text.fi_camp_start
+                0x080048e0       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ *fill*         0x08004906        0x2 
+ .text.tick_1ms
+                0x08004908      0x36c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+                0x08004908                tick_1ms
+ .text.fault_safe
+                0x08004c74       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+                0x08004c74                fault_safe
+ .text.selftest_board
+                0x08004c98       0x38 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+                0x08004c98                selftest_board
+ .text.startup.main
+                0x08004cd0     0x13fc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+                0x08004cd0                main
+ .text.connected_duty_compare
+                0x080060cc       0x64 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+                0x080060cc                connected_duty_compare
+ .text.connected_program_limits
+                0x08006130       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccUwL8V1.o
+                0x08006130                connected_program_limits
+ .text.connected_profile_clear
+                0x08006198       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+                0x08006198                connected_profile_clear
+ .text.connected_profile_set_hrpwm
+                0x080061ac       0x42 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+                0x080061ac                connected_profile_set_hrpwm
+ .text.connected_profile_set_program
+                0x080061ee       0x32 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+                0x080061ee                connected_profile_set_program
+ .text.connected_profile_ready
+                0x08006220       0x50 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccic55FK.o
+                0x08006220                connected_profile_ready
+ .text.connected_parse_u32
+                0x08006270       0x3a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+                0x08006270                connected_parse_u32
+ .text.connected_parse_args
+                0x080062aa       0x3e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+                0x080062aa                connected_parse_args
+ .text.connected_parse_unwired_args
+                0x080062e8       0x2a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+                0x080062e8                connected_parse_unwired_args
+ .text.connected_format_u32
+                0x08006312       0x4c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc993PvH.o
+                0x08006312                connected_format_u32
+ .text.connected_base_start_allowed
+                0x0800635e       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+ .text.connected_start_allowed
+                0x08006384       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x08006384                connected_start_allowed
+ .text.connected_unwired_start_allowed
+                0x08006396       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x08006396                connected_unwired_start_allowed
+ .text.connected_lease_fits_new
+                0x080063ae       0x1a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x080063ae                connected_lease_fits_new
+ .text.connected_lease_fits_existing
+                0x080063c8       0x22 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x080063c8                connected_lease_fits_existing
+ .text.connected_lease_expired
+                0x080063ea        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x080063ea                connected_lease_expired
+ .text.connected_managed_lease_expired
+                0x080063f6        0x8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccmh8xHZ.o
+                0x080063f6                connected_managed_lease_expired
+ .text.lab_table_begin
+                0x080063fe       0x2a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+                0x080063fe                lab_table_begin
+ .text.lab_table_set
+                0x08006428       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+                0x08006428                lab_table_set
+ .text.lab_table_ready
+                0x0800644e       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZdhwDr.o
+                0x0800644e                lab_table_ready
+ .text.crc_byte
+                0x08006474       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .text.crc_word
+                0x08006490       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .text.segment_valid
+                0x080064ac       0x6c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+ .text.playback_init
+                0x08006518        0xe /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006518                playback_init
+ .text.playback_table_crc
+                0x08006526       0x3e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006526                playback_table_crc
+ .text.playback_table_begin
+                0x08006564       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006564                playback_table_begin
+ .text.playback_table_set
+                0x08006594       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006594                playback_table_set
+ .text.playback_table_commit
+                0x080065c4       0x38 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x080065c4                playback_table_commit
+ .text.playback_program_begin
+                0x080065fc       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x080065fc                playback_program_begin
+ .text.playback_segment_set
+                0x08006638       0x48 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006638                playback_segment_set
+ .text.playback_program_commit
+                0x08006680       0xd4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006680                playback_program_commit
+ .text.playback_start
+                0x08006754       0x36 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x08006754                playback_start
+ .text.playback_cancel
+                0x0800678a       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x0800678a                playback_cancel
+ .text.playback_step
+                0x0800679a      0x108 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3823Qf.o
+                0x0800679a                playback_step
+ .text.fi_plan_validate
+                0x080068a2      0x282 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+                0x080068a2                fi_plan_validate
+ .text.fi_cursor_init
+                0x08006b24       0x42 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+                0x08006b24                fi_cursor_init
+ .text.fi_cursor_next
+                0x08006b66       0x86 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccyOFrTW.o
+                0x08006b66                fi_cursor_next
+ .text.fi_replay_build
+                0x08006bec      0x1e6 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccje97lM.o
+                0x08006bec                fi_replay_build
+ .text.fi_analog_reset
+                0x08006dd2       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+                0x08006dd2                fi_analog_reset
+ .text.fi_analog_init
+                0x08006de2       0xaa /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+                0x08006de2                fi_analog_init
+ .text.fi_analog_push
+                0x08006e8c      0x138 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccHY8paq.o
+                0x08006e8c                fi_analog_push
+ .text.fi_stm32_dac_enabled
+                0x08006fc4       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+                0x08006fc4                fi_stm32_dac_enabled
+ .text.fi_stm32_dac_code
+                0x08006fd4       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+                0x08006fd4                fi_stm32_dac_code
+ .text.fi_stm32_dac_enable
+                0x08006fe4       0x54 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+                0x08006fe4                fi_stm32_dac_enable
+ .text.fi_stm32_dac_write
+                0x08007038       0x20 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+                0x08007038                fi_stm32_dac_write
+ .text.fi_stm32_dac_disable
+                0x08007058       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccd8Vx2B.o
+                0x08007058                fi_stm32_dac_disable
+ .text.fi_axis_valid
+                0x0800706c       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+ .text.fi_sweep_get
+                0x080070d4      0x11a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+                0x080070d4                fi_sweep_get
+ .text.fi_sweep_init
+                0x080071ee       0xec /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccSBUyVi.o
+                0x080071ee                fi_sweep_init
+ .text.fi_append
+                0x080072da       0x5a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .text.fi_fault
+                0x08007334       0x1a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .text.fi_terminal
+                0x0800734e       0x58 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ .text.fi_finish_attempt
+                0x080073a6       0xf8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+ *fill*         0x0800749e        0x2 
+ .text.fi_campaign_init
+                0x080074a0      0x120 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+                0x080074a0                fi_campaign_init
+ .text.fi_campaign_begin
+                0x080075c0       0x58 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+                0x080075c0                fi_campaign_begin
+ .text.fi_campaign_poll
+                0x08007618      0x100 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+                0x08007618                fi_campaign_poll
+ .text.fi_campaign_cancel
+                0x08007718       0x5e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccqR0zrc.o
+                0x08007718                fi_campaign_cancel
+ .text.fi_put32
+                0x08007776       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .text.fi_get32
+                0x08007786        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ *fill*         0x0800778a        0x2 
+ .text.fi_crc32.constprop.0
+                0x0800778c       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+ .text.fi_log_erased
+                0x080077bc       0x1a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+                0x080077bc                fi_log_erased
+ .text.fi_log_encode
+                0x080077d6       0x8a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+                0x080077d6                fi_log_encode
+ .text.fi_log_decode
+                0x08007860       0x90 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+                0x08007860                fi_log_decode
+ .text.fi_log_scan
+                0x080078f0       0x96 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccYnlFyN.o
+                0x080078f0                fi_log_scan
+ .text.fi_store_open
+                0x08007986       0xa4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+                0x08007986                fi_store_open
+ .text.fi_store_free_slots
+                0x08007a2a       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+                0x08007a2a                fi_store_free_slots
+ .text.fi_store_append
+                0x08007a42       0xaa /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccWbjDPn.o
+                0x08007a42                fi_store_append
+ .text.fi_config_record_count
+                0x08007aec       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+                0x08007aec                fi_config_record_count
+ .text.fi_config_record
+                0x08007afe      0x1ce /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccRO50Ha.o
+                0x08007afe                fi_config_record
+ .text.fi_stm32_flash_get_diag
+                0x08007ccc       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+                0x08007ccc                fi_stm32_flash_get_diag
+ .text.fi_pwm_pulse_prepare
+                0x08007cf4       0x88 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+                0x08007cf4                fi_pwm_pulse_prepare
+ .text.fi_pwm_pulse_begin
+                0x08007d7c       0x22 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+                0x08007d7c                fi_pwm_pulse_begin
+ *fill*         0x08007d9e        0x2 
+ .text.fi_pwm_pulse_tick
+                0x08007da0       0x7c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+                0x08007da0                fi_pwm_pulse_tick
+ .text.fi_pwm_pulse_cancel
+                0x08007e1c        0xa /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cckKN3Qb.o
+                0x08007e1c                fi_pwm_pulse_cancel
+ .text.fi_clone_train_prepare
+                0x08007e26       0x9e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+                0x08007e26                fi_clone_train_prepare
+ .text.fi_clone_train_begin
+                0x08007ec4       0x22 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+                0x08007ec4                fi_clone_train_begin
+ .text.fi_clone_train_tick
+                0x08007ee6       0x7e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+                0x08007ee6                fi_clone_train_tick
+ .text.fi_clone_train_cancel
+                0x08007f64       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccatJsfv.o
+                0x08007f64                fi_clone_train_cancel
+ .text.fi_train_log_start
+                0x08007f74       0xec /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+                0x08007f74                fi_train_log_start
+ .text.fi_train_log_terminal
+                0x08008060       0x64 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccZifPaO.o
+                0x08008060                fi_train_log_terminal
+ .text.fi_clone_sweep_axis_valid
+                0x080080c4       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+ .text.fi_clone_sweep_get
+                0x080080e8       0xdc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+                0x080080e8                fi_clone_sweep_get
+ .text.fi_clone_sweep_init
+                0x080081c4       0xbe /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccjnO021.o
+                0x080081c4                fi_clone_sweep_init
+ *fill*         0x08008282        0x2 
+ .text.fi_stm32_pwm_high_start
+                0x08008284       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+                0x08008284                fi_stm32_pwm_high_start
+ .text.fi_stm32_pwm_high_stop
+                0x080082ec       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+                0x080082ec                fi_stm32_pwm_high_stop
+ .text.fi_stm32_pwm_high_poll
+                0x08008314      0x1a0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccr8Xtbr.o
+                0x08008314                fi_stm32_pwm_high_poll
+ .text.conv     0x080084b4       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .text.one_adc  0x080084e8       0x46 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ *fill*         0x0800852e        0x2 
+ .text.pct.isra.0
+                0x08008530       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .text.adc_conv
+                0x0800856c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+                0x0800856c                adc_conv
+ .text.adc_vdda_last
+                0x08008570        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+                0x08008570                adc_vdda_last
+ .text.adc_vdda_mv
+                0x0800857c       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+                0x0800857c                adc_vdda_mv
+ .text.adc_init
+                0x080085b8       0x48 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+                0x080085b8                adc_init
+ .text.adc_stats_smp
+                0x08008600      0x14c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+                0x08008600                adc_stats_smp
+ .text.comp_set
+                0x0800874c       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+                0x0800874c                comp_set
+ .text.comp_out
+                0x08008780       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+                0x08008780                comp_out
+ .text.comp_thr
+                0x08008794       0xa0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+                0x08008794                comp_thr
+ .text.sel_ok   0x08008834       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+                0x08008834                sel_ok
+ .text.nv_sum   0x0800884c       0x20 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .text.ns_of    0x0800886c       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ *fill*         0x0800887e        0x2 
+ .text.crc32_mem.constprop.0
+                0x08008880       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .text.evt      0x080088b4       0x4c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x080088b4                evt
+ .text.health_boot
+                0x08008900       0xe0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x08008900                health_boot
+ .text.health_pass
+                0x080089e0       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x080089e0                health_pass
+ .text.temp_c10
+                0x080089fc       0x70 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x080089fc                temp_c10
+ .text.fault_c  0x08008a6c       0x50 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x08008a6c                fault_c
+ .text.health_cmd
+                0x08008abc      0x5a4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x08008abc                health_cmd
+ .text.set_cmp  0x08009060       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .text.hrpwm_init
+                0x08009084       0xd4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x08009084                hrpwm_init
+ .text.hrpwm_out2
+                0x08009158       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x08009158                hrpwm_out2
+ .text.hrpwm_reenable
+                0x08009170       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x08009170                hrpwm_reenable
+ .text.hrpwm_in_limits
+                0x080091a4       0x2c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x080091a4                hrpwm_in_limits
+ .text.hrpwm_tick
+                0x080091d0      0x11c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x080091d0                hrpwm_tick
+ .text.hrpwm_cmd
+                0x080092ec      0x674 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x080092ec                hrpwm_cmd
+ .text.resync   0x08009960       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .text.fold     0x08009990       0x50 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .text.cap_dma_buffer
+                0x080099e0       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x080099e0                cap_dma_buffer
+ .text.ticks_ps
+                0x080099fc       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x080099fc                ticks_ps
+ .text.ticks_ns
+                0x08009a20       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x08009a20                ticks_ns
+ .text.stat_mean_ps
+                0x08009a30       0x40 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x08009a30                stat_mean_ps
+ .text.stat_sd_ps
+                0x08009a70       0xe4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x08009a70                stat_sd_ps
+ .text.cap_start
+                0x08009b54       0xec /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x08009b54                cap_start
+ .text.cap_poll
+                0x08009c40      0x554 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x08009c40                cap_poll
+ .text.cap_stop
+                0x0800a194       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a194                cap_stop
+ .text.cap_snap
+                0x0800a1d0       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a1d0                cap_snap
+ .text.cap_tpos
+                0x0800a20c       0x20 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a20c                cap_tpos
+ .text.cap_reply
+                0x0800a22c      0x1cc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a22c                cap_reply
+ .text.scope_dt_ps
+                0x0800a3f8       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a3f8                scope_dt_ps
+ .text.scope_run
+                0x0800a41c       0xf8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a41c                scope_run
+ .text.scope_get
+                0x0800a514       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a514                scope_get
+ .text.inst_buf16
+                0x0800a530        0x8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x0800a530                inst_buf16
+ .text.finish   0x0800a538       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .text.put_v    0x0800a560       0x60 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .text.log_busy
+                0x0800a5c0       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+                0x0800a5c0                log_busy
+ .text.log_tick
+                0x0800a5dc       0x28 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+                0x0800a5dc                log_tick
+ .text.log_poll
+                0x0800a604       0xcc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+                0x0800a604                log_poll
+ .text.log_cmd  0x0800a6d0      0x384 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+                0x0800a6d0                log_cmd
+ .text.meter_open
+                0x0800aa54       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+                0x0800aa54                meter_open
+ .text.meter_read
+                0x0800aabc       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+                0x0800aabc                meter_read
+ .text.meter_close
+                0x0800aae0       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+                0x0800aae0                meter_close
+ .text.meter_run
+                0x0800aaf4       0xb0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+                0x0800aaf4                meter_run
+ .text.shape_of
+                0x0800aba4       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+                0x0800aba4                shape_of
+ .text.shape_phase
+                0x0800abc8       0x2a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+                0x0800abc8                shape_phase
+ *fill*         0x0800abf2        0x2 
+ .text.shape_y  0x0800abf4       0x94 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+                0x0800abf4                shape_y
+ .text.shape_between
+                0x0800ac88       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+                0x0800ac88                shape_between
+ .text.Default_Handler
+                0x0800acae       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+                0x0800acae                Default_Handler
+ .text.Reset_Handler
+                0x0800acc0       0x78 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccT33Dx8.o
+                0x0800acc0                Reset_Handler
+ .text.SysTick_Handler
+                0x0800ad38       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ad38                SysTick_Handler
+ .text.millis   0x0800ad68        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ad68                millis
+ .text.delay_us
+                0x0800ad74       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ad74                delay_us
+ .text.delay_ms
+                0x0800ad8c       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ad8c                delay_ms
+ .text.udiv64   0x0800ada0       0x7a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ada0                udiv64
+ .text.pin_mode
+                0x0800ae1a       0x3c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ae1a                pin_mode
+ .text.pin_pull
+                0x0800ae56       0x16 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ae56                pin_pull
+ .text.pin_read
+                0x0800ae6c        0xa /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ae6c                pin_read
+ .text.pin_write
+                0x0800ae76        0xe /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ae76                pin_write
+ .text.pin_mode_name
+                0x0800ae84       0x68 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800ae84                pin_mode_name
+ .text.sys_init
+                0x0800aeec      0x154 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800aeec                sys_init
+ .text.memset   0x0800b040       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800b040                memset
+ .text.memcpy   0x0800b050       0x16 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x0800b050                memcpy
+ .text.parse_i32_decimal
+                0x0800b066       0x5c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ *fill*         0x0800b0c2        0x2 
+ .text.USART3_IRQHandler
+                0x0800b0c4       0x44 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b0c4                USART3_IRQHandler
+ .text.uart_init
+                0x0800b108       0x50 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b108                uart_init
+ .text.uart_baud
+                0x0800b158       0x44 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b158                uart_baud
+ .text.uart_line
+                0x0800b19c       0xa8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b19c                uart_line
+ .text.uart_idle
+                0x0800b244        0x2 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b244                uart_idle
+ *fill*         0x0800b246        0x2 
+ .text.putc_    0x0800b248       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .text.put      0x0800b264       0x12 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b264                put
+ .text.put_int  0x0800b276       0x40 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b276                put_int
+ .text.kv       0x0800b2b6       0x22 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b2b6                kv
+ .text.kvs      0x0800b2d8       0x22 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b2d8                kvs
+ *fill*         0x0800b2fa        0x2 
+ .text.ok       0x0800b2fc        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b2fc                ok
+ .text.done     0x0800b308        0x6 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b308                done
+ .text.tokens   0x0800b30e       0x38 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b30e                tokens
+ .text.to_int   0x0800b346        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b346                to_int
+ .text.eq       0x0800b34a       0x1a /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b34a                eq
+ .text.err      0x0800b364       0x44 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b364                err
+ .text.kvu      0x0800b3a8        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b3a8                kvu
+ .text.put_hex  0x0800b3b4       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b3b4                put_hex
+ .text.hex_arg  0x0800b3e4       0x48 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b3e4                hex_arg
+ .text.common_cmd
+                0x0800b42c       0xe0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800b42c                common_cmd
+ .text          0x0800b50c       0x30 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+                0x0800b50c                __aeabi_uldivmod
+ .text.__udivmoddi4
+                0x0800b53c      0x2f8 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+                0x0800b53c                __udivmoddi4
+ .text          0x0800b834        0x4 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+                0x0800b834                __aeabi_ldiv0
+                0x0800b834                __aeabi_idiv0
+ *(.rodata*)
+ .rodata.connected_read_only.str1.1
+                0x0800b838     0x118c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+                                 0xd2 (size before relaxing)
+ .rodata.connected_clone_sweep_report.str1.1
+                0x0800c9c4       0xcd /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.connected_clone_report.str1.1
+                0x0800c9c4       0x75 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.connected_clone_sweep_command.str1.1
+                0x0800c9c4       0xc9 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.fi_camp_report.str1.1
+                0x0800c9c4       0xb6 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.fi_kvu_full.str1.1
+                0x0800c9c4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.fi_log_report.str1.1
+                0x0800c9c4       0x26 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.connected_program_report.str1.1
+                0x0800c9c4       0x90 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.connected_profile_report.str1.1
+                0x0800c9c4       0x27 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.fi_dac_report.str1.1
+                0x0800c9c4       0x32 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.src_of.str1.1
+                0x0800c9c4        0x9 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.connected_command.str1.1
+                0x0800c9c4      0x891 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.main.str1.1
+                0x0800c9c4      0x2db /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.str1.1
+                0x0800c9c4       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.CSWTCH.736
+                0x0800c9c4        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.T.0    0x0800c9d0       0x60 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.LOG_HOOKS
+                0x0800ca30        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .rodata.C      0x0800ca3c       0x20 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccKJB6oD.o
+ .rodata.health_boot.str1.1
+                0x0800ca5c        0xc /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .rodata.health_cmd.str1.1
+                0x0800ca5c      0x142 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .rodata.str1.1
+                0x0800ca5c        0x3 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .rodata.hrpwm_cmd.str1.1
+                0x0800ca5c       0x9e /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .rodata.cap_reply.str1.1
+                0x0800ca5c       0xae /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .rodata.SMP2   0x0800ca5c       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .rodata.log_cmd.str1.1
+                0x0800ca6c       0x81 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .rodata.str1.1
+                0x0800ca6c        0x5 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .rodata.KIND   0x0800ca6c       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .rodata.str1.1
+                0x0800ca7c       0x35 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .rodata.SHAPE_NAME
+                0x0800ca7c       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+                0x0800ca7c                SHAPE_NAME
+ .rodata.SINE_TAB
+                0x0800caac      0x202 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccOc29Tg.o
+ .rodata.pin_mode_name.str1.1
+                0x0800ccae       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .rodata.sys_init.str1.1
+                0x0800ccae       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .rodata.str1.1
+                0x0800ccae        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .rodata.ok.str1.1
+                0x0800ccae        0x3 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .rodata.err.str1.1
+                0x0800ccae        0xd /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .rodata.put_hex.str1.1
+                0x0800ccae       0x11 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .rodata.common_cmd.str1.1
+                0x0800ccae       0x1b /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ *fill*         0x0800ccae        0x2 
+ .rodata.uart_boot_baud
+                0x0800ccb0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+                0x0800ccb0                uart_boot_baud
+                0x0800ccb4                        . = ALIGN (0x4)
+
+.glue_7         0x0800ccb4        0x0
+ .glue_7        0x0800ccb4        0x0 linker stubs
+
+.glue_7t        0x0800ccb4        0x0
+ .glue_7t       0x0800ccb4        0x0 linker stubs
+
+.vfp11_veneer   0x0800ccb4        0x0
+ .vfp11_veneer  0x0800ccb4        0x0 linker stubs
+
+.v4_bx          0x0800ccb4        0x0
+ .v4_bx         0x0800ccb4        0x0 linker stubs
+
+.iplt           0x0800ccb4        0x0
+ .iplt          0x0800ccb4        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+
+.ARM.exidx      0x0800ccb4        0x8
+ *(.ARM.exidx*)
+ .ARM.exidx.text.__udivmoddi4
+                0x0800ccb4        0x8 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)
+                0x0800ccbc                        _sidata = LOADADDR (.data)
+
+.data           0x20000000       0x6c load address 0x0800ccbc
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.trip_sel
+                0x20000000        0x8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .data.prot_state
+                0x20000008        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .data.hb_on    0x2000000c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .data.vdda     0x20000010        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .data.fw_feat  0x20000014        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .data.fw_name  0x20000018        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .data.pwm      0x2000001c       0x40 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x2000001c                pwm
+ .data.af.0     0x2000005c        0x5 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ *fill*         0x20000061        0x3 
+ .data.rst_name
+                0x20000064        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x20000064                rst_name
+ .data.clk_name
+                0x20000068        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+                0x20000068                clk_name
+                0x2000006c                        . = ALIGN (0x4)
+                0x2000006c                        _edata = .
+                0x0800cd28                        _siccm = LOADADDR (.ccm)
+
+.igot.plt       0x2000006c        0x0 load address 0x0800cd28
+ .igot.plt      0x2000006c        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+
+.ccm            0x10000000      0x160 load address 0x0800cd28
+                0x10000000                        . = ALIGN (0x4)
+                0x10000000                        _sccm = .
+ *(.ccm*)
+ .ccm.text      0x10000000      0x160 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+                0x10000020                fi_stm32_program64
+                0x10000160                        . = ALIGN (0x4)
+                0x10000160                        _eccm = .
+
+.rel.dyn        0x10000160        0x0 load address 0x0800ce88
+ .rel.iplt      0x10000160        0x0 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+
+.bss            0x20000070    0x16924
+                0x20000070                        . = ALIGN (0x4)
+                0x20000070                        _sbss = .
+ *(.bss*)
+ .bss.line.1    0x20000070       0x80 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.trip_filt
+                0x200000f0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_pwm_capture
+                0x200000f4       0x30 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_capture
+                0x20000124        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_capture_loss
+                0x20000128        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_pwm_read_n
+                0x2000012c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_last_per
+                0x20000130        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_last_hi
+                0x20000134        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_max_hi
+                0x20000138        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_min_hi
+                0x2000013c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_cooldown
+                0x20000140        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_armed_attempt
+                0x20000144        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_inside_count
+                0x20000148        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_outside
+                0x2000014c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_wait
+                0x20000150        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_enabled
+                0x20000154        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_last_mv
+                0x20000158        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_sample_ms
+                0x2000015c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_since_ms
+                0x20000160        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_timeout_ms
+                0x20000164        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_max_mv
+                0x20000168        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_trigger_min_mv
+                0x2000016c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_unwired
+                0x20000170        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_ready
+                0x20000174        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_predicate_set
+                0x20000178        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_base_set
+                0x2000017c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_pwm_high
+                0x20000180        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_pwm_low
+                0x20000184        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_pwm_per
+                0x20000188        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_axis_count
+                0x2000018c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_pwm_pulse
+                0x20000190      0x168 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp   0x200002f8      0x3e8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_sweep
+                0x200006e0      0x260 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_options
+                0x20000940       0x10 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_predicate
+                0x20000950       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ *fill*         0x20000964        0x4 
+ .bss.fi_camp_axes
+                0x20000968       0x40 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_camp_base
+                0x200009a8      0x12c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_flash_status
+                0x20000ad4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_flash_store
+                0x20000ad8       0x24 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_ram_sequence
+                0x20000afc        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_ram_used
+                0x20000b00        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_ram_log
+                0x20000b04     0x1000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_pulse_ready
+                0x20001b04        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_pulse_events
+                0x20001b08        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_pulse_next
+                0x20001b0c       0x14 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_pulse_cursor
+                0x20001b20      0x140 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_unwired
+                0x20001c60        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_mode
+                0x20001c64        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_on
+                0x20001c68        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_error
+                0x20001c6c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_overruns
+                0x20001c70        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_samples
+                0x20001c74        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_source_mv
+                0x20001c78        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_requested_mv
+                0x20001c7c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_sample_ms
+                0x20001c80        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_next_ms
+                0x20001c84        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_lease_ms
+                0x20001c88        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_start_ms
+                0x20001c8c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_dac_sense
+                0x20001c90      0x140 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_sweep
+                0x20001dd0      0x134 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_error
+                0x20001f04        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_terminal_seq
+                0x20001f08        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_terminal
+                0x20001f0c       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_start_ms
+                0x20001f28        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_attempt
+                0x20001f2c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_pending
+                0x20001f30        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_log_open
+                0x20001f34        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train_compare
+                0x20001f38        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_train
+                0x20001f3c       0x34 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_sync_saved_compare
+                0x20001f70        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_sync_saved_period
+                0x20001f74        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_sync_active
+                0x20001f78        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_ready
+                0x20001f7c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_line_samples
+                0x20001f80        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_input_samples
+                0x20001f84        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_line_compare
+                0x20001f88        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_line_period
+                0x20001f8c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_input_compare
+                0x20001f90        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_input_period
+                0x20001f94        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_overrun
+                0x20001f98        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_extra
+                0x20001f9c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_miss
+                0x20001fa0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_samples
+                0x20001fa4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_compare
+                0x20001fa8        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.clone_period
+                0x20001fac        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_lim_hi
+                0x20001fb0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_lim_lo
+                0x20001fb4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_per
+                0x20001fb8        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.managed_unwired
+                0x20001fbc        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_owns_output
+                0x20001fc0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_active
+                0x20001fc4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.preset    0x20001fc8       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program_state
+                0x20001fe4       0x18 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.program   0x20001ffc      0x460 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.now_ms    0x2000245c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.gpu_last_ms
+                0x20002460        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.gpu_last_cnt
+                0x20002464        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.deadline  0x20002468        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.lease_ms  0x2000246c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.flt       0x20002470        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.dll_ok    0x20002474        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.prot_gpu  0x20002478        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.cause     0x2000247c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.armed     0x20002480        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccDMi1vI.o
+ .bss.fi_last_diag
+                0x20002484       0x1c /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cceivtek.o
+ .bss.hist      0x200024a0     0x1000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccl17ck5.o
+ .bss.nv_was_valid
+                0x200034a0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.fw_ver    0x200034a4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.img_len   0x200034a8        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.crc_boot  0x200034ac        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.cmd_max_cyc
+                0x200034b0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.loop_max_cyc
+                0x200034b4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+ .bss.tick_max_cyc
+                0x200034b8        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x200034b8                tick_max_cyc
+ .bss.cnt_rxerr
+                0x200034bc        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x200034bc                cnt_rxerr
+ .bss.cnt_unknown
+                0x200034c0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x200034c0                cnt_unknown
+ .bss.cnt_err   0x200034c4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x200034c4                cnt_err
+ .bss.cnt_cmd   0x200034c8        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x200034c8                cnt_cmd
+ .bss.tab_n     0x200034cc        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .bss.tab       0x200034d0      0x200 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .bss.hrpwm_dll
+                0x200036d0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+                0x200036d0                hrpwm_dll
+ .bss.has_out2  0x200036d4        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccX1EZBp.o
+ .bss.cap       0x200036d8       0xd8 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+                0x200036d8                cap
+ .bss.scope_n   0x200037b0        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.thi       0x200037b4      0x800 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.tper      0x20003fb4      0x800 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.snapH     0x200047b4     0x1000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.snapP     0x200057b4     0x1000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.bufB      0x200067b4     0x8000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.bufA      0x2000e7b4     0x8000 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc9B5mLj.o
+ .bss.L         0x200167b4       0x50 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccfKAIR3.o
+ .bss.meter_comp
+                0x20016804        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccQqufRL.o
+ .bss.ms_ticks  0x20016808        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//ccJUOvdH.o
+ .bss.ll        0x2001680c        0x4 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .bss.line      0x20016810       0x80 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .bss.rx_r      0x20016890        0x1 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .bss.rx_w      0x20016891        0x1 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ .bss.rx        0x20016892      0x100 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc6Qndtj.o
+ *(COMMON)
+                0x20016994                        . = ALIGN (0x4)
+ *fill*         0x20016992        0x2 
+                0x20016994                        _ebss = .
+
+.noinit         0x20016994      0x224
+                0x20016994                        . = ALIGN (0x4)
+ *(.noinit*)
+ .noinit        0x20016994      0x224 /var/folders/g4/_q78mfb14gxdlf2_6_bm_qd00000gn/T//cc3onCDo.o
+                0x20016bb8                        . = ALIGN (0x4)
+                0x20016bb8                        _enoinit = .
+                0x0800ce88                        _eimage = (LOADADDR (.ccm) + SIZEOF (.ccm))
+                0x00000001                        ASSERT ((_eimage <= ORIGIN (JOURNAL)), Board A image overlaps journal)
+
+/DISCARD/
+ *(.comment)
+ *(.note*)
+ *(.ARM.attributes)
+LOAD /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a
+OUTPUT(build/dut_bus_v78.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_line_str
+                0x00000000       0xdb
+ .debug_line_str
+                0x00000000       0xdb /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+                                 0xcf (size before relaxing)
+ .debug_line_str
+                0x000000db       0xd3 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_dvmd_tls.o)
+
+.debug_frame    0x00000000       0x60
+ .debug_frame   0x00000000       0x2c /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x0000002c       0x34 /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp/libgcc.a(_udivmoddi4.o)

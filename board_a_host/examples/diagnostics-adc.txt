@@ -1,0 +1,6 @@
+OK ADC period_us=1000 complete=1 first=100 count=4
+ADC 0 0
+ADC 1 1365
+ADC 2 2730
+ADC 3 4095
+END

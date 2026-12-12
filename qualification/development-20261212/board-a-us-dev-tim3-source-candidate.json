@@ -1,0 +1,27 @@
+{
+  "status": "installed_on_board_a_for_bounded_targetless_validation",
+  "target": "WeAct Studio STM32G474CEU6 Board A",
+  "artifact": "board-a-us-dev-tim3-source-candidate.bin",
+  "size_bytes": 77060,
+  "sha256": "3928bd9abacf5873beceb712c4fe9713d59e27fe132ecc2ac10dc44368306a2e",
+  "build": "make -B -C board-a/firmware us-dev CROSS_COMPILE=<arm-none-eabi-prefix>",
+  "development_flag": "BOARD_A_FI_US_DEV=1",
+  "default_off_sha256": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+  "default_off_matches_installed_application": true,
+  "native_register_mock_tests": "pass under C89 ASan and UBSan; schedule also passed 10000 seeded randomized property cases",
+  "firmware_check": "pass, including strict ARM C89, clang-format, clang-tidy and cppcheck",
+  "vector_check": "TIM3 IRQ29 present only in development image; USART3 IRQ39 verified in both images",
+  "physical_timing_check": "pending_pico2_typed_bridge_and_board_b_capture",
+  "install_log": "board-a-us-dev-install.log",
+  "preinstall_full_flash_sha256": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5",
+  "full_flash_validation": "board-a-after-us-dev-install-validation.json",
+  "postinstall_full_flash_sha256": "7f546285bb51ed9e241cd8f77344a12f984d46725eb573f3c9b31ee010e14fa6",
+  "postinstall_safe_readback": "physical-us-dev-postinstall-safe-readback.json",
+  "limitations": [
+    "TIM3 uses serviced interrupts; there is no independent hardware cutoff if interrupts stall",
+    "PWM duty is not a measured rail voltage",
+    "HRTIM to passive bypass handoff has an observed anomalous carrier period",
+    "The development UART mode uses a selected PWM baseline, not PWM-IN clone replay",
+    "The development mode is not connected to campaign sweeps or attempt logging"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "demotest.board-a-edges/1",
+  "classification": "calculated",
+  "metadata": {
+    "source_sha256": "22e70c25bcb2e5b3398059dea42df5d58afcba2dcfc66a68bb8460d0accdb068",
+    "raw_hex": "4f4b2045444745207469636b5f687a3d3130303030303020636f6d706c6574653d3120636f756e743d340a45444745203020313030300a45444745203120323030300a45444745203220333030300a45444745203320343030300a454e440a",
+    "source_classification": "simulated",
+    "instrument_id": "simulated-standalone-a-tim4",
+    "firmware_header": {
+      "tick_hz": 1000000,
+      "complete": 1,
+      "count": 4
+    },
+    "physical_qualification": false,
+    "independent_time_uncertainty_s": null,
+    "timing_uncertainty_provenance": "unavailable",
+    "export_slice_complete": true,
+    "export_offset": 0,
+    "export_count": 4,
+    "declared_acquisition_total": 4,
+    "firmware_acquisition_complete": true,
+    "exported_whole_acquisition": true,
+    "acquisition_evidence_complete": true,
+    "timebase_id": "board-a-tim4-22e70c25bcb2e5b3",
+    "timestamp_epoch_known": false,
+    "timestamp_kind": "hardware_timer_capture",
+    "nominal_tick_hz": 1000000,
+    "counter_quantization_s": 1e-06,
+    "physical_timing_accuracy_verified": false,
+    "input_filter_delay_s": null,
+    "clock_calibration": null,
+    "limitations": [
+      "Same-polarity differences estimate periods, not high time, low time or duty cycle.",
+      "A 1 MHz counter gives a 1 us nominal count increment, not a 1 us calibrated accuracy.",
+      "Input synchronization/filter delay, edge quality, missing edges and independent clock calibration remain unresolved.",
+      "Modulo unwrapping requires adjacent true intervals shorter than half the 32-bit counter range."
+    ]
+  },
+  "annotations": [
+    {
+      "kind": "hardware_counter_edge",
+      "edge": "rising",
+      "source_index": 0,
+      "native_counter": 1000,
+      "unwrapped_counter": 1000,
+      "time_s": 0.001,
+      "nominal_quantization_s": 1e-06,
+      "independent_time_uncertainty_s": null
+    },
+    {
+      "kind": "hardware_counter_edge",
+      "edge": "rising",
+      "source_index": 1,
+      "native_counter": 2000,
+      "unwrapped_counter": 2000,
+      "time_s": 0.002,
+      "nominal_quantization_s": 1e-06,
+      "independent_time_uncertainty_s": null
+    },
+    {
+      "kind": "hardware_counter_edge",
+      "edge": "rising",
+      "source_index": 2,
+      "native_counter": 3000,
+      "unwrapped_counter": 3000,
+      "time_s": 0.003,
+      "nominal_quantization_s": 1e-06,
+      "independent_time_uncertainty_s": null
+    },
+    {
+      "kind": "hardware_counter_edge",
+      "edge": "rising",
+      "source_index": 3,
+      "native_counter": 4000,
+      "unwrapped_counter": 4000,
+      "time_s": 0.004,
+      "nominal_quantization_s": 1e-06,
+      "independent_time_uncertainty_s": null
+    }
+  ],
+  "period_s": {
+    "count": 3,
+    "minimum": 0.001,
+    "maximum": 0.001,
+    "mean": 0.001,
+    "median": 0.001,
+    "std_population": 0.0,
+    "p05": 0.001,
+    "p95": 0.001
+  },
+  "instantaneous_frequency_hz": {
+    "count": 3,
+    "minimum": 1000.0,
+    "maximum": 1000.0,
+    "mean": 1000.0,
+    "median": 1000.0,
+    "std_population": 0.0,
+    "p05": 1000.0,
+    "p95": 1000.0
+  },
+  "reciprocal_mean_period_hz": 1000.0,
+  "nominal_period_quantization_bound_s": 1e-06,
+  "measurement_status": "counter-derived",
+  "absolute_latency_s": null
+}

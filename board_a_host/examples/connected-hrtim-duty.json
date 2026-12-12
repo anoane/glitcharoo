@@ -1,0 +1,29 @@
+{
+  "firmware": "dutbus",
+  "firmware_version": 3,
+  "extension": "connected_a_v61",
+  "hardware_profile": "connected_hrtim",
+  "classification": "calculated",
+  "output_unit": "duty_code_12bit",
+  "carrier_period_counts": 8059,
+  "compare_min_counts": 96,
+  "compare_max_counts": 7963,
+  "tables": [
+    {
+      "bank": 0,
+      "values": [0, 2048, 4095]
+    }
+  ],
+  "segments": [
+    {
+      "bank": 0,
+      "period_ms": 20,
+      "low_code": 512,
+      "high_code": 3072,
+      "phase": 0,
+      "interpolation": "linear",
+      "repetitions": 2,
+      "duration_ms": 40
+    }
+  ]
+}

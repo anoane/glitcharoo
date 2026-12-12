@@ -1,0 +1,37 @@
+{
+  "standalone_A": {
+    "exclusive_output_modes": [
+      "PWM_TIM3_PA6",
+      "DAC1_PA4"
+    ],
+    "shared_while_running": [
+      "ADC1_TIM2_DMA1_channel1_monitor",
+      "USART2_PA2_PA3"
+    ],
+    "optional_capture": "TIM4_PB6",
+    "maximum_table_banks": 4,
+    "maximum_program_segments": 8
+  },
+  "Board_B": {
+    "ADC1": [
+      "OUT_ADC1_IN2",
+      "VREFINT_IN18"
+    ],
+    "ADC2": [
+      "LINE_IN4",
+      "SENSE_IN17"
+    ],
+    "ordering": "software sequential",
+    "TIM2": "nominal1MHz_timestamp",
+    "USART3": "PC10_PC11_921600",
+    "signal_drive": false
+  },
+  "Pico2": {
+    "UART0": "A_lab_v61_115200_diagnostics",
+    "UART1": "B_monitor_v61_921600_acquisition",
+    "USB": "native_CDC_binary",
+    "shared_queue_packets": 32,
+    "independent_device_sessions": 2
+  },
+  "physical_validation": false
+}

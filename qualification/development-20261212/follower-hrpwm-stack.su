@@ -1,0 +1,7 @@
+platform/hrpwm.c:99:13:set_cmp	0	static
+platform/hrpwm.c:17:5:hrpwm_init	16	static
+platform/hrpwm.c:49:6:hrpwm_out2	0	static
+platform/hrpwm.c:53:6:hrpwm_reenable	0	static
+platform/hrpwm.c:58:5:hrpwm_in_limits	0	static
+platform/hrpwm.c:76:6:hrpwm_tick	24	static
+platform/hrpwm.c:110:5:hrpwm_cmd	48	static

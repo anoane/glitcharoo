@@ -1,0 +1,15 @@
+{
+  "schema": "demotest.waveform/1",
+  "name": "signal",
+  "shape": "sine",
+  "baseline_v": 1.65,
+  "amplitude_v": 1.0,
+  "offset_v": 0,
+  "period_s": 0.2,
+  "phase_turns": 0,
+  "duty_cycle": 0.5,
+  "duration_s": 0.4,
+  "repetitions": 2,
+  "sample_interval_s": 0.001,
+  "interpolation": "linear"
+}

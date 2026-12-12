@@ -1,0 +1,26 @@
+{
+  "classification": "static-file-validation",
+  "physical_validation": false,
+  "elf_machine": "ARM",
+  "uf2_blocks": 593,
+  "uf2_family_ids": [
+    "0xe48bff57",
+    "0xe48bff59"
+  ],
+  "binary_payload_equal": true,
+  "auxiliary_extension_blocks": 1,
+  "files": {
+    "pico_weact_stm32g474ceu6_fi_dev_dual.uf2": {
+      "bytes": 303616,
+      "sha256": "0a1c23f3e71304ab34b78b0ad20fcedbbbb32d463d3141dac58dd995fd52c5f1"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.elf": {
+      "bytes": 1183668,
+      "sha256": "937f7b49a071933ef4a769c0a88e0be68d9c467a25874357a574111da3ada11e"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.bin": {
+      "bytes": 151512,
+      "sha256": "a32fbfc308e958441a156b9b2630ca85eedf0ed7678c21b6eba8649a16fecc11"
+    }
+  }
+}

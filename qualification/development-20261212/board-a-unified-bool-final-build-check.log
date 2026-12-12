@@ -1,0 +1,365 @@
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Dinline=__inline__ -D__PROGRAM_START=_start -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wdeclaration-after-statement -Wno-unused-parameter -DSTM32G474xx -DUART_ON_BUS -DBAUD=921600u -DFI_CLONE_SYNC_PROFILE -ffunction-sections -fdata-sections -Iinclude -Iplatform -Iwaveform -Icontrol -Ifault -isystem vendor/cmsis_device_g4/Include -isystem vendor/cmsis_core/CMSIS/Core/Include app/main.c control/duty.c control/profile.c control/protocol.c control/session.c control/table.c waveform/playback.c fault/fi_plan.c fault/fi_replay.c fault/fi_follow.c fault/fi_diag.c fault/fi_ram_record_store.c fault/fi_analog.c fault/fi_stm32_dac.c fault/fi_sweep.c fault/fi_campaign.c fault/fi_journal.c fault/fi_store.c fault/fi_config.c fault/fi_stm32_flash.c fault/fi_pwm_pulse.c fault/fi_clone_train.c fault/fi_train_log.c fault/fi_clone_sweep.c fault/fi_stm32_pwm_high.c fault/fi_sense_condition.c fault/fi_pwm_sequence.c fault/fi_trigger_rules.c fault/fi_response_rules.c platform/adc.c platform/comp.c platform/health.c platform/hrpwm.c platform/inst.c platform/log.c platform/meter.c platform/shape.c platform/startup.c platform/sys.c platform/uart.c -nostdlib -Wl,-T,fault/board_a_fault.ld -Wl,-e,Reset_Handler -Wl,--gc-sections -Wl,-Map,build/board-a.map -lgcc -o build/board-a.elf
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: warning: build/board-a.elf has a LOAD segment with RWX permissions
+arm-none-eabi-objcopy -O binary build/board-a.elf build/board-a.bin
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Dinline=__inline__ -D__PROGRAM_START=_start -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wdeclaration-after-statement -Wno-unused-parameter -DSTM32G474xx -DUART_ON_BUS -DBAUD=921600u -DFI_CLONE_SYNC_PROFILE -ffunction-sections -fdata-sections -Iinclude -Iplatform -Iwaveform -Icontrol -Ifault -isystem vendor/cmsis_device_g4/Include -isystem vendor/cmsis_core/CMSIS/Core/Include -DBOARD_A_FI_US_DEV=1 app/main.c control/duty.c control/profile.c control/protocol.c control/session.c control/table.c waveform/playback.c fault/fi_plan.c fault/fi_replay.c fault/fi_follow.c fault/fi_diag.c fault/fi_ram_record_store.c fault/fi_analog.c fault/fi_stm32_dac.c fault/fi_sweep.c fault/fi_campaign.c fault/fi_journal.c fault/fi_store.c fault/fi_config.c fault/fi_stm32_flash.c fault/fi_pwm_pulse.c fault/fi_clone_train.c fault/fi_train_log.c fault/fi_clone_sweep.c fault/fi_stm32_pwm_high.c fault/fi_sense_condition.c fault/fi_pwm_sequence.c fault/fi_trigger_rules.c fault/fi_response_rules.c platform/adc.c platform/comp.c platform/health.c platform/hrpwm.c platform/inst.c platform/log.c platform/meter.c platform/shape.c platform/startup.c platform/sys.c platform/uart.c fault/fi_us_schedule.c fault/fi_stm32_us_executor.c -nostdlib -Wl,-T,fault/board_a_fault.ld -Wl,-e,Reset_Handler -Wl,--gc-sections -Wl,-Map,build/board-a-us-dev.map -lgcc -o build/board-a-us-dev.elf
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld: warning: build/board-a-us-dev.elf has a LOAD segment with RWX permissions
+arm-none-eabi-objcopy -O binary build/board-a-us-dev.elf build/board-a-us-dev.bin
+clang-format --dry-run --Werror app/main.c include/compile_compat.h include/compat_bool.h \
+		include/tests/test_compile_compat.c \
+		platform/adc.c platform/log.c platform/health.c platform/comp.c platform/startup.c \
+		platform/uart.c platform/tests/test_uart_receive.c \
+		platform/bsp.h \
+		platform/tests/test_adc_timeout.c
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-Iinclude include/tests/test_compile_compat.c
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-DBOARD_A_ASSERT_NEGATIVE_TEST -Iinclude include/tests/test_compile_compat.c
+clang -std=c11 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-Iinclude include/tests/test_compile_compat.c
+! clang -std=c11 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-DBOARD_A_ASSERT_NEGATIVE_TEST -Iinclude include/tests/test_compile_compat.c \
+		>/dev/null 2>&1
+/Library/Developer/CommandLineTools/usr/bin/make -C platform/tests check
+cc -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g test_adc_timeout.c -o build/test_adc_timeout
+cc -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g -Wno-int-to-pointer-cast -fsanitize=address,undefined test_uart_receive.c -o build/test_uart_receive
+cc -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g -DUART_ON_BUS -Wno-int-to-pointer-cast \
+		-fsanitize=address,undefined test_uart_receive.c -o build/test_uart_receive_bus
+clang-format --dry-run --Werror ../uart.c test_uart_receive.c
+clang-tidy ../uart.c --checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner,-misc-use-internal-linkage' \
+		--warnings-as-errors='*' -- -target armv7em-none-eabi -mcpu=cortex-m4 \
+		-mthumb -std=c89 -Dinline=__inline__ -DSTM32G474xx -I.. \
+		-isystem ../../vendor/cmsis_device_g4/Include \
+		-isystem ../../vendor/cmsis_core/CMSIS/Core/Include
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --std=c89 \
+		--error-exitcode=1 --suppress=missingIncludeSystem --suppress=variableScope \
+		../uart.c test_uart_receive.c
+Checking ../uart.c ...
+Checking ../uart.c: FAST_CCM=FAST_CCM...
+Checking ../uart.c: FAST_SRAM=FAST_SRAM...
+Checking ../uart.c: UART_ON_BUS=UART_ON_BUS...
+1/2 files checked 54% done
+Checking test_uart_receive.c ...
+Checking test_uart_receive.c: FAST_CCM=FAST_CCM...
+Checking test_uart_receive.c: FAST_SRAM=FAST_SRAM...
+Checking test_uart_receive.c: UART_ON_BUS=UART_ON_BUS...
+2/2 files checked 100% done
+./build/test_adc_timeout
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive
+USART3 complete-line admission tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive_bus
+USART3 complete-line admission tests passed
+/Library/Developer/CommandLineTools/usr/bin/make -C fault quality
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_plan.c tests/test_fi_plan.c -o build/test_fi_plan
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_us_schedule.c fi_plan.c tests/test_fi_us_schedule.c -o build/test_fi_us_schedule
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -Itests -I. fi_stm32_us_executor.c fi_us_schedule.c fi_plan.c tests/test_fi_stm32_us_executor.c -o build/test_fi_stm32_us_executor
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_journal.c tests/test_fi_journal.c -o build/test_fi_journal
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_sweep.c fi_plan.c tests/test_fi_sweep.c -o build/test_fi_sweep
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_campaign.c fi_sweep.c fi_plan.c tests/test_fi_campaign.c -o build/test_fi_campaign
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_adaptive.c fi_campaign.c fi_sweep.c fi_plan.c \
+	    fi_us_schedule.c fi_trigger_rules.c fi_response_rules.c tests/test_fi_adaptive.c -o build/test_fi_adaptive
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pattern.c tests/test_fi_pattern.c -o build/test_fi_pattern
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_analog.c tests/test_fi_analog.c -o build/test_fi_analog
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pmbus.c tests/test_fi_pmbus.c -o build/test_fi_pmbus
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_replay.c fi_plan.c tests/test_fi_replay.c -o build/test_fi_replay
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_follow.c tests/test_fi_follow.c -o build/test_fi_follow
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_diag.c tests/test_fi_diag.c -o build/test_fi_diag
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_ram_record_store.c fi_journal.c tests/test_fi_ram_record_store.c -o build/test_fi_ram_record_store
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pwm_input.c tests/test_fi_pwm_input.c -o build/test_fi_pwm_input
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pwm_pulse.c fi_plan.c tests/test_fi_pwm_pulse.c -o build/test_fi_pwm_pulse
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_clone_train.c tests/test_fi_clone_train.c -o build/test_fi_clone_train
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_clone_sweep.c fi_clone_train.c tests/test_fi_clone_sweep.c -o build/test_fi_clone_sweep
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_train_log.c fi_clone_train.c fi_journal.c tests/test_fi_train_log.c -o build/test_fi_train_log
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_store.c fi_journal.c fi_config.c tests/test_fi_store.c -o build/test_fi_store
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_config.c fi_journal.c tests/test_fi_config.c -o build/test_fi_config
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_sense_condition.c tests/test_fi_sense_condition.c -o build/test_fi_sense_condition
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pwm_sequence.c tests/test_fi_pwm_sequence.c -o build/test_fi_pwm_sequence
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_trigger_rules.c tests/test_fi_trigger_rules.c -o build/test_fi_trigger_rules
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_response_rules.c tests/test_fi_response_rules.c -o build/test_fi_response_rules
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_pwm_sequence.c fi_clone_train.c \
+	    fi_clone_sweep.c fi_sense_condition.c simulation/test_roles.c -o build/test_role_simulation
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined tests/test_parse_i32.c -o build/test_parse_i32
+clang -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -Itests -I. fi_stm32_i2c1.c tests/test_fi_stm32_i2c1.c -o build/test_fi_stm32_i2c1
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_plan
+fi_plan C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_us_schedule
+microsecond PWM deadline schedule tests passed (10000 randomized cases)
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_us_executor
+TIM3 microsecond executor register tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_journal
+fi_journal C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sweep
+fi_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_campaign
+fi_campaign C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_adaptive
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pattern
+fi_pattern C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_analog
+fi_analog C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus
+fi_pmbus C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_replay
+fi_replay C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_follow
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_diag
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_ram_record_store
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_input
+fi_pwm_input C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_pulse
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_train
+fi_clone_train C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_sweep
+fi_clone_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_train_log
+fi_train_log C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_store
+fi_store C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_config
+fi_config C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sense_condition
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_sequence
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_trigger_rules
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_response_rules
+fi_response_rules C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_role_simulation
+SIM01 S07/S02 overlapping pattern and two LINE windows passed
+SIM02 S08/S06 near match and invalid width passed
+SIM03 S12/S13 second-attempt SENSE stop passed
+SIM04 S17 invalid sweep admission passed
+SIM05 S13 inclusive inside bounds passed
+SIM06 S11 finite exhaustion passed
+SIM07 S03 negative shift schedule passed
+SIM08 S16 cancellation schedule passed
+SIM09 S07 sixteen-step boundary passed
+SIM10 S06/S17 invalid pattern bounds passed
+SIM11 S15 two-axis candidate order passed
+SIM12 S05 input dropout remains idle passed
+SIM13 S13 inclusive at-most bound passed
+SIM14 S08 period-aware near match passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_parse_i32
+parse_i32 C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_i2c1
+fi_stm32_i2c1 register tests passed
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_plan.c -o build/fi_plan.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_us_schedule.c -o build/fi_us_schedule.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_journal.c -o build/fi_journal.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_sweep.c -o build/fi_sweep.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_campaign.c -o build/fi_campaign.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_adaptive.c -o build/fi_adaptive.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_pattern.c -o build/fi_pattern.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_analog.c -o build/fi_analog.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_pmbus.c -o build/fi_pmbus.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_replay.c -o build/fi_replay.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_follow.c -o build/fi_follow.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_diag.c -o build/fi_diag.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_ram_record_store.c -o build/fi_ram_record_store.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_pwm_input.c -o build/fi_pwm_input.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_pwm_pulse.c -o build/fi_pwm_pulse.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_clone_train.c -o build/fi_clone_train.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_clone_sweep.c -o build/fi_clone_sweep.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_train_log.c -o build/fi_train_log.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_store.c -o build/fi_store.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_config.c -o build/fi_config.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_sense_condition.c -o build/fi_sense_condition.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_pwm_sequence.c -o build/fi_pwm_sequence.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_trigger_rules.c -o build/fi_trigger_rules.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -c fi_response_rules.c -o build/fi_response_rules.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -std=gnu11 -DSTM32G474xx \
+	    -I../vendor/cmsis_device_g4/Include \
+	    -I../vendor/cmsis_core/CMSIS/Core/Include -c fi_stm32_flash.c -o build/fi_stm32_flash.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -std=gnu11 -DSTM32G474xx \
+	    -I../vendor/cmsis_device_g4/Include \
+	    -I../vendor/cmsis_core/CMSIS/Core/Include -c fi_stm32_dac.c -o build/fi_stm32_dac.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -std=gnu11 -DSTM32G474xx \
+	    -I../vendor/cmsis_device_g4/Include \
+	    -I../vendor/cmsis_core/CMSIS/Core/Include -c fi_stm32_i2c1.c -o build/fi_stm32_i2c1.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -std=gnu11 -DSTM32G474xx -I../platform \
+	    -I../vendor/cmsis_device_g4/Include \
+	    -I../vendor/cmsis_core/CMSIS/Core/Include -c fi_stm32_pwm_high.c -o build/fi_stm32_pwm_high.arm.o
+clang -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fstack-usage -I. -Dinline=__inline__ -DSTM32G474xx \
+	    -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -c fi_stm32_us_executor.c -o build/fi_stm32_us_executor.arm.o
+clang-format --dry-run --Werror fi_plan.c fi_us_schedule.c fi_journal.c fi_sweep.c fi_campaign.c fi_adaptive.c fi_pattern.c fi_analog.c fi_pmbus.c fi_replay.c fi_follow.c fi_diag.c fi_ram_record_store.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c fi_plan.h fi_us_schedule.h fi_journal.h fi_sweep.h fi_campaign.h fi_adaptive.h fi_pattern.h fi_analog.h fi_pmbus.h fi_replay.h fi_follow.h fi_diag.h fi_ram_record_store.h fi_pwm_input.h fi_pwm_pulse.h fi_clone_train.h fi_clone_sweep.h fi_train_log.h fi_store.h fi_config.h fi_sense_condition.h fi_pwm_sequence.h fi_trigger_rules.h fi_response_rules.h tests/test_fi_plan.c tests/test_fi_us_schedule.c tests/test_fi_journal.c tests/test_fi_sweep.c tests/test_fi_campaign.c tests/test_fi_adaptive.c tests/test_fi_pattern.c tests/test_fi_analog.c tests/test_fi_pmbus.c tests/test_fi_replay.c tests/test_fi_follow.c tests/test_fi_diag.c tests/test_fi_ram_record_store.c tests/test_fi_pwm_input.c tests/test_fi_pwm_pulse.c tests/test_fi_clone_train.c tests/test_fi_clone_sweep.c tests/test_fi_train_log.c tests/test_fi_store.c tests/test_fi_config.c tests/test_fi_sense_condition.c tests/test_fi_pwm_sequence.c tests/test_fi_trigger_rules.c tests/test_fi_response_rules.c fi_stm32_flash.c fi_stm32_flash.h fi_stm32_dac.c fi_stm32_dac.h fi_stm32_i2c1.c fi_stm32_i2c1.h fi_stm32_pwm_high.c fi_stm32_pwm_high.h tests/stm32g474xx.h fi_stm32_us_executor.c fi_stm32_us_executor.h tests/test_fi_stm32_us_executor.c tests/test_fi_stm32_i2c1.c ../platform/parse_i32.h tests/test_parse_i32.c simulation/test_roles.c
+clang-tidy fi_plan.c fi_us_schedule.c fi_journal.c fi_sweep.c fi_campaign.c fi_adaptive.c fi_pattern.c fi_analog.c fi_pmbus.c fi_replay.c fi_follow.c fi_diag.c fi_ram_record_store.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -std=c89 -I.
+[1/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_plan.c.
+3 warnings generated.
+[2/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_us_schedule.c.
+6 warnings generated.
+[3/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_journal.c.
+9 warnings generated.
+[4/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_sweep.c.
+12 warnings generated.
+[5/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_campaign.c.
+15 warnings generated.
+[6/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_adaptive.c.
+18 warnings generated.
+[7/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pattern.c.
+21 warnings generated.
+[8/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_analog.c.
+24 warnings generated.
+[9/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pmbus.c.
+27 warnings generated.
+[10/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_replay.c.
+30 warnings generated.
+[11/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_follow.c.
+33 warnings generated.
+[12/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_diag.c.
+36 warnings generated.
+[13/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_ram_record_store.c.
+39 warnings generated.
+[14/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_input.c.
+42 warnings generated.
+[15/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_pulse.c.
+45 warnings generated.
+[16/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_clone_train.c.
+48 warnings generated.
+[17/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_clone_sweep.c.
+51 warnings generated.
+[18/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_train_log.c.
+54 warnings generated.
+[19/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_store.c.
+57 warnings generated.
+[20/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_config.c.
+60 warnings generated.
+[21/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_sense_condition.c.
+63 warnings generated.
+[22/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_sequence.c.
+66 warnings generated.
+[23/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_trigger_rules.c.
+69 warnings generated.
+[24/24] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_response_rules.c.
+72 warnings generated.
+Suppressed 72 warnings (72 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_us_executor.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=c89 \
+	    -Dinline=__inline__ -DSTM32G474xx \
+	    -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_flash.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_dac.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_i2c1.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_pwm_high.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I. -I../platform
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c89 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -Itests -I../platform fi_journal.c fi_store.c fi_config.c fi_campaign.c fi_adaptive.c fi_sweep.c fi_pmbus.c \
+	    fi_pwm_pulse.c fi_us_schedule.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c \
+	    fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c fi_follow.c \
+	    fi_diag.c fi_ram_record_store.c \
+	    fi_stm32_i2c1.c fi_stm32_us_executor.c ../platform/parse_i32.h
+Checking fi_journal.c ...
+1/22 files checked 3% done
+Checking fi_store.c ...
+2/22 files checked 5% done
+Checking fi_config.c ...
+3/22 files checked 8% done
+Checking fi_campaign.c ...
+4/22 files checked 17% done
+Checking fi_adaptive.c ...
+5/22 files checked 27% done
+Checking fi_sweep.c ...
+6/22 files checked 31% done
+Checking fi_pmbus.c ...
+7/22 files checked 34% done
+Checking fi_pwm_pulse.c ...
+8/22 files checked 36% done
+Checking fi_us_schedule.c ...
+Checking fi_us_schedule.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+9/22 files checked 39% done
+Checking fi_clone_train.c ...
+10/22 files checked 42% done
+Checking fi_clone_sweep.c ...
+11/22 files checked 44% done
+Checking fi_train_log.c ...
+12/22 files checked 47% done
+Checking fi_sense_condition.c ...
+13/22 files checked 48% done
+Checking fi_pwm_sequence.c ...
+14/22 files checked 50% done
+Checking fi_trigger_rules.c ...
+15/22 files checked 68% done
+Checking fi_response_rules.c ...
+16/22 files checked 78% done
+Checking fi_follow.c ...
+17/22 files checked 83% done
+Checking fi_diag.c ...
+Checking fi_diag.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+18/22 files checked 87% done
+Checking fi_ram_record_store.c ...
+Checking fi_ram_record_store.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+19/22 files checked 89% done
+Checking fi_stm32_i2c1.c ...
+20/22 files checked 94% done
+Checking fi_stm32_us_executor.c ...
+21/22 files checked 99% done
+Checking ../platform/parse_i32.h ...
+22/22 files checked 100% done
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c11 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -I../platform fi_stm32_pwm_high.c
+Checking fi_stm32_pwm_high.c ...
+Checking fi_stm32_pwm_high.c: FAST_CCM=FAST_CCM...
+Checking fi_stm32_pwm_high.c: FAST_SRAM=FAST_SRAM...
+/Library/Developer/CommandLineTools/usr/bin/make -C control check
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../waveform duty.c protocol.c table.c \
+	    ../waveform/playback.c tests/test_duty.c -o build/test_duty
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../waveform protocol.c tests/test_protocol.c -o build/test_protocol
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../waveform session.c tests/test_session.c -o build/test_session
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../waveform profile.c duty.c tests/test_profile.c -o build/test_profile
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../waveform duty.c protocol.c session.c table.c \
+	    ../waveform/playback.c tests/test_flow.c -o build/test_flow
+ASAN_OPTIONS=detect_leaks=0 ./build/test_duty
+connected V6.1 HRTIM duty mapping tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_protocol
+connected V6.1 unsigned protocol tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_session
+connected V6.1 lease and wrap tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_profile
+connected V6.1 RAM profile tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_flow
+connected V6.1 core flow tests passed
+/Library/Developer/CommandLineTools/usr/bin/make -C waveform check
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../control lab.c tests/test_lab.c -o build/test_lab
+clang -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I. -I../control playback.c ../control/table.c tests/test_playback.c -o build/test_playback
+clang -std=c89 -pedantic-errors -O1 -Wall -Wextra -Werror -c lab.c -o build/lab-c89.o
+ASAN_OPTIONS=detect_leaks=0 ./build/test_lab
+PASS: 678079 assertions in 4 suites (host ASan/UBSan; no physical hardware)
+ASAN_OPTIONS=detect_leaks=0 ./build/test_playback
+V6.1 playback tests passed: interpolation, playlist boundaries, wrap, finite lease, CRC and cancellation

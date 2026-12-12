@@ -1,0 +1,6 @@
+fault/fi_shape_sweep.c:34:12:fi_shape_sweep_axis_valid	24	static
+fault/fi_shape_sweep.c:141:28:fi_shape_sweep_get.part.0	480	static
+fault/fi_shape_sweep.c:69:5:fi_shape_sweep_axis_check	0	static
+fault/fi_shape_sweep.c:141:28:fi_shape_sweep_get	0	static
+fault/fi_shape_sweep.c:217:1:fi_shape_sweep_init_progress	912	static
+fault/fi_shape_sweep.c:310:1:fi_shape_sweep_init	24	static

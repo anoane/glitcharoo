@@ -1,0 +1,18 @@
+************* Module board_a_host.standalone
+board_a_host/standalone.py:118:8: E0401: Unable to import 'serial' (import-error)
+************* Module board_a_host.live
+board_a_host/live.py:21:12: E0401: Unable to import 'serial' (import-error)
+board_a_host/live.py:370:4: E0401: Unable to import 'serial.tools.list_ports' (import-error)
+************* Module board_a_host.direct_board_a
+board_a_host/direct_board_a.py:242:4: E0401: Unable to import 'serial' (import-error)
+************* Module qualification.rotate_board_a_journal
+qualification/rotate_board_a_journal.py:79:4: E0401: Unable to import 'serial.tools' (import-error)
+qualification/rotate_board_a_journal.py:122:4: E0401: Unable to import 'serial.tools' (import-error)
+************* Module tests.test_reference
+passive/tests/test_reference.py:8:0: E0401: Unable to import 'pytest' (import-error)
+************* Module tests.test_inventory
+passive/tests/test_inventory.py:8:0: E0401: Unable to import 'pytest' (import-error)
+************* Module tests.test_report
+passive/tests/test_report.py:12:0: E0401: Unable to import 'pytest' (import-error)
+************* Module tests.test_readback
+passive/tests/test_readback.py:7:0: E0401: Unable to import 'pytest' (import-error)

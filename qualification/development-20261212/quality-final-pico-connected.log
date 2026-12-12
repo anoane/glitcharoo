@@ -1,0 +1,18 @@
+native bridge: 10 scenario groups passed (CRC/framing, sessions, whitelist, faults, queue gaps, full queue request rejection, independent devices, A profile identity, integrity boundaries, rejected start recovery); 5000 malformed chunks checked
+native bridge: 19 scenario groups passed (connected A upload/wired/unwired/preset/abort/lease plus baseline CRC/framing, sessions, whitelist, faults, queue, identity and integrity); 5000 malformed chunks checked
+native bridge: 26 scenario groups passed (dual B source lease/identity/DAC S program, typed V2 B diagnostics, local Pico GPIO/ADC/GP2 high-Z guard, A preset/unwired control, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 27 scenario groups passed (V6.2 PWM-IN clone controls, dual B source lease/identity/DAC S program, typed V2 B diagnostics, Pico probes, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 28 scenario groups passed (V6.3 PA4 DAC controls, V6.2 PWM-IN clone, dual B diagnostics, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 28 scenario groups passed (V6.4 timed PA4 pulses, V6.3 DAC controls, V6.2 PWM-IN clone, dual B diagnostics, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 29 scenario groups passed (V6.5 on-device campaign control, V6.4 timed PA4 pulses, V6.3 DAC controls, V6.2 clone, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 30 scenario groups passed (V6.6 flash archive, V6.5 campaign, V6.4 PA4 pulses, V6.3 DAC, V6.2 clone, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 32 scenario groups passed (V6.7 PWM campaign and B duty log, V6.6 flash archive, V6.5 campaign, V6.4 PA4 pulses, V6.3 DAC, V6.2 clone, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 33 scenario groups passed (V6.8 campaign shape, V6.7 PWM campaign and B duty log, V6.6 flash archive, V6.5 campaign, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 34 scenario groups passed (V6.9 indexed shape sweep, V6.8 campaign shape, V6.7 PWM campaign and B duty log, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 34 scenario groups passed (V7.0 STOP cancellation, V6.9 indexed shape sweep, V6.8 campaign shape, baseline sessions/integrity); 5000 malformed chunks checked
+native bridge: 35 scenario groups passed (V7.1 SENSE trigger, earlier campaign modes and integrity); 5000 malformed chunks checked
+native bridge: 35 scenario groups passed (V7.2 identity and SENSE trigger, earlier campaign modes and integrity); 5000 malformed chunks checked
+native bridge: 36 scenario groups passed (V7.3 PWM-IN high-time trigger, V7.2 per-attempt SENSE gate, earlier campaign modes and integrity); 5000 malformed chunks checked
+native bridge: 36 scenario groups passed (V7.4 fast PWM-IN high-time trigger, V7.2 per-attempt SENSE gate, earlier campaign modes and integrity); 5000 malformed chunks checked
+native bridge: 36 scenario groups passed (V7.4 clone dual-edge measurement during active output, PWM-IN trigger, and earlier modes); 5000 malformed chunks checked
+native bridge: 36 scenario groups passed (V7.4 clone dual-edge measurement during active output, PWM-IN trigger, and earlier modes); 5000 malformed chunks checked

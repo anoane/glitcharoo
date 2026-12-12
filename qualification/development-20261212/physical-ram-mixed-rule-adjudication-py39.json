@@ -1,0 +1,121 @@
+{
+  "board_a_flash": {
+    "installed_application_bytes": 73284,
+    "installed_application_sha256": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+    "journal_crc_valid_records": 2028,
+    "journal_exactly_unchanged": true,
+    "journal_free": 20,
+    "journal_used": 2028,
+    "readback_bytes": 524288,
+    "readback_sha256": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5"
+  },
+  "inputs_sha256": {
+    "board-a-after-ram-mixed-rule-validation.json": "6a81b854897765189697c76f0cdde1ff5f292e64eba30991ca7f87e68948aa1f",
+    "physical-ram-mixed-rule-capture-oracle-failed-safe-readback.json": "24db0f3f5e9f9dd641ec096a469e8f6e56bfccc86c44c899d61161fc084eedea",
+    "physical-ram-mixed-rule-match-capture-recovery.json": "25ebf8d76105cf7cd0b2975cb6ce4c71834d787ba4ded14f49e790e0ab8d034d",
+    "physical-ram-mixed-rule-match-capture-reviewed.json": "15a1539795ff614d4f7379ea8e31fa8b13ab70fab69cdcf542b1e908efb8e859",
+    "physical-ram-mixed-rule-match-capture.json": "61153e8921ee15133e7a9370f11a0df6cf9f8632c5ed5faf7cae38f68f5ec43b",
+    "physical-ram-mixed-rule-reject-recovery.json": "cfb3ecf83035d132f57535570ed02118ee72bcb2262cf41430f2430845ef899f",
+    "physical-ram-mixed-rule-reject.json": "c4bb4fbdc2b8183384fcc27ffbe58c07b1e8713f13e545103f485197ad1f7c34"
+  },
+  "limits": [
+    "Board B supplied synthetic PWM-IN and SENSE; no target MCU or rail was connected.",
+    "Aggregate LINE extrema and zero reported loss do not prove every carrier cycle.",
+    "The two output-handoff period anomalies prevent a clean periodic-waveform claim.",
+    "Trigger-to-output electrical latency and rail voltage were not measured.",
+    "FI_LOG? returns decoded RAM fields, so RAM record CRC bytes cannot be recomputed offline."
+  ],
+  "match": {
+    "board_a": {
+      "attempt_start_to_result_ms": 302,
+      "configuration_records": 33,
+      "events": 2,
+      "result_sense_mv": 1001,
+      "run_records": 4,
+      "state": 3,
+      "trigger_pwm_high_ticks": 82,
+      "trigger_pwm_period_ticks": 252
+    },
+    "board_b_captures": [
+      {
+        "action_high_max_ps": 917647,
+        "action_period_max_ps": 1488235,
+        "action_period_mean_ps": 1481440,
+        "action_period_min_ps": 794117,
+        "action_window_periods": 405013,
+        "baseline_high_max_ps": 447058,
+        "baseline_periods": 20250,
+        "high_max_delta_ps": 470589,
+        "reported_capture_loss": 0
+      },
+      {
+        "action_high_max_ps": 917647,
+        "action_period_max_ps": 1752941,
+        "action_period_mean_ps": 1481443,
+        "action_period_min_ps": 1476470,
+        "action_window_periods": 405013,
+        "baseline_high_max_ps": 447058,
+        "baseline_periods": 20252,
+        "high_max_delta_ps": 470589,
+        "reported_capture_loss": 0
+      }
+    ],
+    "runner_failures_preserved": [
+      "first rejected one 794117 ps shortened transition period",
+      "second rejected one 1752941 ps lengthened transition period"
+    ]
+  },
+  "qualified_no_action_on_nonmatch": true,
+  "qualified_targetless_action_observed": true,
+  "reject": {
+    "board_a": {
+      "configuration_records": 33,
+      "error": 7,
+      "events": 0,
+      "run_records": 2,
+      "state": 6,
+      "trigger_pwm_high_ticks": 82,
+      "trigger_pwm_period_ticks": 252,
+      "trigger_wait_to_timeout_ms": 900
+    },
+    "board_b_capture": {
+      "action_high_max_ps": 447058,
+      "action_period_max_ps": 1482352,
+      "action_period_mean_ps": 1481433,
+      "action_period_min_ps": 1476470,
+      "action_window_periods": 405012,
+      "baseline_high_max_ps": 447058,
+      "baseline_periods": 20252,
+      "high_max_delta_ps": 0,
+      "reported_capture_loss": 0
+    },
+    "runner_failure_preserved": "Pico A session lease expired after successful core checks and STOP; fresh exact-ID recovery found both boards safe"
+  },
+  "schema": "glitcharoo.ram-mixed-rule-adjudication/1",
+  "transport_checks": {
+    "physical-ram-mixed-rule-capture-oracle-failed-safe-readback.json": {
+      "crc_valid_pico_frames": 9,
+      "uart_replies_checked": 0
+    },
+    "physical-ram-mixed-rule-match-capture-recovery.json": {
+      "crc_valid_pico_frames": 46,
+      "uart_replies_checked": 0
+    },
+    "physical-ram-mixed-rule-match-capture-reviewed.json": {
+      "crc_valid_pico_frames": 48,
+      "uart_replies_checked": 36
+    },
+    "physical-ram-mixed-rule-match-capture.json": {
+      "crc_valid_pico_frames": 48,
+      "uart_replies_checked": 36
+    },
+    "physical-ram-mixed-rule-reject-recovery.json": {
+      "crc_valid_pico_frames": 44,
+      "uart_replies_checked": 0
+    },
+    "physical-ram-mixed-rule-reject.json": {
+      "crc_valid_pico_frames": 90,
+      "uart_replies_checked": 77
+    }
+  }
+}

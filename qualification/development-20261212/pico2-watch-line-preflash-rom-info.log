@@ -1,0 +1,52 @@
+Program Information
+ name:                   WeAct STM32G474CEU6 Board A development bridge
+ version:                6.1
+ binary start:           0x10000000
+ binary end:             0x1001fbc0
+ target chip:            RP2350
+ image type:             ARM Secure
+
+Fixed Pin Information
+ 25:                     LED
+
+Build Information
+ sdk version:            2.3.1
+ pico_board:             pico2
+ boot2_name:             boot2_w25q080
+ build date:             2026-12-10
+ build attributes:       Release
+
+Metadata Block 1
+ address:                0x10000138
+ next block address:     0x1001fbac
+ block type:             image def
+ target chip:            RP2350
+ image type:             ARM Secure
+ extra security:         not enabled
+
+Metadata Block 2
+ address:                0x1001fbac
+ next block address:     0x10000138
+ block type:             ignored
+
+Device Information
+ type:                   RP2350
+ revision:               A2
+ package:                QFN60
+ chipid:                 0xb182fb16d12053f4
+ flash devinfo:          0x0c00
+ current cpu:            ARM
+ available cpus:         ARM, RISC-V
+ default cpu:            ARM
+ secure boot:            0
+ debug enable:           1
+ secure debug enable:    1
+ boot_random:            a10febd4:b48cd5d2:df3e925a:1e95d170
+ boot type:              bootsel
+ last booted partition:  slot 0
+ diagnostic source:      slot 0
+ last boot diagnostics:  0x0000500d
+ reboot param 0:         0x00000000
+ reboot param 1:         0x00000000
+ rom gitrev:             0x312e22fa
+ flash size:             4096K

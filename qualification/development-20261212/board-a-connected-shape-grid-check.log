@@ -1,0 +1,328 @@
+clang-format --dry-run --Werror app/main.c include/compile_compat.h include/compat_bool.h \
+		include/tests/test_compile_compat.c \
+		platform/adc.c platform/log.c platform/health.c platform/comp.c platform/startup.c \
+		platform/uart.c platform/tests/test_uart_receive.c \
+		platform/bsp.h \
+		platform/tests/test_adc_timeout.c
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-Iinclude include/tests/test_compile_compat.c
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-DBOARD_A_ASSERT_NEGATIVE_TEST -Iinclude include/tests/test_compile_compat.c
+clang -std=c11 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-Iinclude include/tests/test_compile_compat.c
+! clang -std=c11 -pedantic-errors -Wall -Wextra -Werror -fsyntax-only \
+		-DBOARD_A_ASSERT_NEGATIVE_TEST -Iinclude include/tests/test_compile_compat.c \
+		>/dev/null 2>&1
+/Library/Developer/CommandLineTools/usr/bin/make -C platform/tests check
+clang-format --dry-run --Werror ../uart.c test_uart_receive.c
+clang-tidy ../uart.c --checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner,-misc-use-internal-linkage' \
+		--warnings-as-errors='*' -- -target armv7em-none-eabi -mcpu=cortex-m4 \
+		-mthumb -std=c89 -Dinline=__inline__ -DSTM32G474xx -I.. \
+		-isystem ../../vendor/cmsis_device_g4/Include \
+		-isystem ../../vendor/cmsis_core/CMSIS/Core/Include
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --std=c89 \
+		--error-exitcode=1 --suppress=missingIncludeSystem --suppress=variableScope \
+		../uart.c test_uart_receive.c
+Checking ../uart.c ...
+Checking ../uart.c: FAST_CCM=FAST_CCM...
+Checking ../uart.c: FAST_SRAM=FAST_SRAM...
+Checking ../uart.c: UART_ON_BUS=UART_ON_BUS...
+1/2 files checked 54% done
+Checking test_uart_receive.c ...
+Checking test_uart_receive.c: FAST_CCM=FAST_CCM...
+Checking test_uart_receive.c: FAST_SRAM=FAST_SRAM...
+Checking test_uart_receive.c: UART_ON_BUS=UART_ON_BUS...
+2/2 files checked 100% done
+./build/test_adc_timeout
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive
+USART3 complete-line admission tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive_bus
+USART3 complete-line admission tests passed
+/Library/Developer/CommandLineTools/usr/bin/make -C fault quality
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_plan
+fi_plan C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_us_schedule
+microsecond PWM deadline schedule tests passed (10000 randomized cases)
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_us_campaign
+fi_us_campaign C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_shape_compile
+fi_shape_compile: passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_shape_campaign
+fi_shape_campaign: pass
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_shape_sweep
+fi_shape_sweep: pass
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sense_dac_replay
+fi_sense_dac_replay C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_us_executor
+TIM3 microsecond executor register tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_journal
+fi_journal C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sweep
+fi_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_campaign
+fi_campaign C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_campaign_provider
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_adaptive
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pattern
+fi_pattern C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_analog
+fi_analog C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus
+fi_pmbus C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus_actuator
+fi_pmbus_actuator C89 fake-bus tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus_runtime
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_replay
+fi_replay C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_follow
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_diag
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_ram_record_store
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_input
+fi_pwm_input C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_pulse
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_train
+fi_clone_train C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_sweep
+fi_clone_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_train_log
+fi_train_log C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_store
+fi_store C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_config
+fi_config C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sense_condition
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_sequence
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_trigger_rules
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_response_rules
+fi_response_rules C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_role_simulation
+SIM01 S07/S02 overlapping pattern and two LINE windows passed
+SIM02 S08/S06 near match and invalid width passed
+SIM03 S12/S13 second-attempt SENSE stop passed
+SIM04 S17 invalid sweep admission passed
+SIM05 S13 inclusive inside bounds passed
+SIM06 S11 finite exhaustion passed
+SIM07 S03 negative shift schedule passed
+SIM08 S16 cancellation schedule passed
+SIM09 S07 sixteen-step boundary passed
+SIM10 S06/S17 invalid pattern bounds passed
+SIM11 S15 two-axis candidate order passed
+SIM12 S05 input dropout remains idle passed
+SIM13 S13 inclusive at-most bound passed
+SIM14 S08 period-aware near match passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_parse_i32
+parse_i32 C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_i2c1
+fi_stm32_i2c1 register tests passed
+clang-format --dry-run --Werror fi_plan.c fi_us_schedule.c fi_us_campaign.c fi_shape_compile.c fi_shape_campaign.c fi_shape_sweep.c fi_journal.c fi_sweep.c fi_campaign.c fi_adaptive.c fi_pattern.c fi_analog.c fi_sense_dac_replay.c fi_pmbus.c fi_pmbus_actuator.c fi_pmbus_runtime.c fi_replay.c fi_follow.c fi_diag.c fi_ram_record_store.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c fi_plan.h fi_us_schedule.h fi_us_campaign.h fi_shape_compile.h fi_shape_campaign.h fi_shape_sweep.h fi_journal.h fi_sweep.h fi_campaign.h fi_adaptive.h fi_pattern.h fi_analog.h fi_sense_dac_replay.h fi_pmbus.h fi_pmbus_actuator.h fi_pmbus_runtime.h fi_replay.h fi_follow.h fi_diag.h fi_ram_record_store.h fi_pwm_input.h fi_pwm_pulse.h fi_clone_train.h fi_clone_sweep.h fi_train_log.h fi_store.h fi_config.h fi_sense_condition.h fi_pwm_sequence.h fi_trigger_rules.h fi_response_rules.h tests/test_fi_plan.c tests/test_fi_us_schedule.c tests/test_fi_us_campaign.c tests/test_fi_shape_compile.c tests/test_fi_shape_campaign.c tests/test_fi_shape_sweep.c tests/test_fi_journal.c tests/test_fi_sweep.c tests/test_fi_campaign.c tests/test_fi_adaptive.c tests/test_fi_pattern.c tests/test_fi_analog.c tests/test_fi_sense_dac_replay.c tests/test_fi_pmbus.c tests/test_fi_pmbus_actuator.c tests/test_fi_pmbus_runtime.c tests/test_fi_replay.c tests/test_fi_follow.c tests/test_fi_diag.c tests/test_fi_ram_record_store.c tests/test_fi_pwm_input.c tests/test_fi_pwm_pulse.c tests/test_fi_clone_train.c tests/test_fi_clone_sweep.c tests/test_fi_train_log.c tests/test_fi_store.c tests/test_fi_config.c tests/test_fi_sense_condition.c tests/test_fi_pwm_sequence.c tests/test_fi_trigger_rules.c tests/test_fi_response_rules.c fi_stm32_flash.c fi_stm32_flash.h fi_stm32_dac.c fi_stm32_dac.h fi_stm32_i2c1.c fi_stm32_i2c1.h fi_pmbus_i2c1_adapter.c fi_pmbus_i2c1_adapter.h fi_stm32_pwm_high.c fi_stm32_pwm_high.h tests/stm32g474xx.h fi_stm32_us_executor.c fi_stm32_us_executor.h tests/test_fi_stm32_us_executor.c tests/test_fi_stm32_i2c1.c ../platform/parse_i32.h tests/test_parse_i32.c simulation/test_roles.c tests/test_fi_campaign_provider.c
+clang-tidy fi_plan.c fi_us_schedule.c fi_us_campaign.c fi_shape_compile.c fi_shape_campaign.c fi_shape_sweep.c fi_journal.c fi_sweep.c fi_campaign.c fi_adaptive.c fi_pattern.c fi_analog.c fi_sense_dac_replay.c fi_pmbus.c fi_pmbus_actuator.c fi_pmbus_runtime.c fi_replay.c fi_follow.c fi_diag.c fi_ram_record_store.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -std=c89 -I.
+[1/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_plan.c.
+3 warnings generated.
+[2/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_us_schedule.c.
+6 warnings generated.
+[3/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_us_campaign.c.
+9 warnings generated.
+[4/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_shape_compile.c.
+12 warnings generated.
+[5/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_shape_campaign.c.
+15 warnings generated.
+[6/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_shape_sweep.c.
+18 warnings generated.
+[7/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_journal.c.
+21 warnings generated.
+[8/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_sweep.c.
+24 warnings generated.
+[9/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_campaign.c.
+27 warnings generated.
+[10/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_adaptive.c.
+30 warnings generated.
+[11/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pattern.c.
+33 warnings generated.
+[12/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_analog.c.
+36 warnings generated.
+[13/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_sense_dac_replay.c.
+39 warnings generated.
+[14/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pmbus.c.
+42 warnings generated.
+[15/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pmbus_actuator.c.
+45 warnings generated.
+[16/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pmbus_runtime.c.
+48 warnings generated.
+[17/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_replay.c.
+51 warnings generated.
+[18/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_follow.c.
+54 warnings generated.
+[19/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_diag.c.
+57 warnings generated.
+[20/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_ram_record_store.c.
+60 warnings generated.
+[21/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_input.c.
+63 warnings generated.
+[22/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_pulse.c.
+66 warnings generated.
+[23/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_clone_train.c.
+69 warnings generated.
+[24/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_clone_sweep.c.
+72 warnings generated.
+[25/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_train_log.c.
+75 warnings generated.
+[26/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_store.c.
+78 warnings generated.
+[27/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_config.c.
+81 warnings generated.
+[28/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_sense_condition.c.
+84 warnings generated.
+[29/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_pwm_sequence.c.
+87 warnings generated.
+[30/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_trigger_rules.c.
+90 warnings generated.
+[31/31] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_response_rules.c.
+93 warnings generated.
+Suppressed 93 warnings (93 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_us_executor.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=c89 \
+	    -Dinline=__inline__ -DSTM32G474xx \
+	    -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_flash.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_dac.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_i2c1.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_pmbus_i2c1_adapter.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=c89 -I.
+clang-tidy fi_stm32_pwm_high.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../vendor/cmsis_device_g4/Include \
+	    -isystem ../vendor/cmsis_core/CMSIS/Core/Include -I. -I../platform
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c89 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -Itests -I../platform fi_journal.c fi_store.c fi_config.c fi_campaign.c fi_adaptive.c fi_sweep.c fi_pmbus.c fi_pmbus_actuator.c fi_pmbus_runtime.c fi_pmbus_i2c1_adapter.c \
+	    fi_pwm_pulse.c fi_us_schedule.c fi_us_campaign.c fi_shape_compile.c fi_shape_campaign.c fi_shape_sweep.c fi_sense_dac_replay.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c \
+	    fi_sense_condition.c fi_pwm_sequence.c fi_trigger_rules.c fi_response_rules.c fi_follow.c \
+	    fi_diag.c fi_ram_record_store.c \
+	    fi_stm32_i2c1.c fi_stm32_us_executor.c ../platform/parse_i32.h
+Checking fi_journal.c ...
+1/30 files checked 2% done
+Checking fi_store.c ...
+2/30 files checked 3% done
+Checking fi_config.c ...
+3/30 files checked 5% done
+Checking fi_campaign.c ...
+4/30 files checked 13% done
+Checking fi_adaptive.c ...
+5/30 files checked 18% done
+Checking fi_sweep.c ...
+6/30 files checked 21% done
+Checking fi_pmbus.c ...
+7/30 files checked 23% done
+Checking fi_pmbus_actuator.c ...
+8/30 files checked 33% done
+Checking fi_pmbus_runtime.c ...
+Checking fi_pmbus_runtime.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+9/30 files checked 36% done
+Checking fi_pmbus_i2c1_adapter.c ...
+10/30 files checked 37% done
+Checking fi_pwm_pulse.c ...
+11/30 files checked 38% done
+Checking fi_us_schedule.c ...
+Checking fi_us_schedule.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+12/30 files checked 40% done
+Checking fi_us_campaign.c ...
+13/30 files checked 42% done
+Checking fi_shape_compile.c ...
+Checking fi_shape_compile.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+14/30 files checked 46% done
+Checking fi_shape_campaign.c ...
+Checking fi_shape_campaign.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+15/30 files checked 49% done
+Checking fi_shape_sweep.c ...
+Checking fi_shape_sweep.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+16/30 files checked 53% done
+Checking fi_sense_dac_replay.c ...
+Checking fi_sense_dac_replay.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+17/30 files checked 58% done
+Checking fi_clone_train.c ...
+18/30 files checked 59% done
+Checking fi_clone_sweep.c ...
+19/30 files checked 61% done
+Checking fi_train_log.c ...
+20/30 files checked 63% done
+Checking fi_sense_condition.c ...
+21/30 files checked 63% done
+Checking fi_pwm_sequence.c ...
+22/30 files checked 65% done
+Checking fi_trigger_rules.c ...
+23/30 files checked 77% done
+Checking fi_response_rules.c ...
+24/30 files checked 84% done
+Checking fi_follow.c ...
+25/30 files checked 87% done
+Checking fi_diag.c ...
+Checking fi_diag.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+26/30 files checked 90% done
+Checking fi_ram_record_store.c ...
+Checking fi_ram_record_store.c: __STDC_VERSION__=201112L;__STDC_VERSION__=__STDC_VERSION__...
+27/30 files checked 91% done
+Checking fi_stm32_i2c1.c ...
+28/30 files checked 94% done
+Checking fi_stm32_us_executor.c ...
+29/30 files checked 99% done
+Checking ../platform/parse_i32.h ...
+30/30 files checked 100% done
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c11 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -I../platform fi_stm32_pwm_high.c
+Checking fi_stm32_pwm_high.c ...
+Checking fi_stm32_pwm_high.c: FAST_CCM=FAST_CCM...
+Checking fi_stm32_pwm_high.c: FAST_SRAM=FAST_SRAM...
+/Library/Developer/CommandLineTools/usr/bin/make -C control check
+ASAN_OPTIONS=detect_leaks=0 ./build/test_duty
+connected V6.1 HRTIM duty mapping tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_protocol
+connected V6.1 unsigned protocol tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_session
+connected V6.1 lease and wrap tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_profile
+connected V6.1 RAM profile tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_flow
+connected V6.1 core flow tests passed
+/Library/Developer/CommandLineTools/usr/bin/make -C waveform check
+ASAN_OPTIONS=detect_leaks=0 ./build/test_lab
+PASS: 678079 assertions in 4 suites (host ASan/UBSan; no physical hardware)
+ASAN_OPTIONS=detect_leaks=0 ./build/test_playback
+V6.1 playback tests passed: interpolation, playlist boundaries, wrap, finite lease, CRC and cancellation

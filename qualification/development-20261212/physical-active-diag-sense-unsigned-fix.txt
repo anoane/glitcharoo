@@ -1,0 +1,5 @@
+OK diag=status configured=1 id=1 state=complete count=32 expected=32 interval_ms=40 low_code=600 high_code=800 below=8 above=24 crc=1094296054 armed=0 out=0
+OK diag=page id=1 state=complete page=0 first=0 n=8 total=32 crc=1094296054 d=495:9236,495:9276,497:9316,495:9356,497:9396,495:9436,495:9476,496:9516
+OK diag=page id=1 state=complete page=1 first=8 n=8 total=32 crc=1094296054 d=870:9556,870:9596,870:9636,869:9676,869:9716,870:9756,871:9796,868:9836
+OK diag=page id=1 state=complete page=2 first=16 n=8 total=32 crc=1094296054 d=869:9876,869:9916,869:9956,869:9996,870:10036,871:10076,869:10116,869:10156
+OK diag=page id=1 state=complete page=3 first=24 n=8 total=32 crc=1094296054 d=869:10196,869:10236,869:10276,869:10316,868:10356,869:10396,868:10436,870:10476

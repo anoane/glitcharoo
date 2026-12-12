@@ -1,0 +1,10 @@
+{
+  "candidate_sha256": "285d7f17a10738c412f116be83936125eaad34d9ef5c1adaad1200839a476523",
+  "flash_changes_after_candidate": 0,
+  "full_after_sha256": "4556f656f37372c9a82709a4685cc388cb97029bc2859a00b81e1a81c0e58af8",
+  "full_before_sha256": "c56459150754760f7aab0a92d083543680e60e449efb97e84c6fd829cbb312e1",
+  "journal_equal": true,
+  "journal_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11",
+  "old_app_remainder_erased": true,
+  "readback_candidate_equal": true
+}

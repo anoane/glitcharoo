@@ -1,0 +1,2094 @@
+{
+  "a_off_before_cleanup": {
+    "armed": 0,
+    "cause": 1,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "campaign_final": {
+    "attempt": 1,
+    "axes": 2,
+    "dac_on": 0,
+    "error": 0,
+    "events": 2,
+    "flash_free": 298,
+    "flash_status": 0,
+    "flash_used": 1750,
+    "kind": "OK",
+    "log_free": 122,
+    "log_used": 6,
+    "mode": 1,
+    "points": 1,
+    "pwm_error": 0,
+    "ready": 1,
+    "rule_nodes": 0,
+    "rule_samples": 0,
+    "rule_stage": 0,
+    "rule_stages": 0,
+    "state": 3,
+    "total": 4,
+    "trig": 6,
+    "trig_attempt": 0,
+    "trig_cooldown": 0,
+    "trig_hi": 0,
+    "trig_loss": 0,
+    "trig_mv": 0,
+    "trig_n": 0,
+    "trig_per": 0,
+    "trig_period_steps": 0,
+    "trig_steps": 0,
+    "trig_wait": 0
+  },
+  "campaign_log": [
+    {
+      "attempt": 0,
+      "data0": 4,
+      "data1": 1,
+      "event": 1,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 0,
+      "uptime_ms": 378347
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 1,
+      "uptime_ms": 378352
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 1001,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 2,
+      "uptime_ms": 378355
+    },
+    {
+      "attempt": 1,
+      "data0": 1,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 3,
+      "uptime_ms": 378356
+    },
+    {
+      "attempt": 1,
+      "data0": 2,
+      "data1": 1300,
+      "event": 3,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 4,
+      "uptime_ms": 378359
+    },
+    {
+      "attempt": 1,
+      "data0": 1,
+      "data1": 0,
+      "event": 5,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 5,
+      "uptime_ms": 378359
+    }
+  ],
+  "candidate_order_evidence_limit": "Flash encodes the two axes and attempt indices 0/1; this run does not independently capture each candidate's LINE duty.",
+  "candidate_order_from_config": [
+    {
+      "baseline_code": 2048,
+      "delta_code": 480,
+      "index": 0
+    },
+    {
+      "baseline_code": 2096,
+      "delta_code": 480,
+      "index": 1
+    },
+    {
+      "baseline_code": 2048,
+      "delta_code": 512,
+      "index": 2
+    },
+    {
+      "baseline_code": 2096,
+      "delta_code": 512,
+      "index": 3
+    }
+  ],
+  "cleanup_errors": [],
+  "config_words_readback": [
+    1,
+    20261212,
+    4,
+    1,
+    1,
+    1,
+    6,
+    2048,
+    0,
+    1000000,
+    1000000,
+    0,
+    1,
+    1000000000,
+    1,
+    0,
+    480,
+    2,
+    1,
+    0,
+    2,
+    2048,
+    0,
+    48,
+    0,
+    9,
+    0,
+    2,
+    480,
+    0,
+    32,
+    0,
+    2,
+    0,
+    0,
+    1200,
+    1400,
+    1,
+    500,
+    3306
+  ],
+  "final_a": {
+    "armed": 0,
+    "cause": 1,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "final_b": {
+    "acq_busy": 0,
+    "acq_capture": 0,
+    "acq_state": "idle",
+    "cmp": 2418,
+    "dacg": "-1",
+    "dacs": "-1",
+    "drive": 0,
+    "kind": "OK",
+    "level": "P",
+    "mod": 0,
+    "out": "Z",
+    "passive": 1,
+    "per": 8059,
+    "smod": 0,
+    "source_lease_active": 0,
+    "source_lease_enforced": 1,
+    "source_lease_left_ms": 0,
+    "target_sim": 0,
+    "target_sim_result": 5,
+    "up": 4326370,
+    "vdda": 3299,
+    "watch": 0
+  },
+  "finished_at_rome": "2026-12-12T04:15:01.928109+01:00",
+  "flash_after": {
+    "free": 298,
+    "kind": "OK",
+    "next_seq": 1750,
+    "status": 0,
+    "used": 1750
+  },
+  "flash_before": {
+    "free": 324,
+    "kind": "OK",
+    "next_seq": 1724,
+    "status": 0,
+    "used": 1724
+  },
+  "flash_new_records": [
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 20261212,
+      "event": 6,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 1724,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 4,
+      "data1": 1,
+      "event": 6,
+      "flags": 1,
+      "kind": "OK",
+      "seq": 1725,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 1,
+      "event": 6,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 1726,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 6,
+      "data1": 2048,
+      "event": 6,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 1727,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1000000,
+      "event": 6,
+      "flags": 4,
+      "kind": "OK",
+      "seq": 1728,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1000000,
+      "data1": 0,
+      "event": 6,
+      "flags": 5,
+      "kind": "OK",
+      "seq": 1729,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 1000000000,
+      "event": 6,
+      "flags": 6,
+      "kind": "OK",
+      "seq": 1730,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 0,
+      "event": 6,
+      "flags": 7,
+      "kind": "OK",
+      "seq": 1731,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 480,
+      "data1": 2,
+      "event": 6,
+      "flags": 8,
+      "kind": "OK",
+      "seq": 1732,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1,
+      "data1": 0,
+      "event": 6,
+      "flags": 9,
+      "kind": "OK",
+      "seq": 1733,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 2048,
+      "event": 6,
+      "flags": 10,
+      "kind": "OK",
+      "seq": 1734,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 48,
+      "event": 6,
+      "flags": 11,
+      "kind": "OK",
+      "seq": 1735,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 9,
+      "event": 6,
+      "flags": 12,
+      "kind": "OK",
+      "seq": 1736,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 2,
+      "event": 6,
+      "flags": 13,
+      "kind": "OK",
+      "seq": 1737,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 480,
+      "data1": 0,
+      "event": 6,
+      "flags": 14,
+      "kind": "OK",
+      "seq": 1738,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 32,
+      "data1": 0,
+      "event": 6,
+      "flags": 15,
+      "kind": "OK",
+      "seq": 1739,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 0,
+      "event": 6,
+      "flags": 16,
+      "kind": "OK",
+      "seq": 1740,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1200,
+      "event": 6,
+      "flags": 17,
+      "kind": "OK",
+      "seq": 1741,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 1400,
+      "data1": 1,
+      "event": 6,
+      "flags": 18,
+      "kind": "OK",
+      "seq": 1742,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 500,
+      "data1": 3306,
+      "event": 6,
+      "flags": 19,
+      "kind": "OK",
+      "seq": 1743,
+      "uptime_ms": 378340
+    },
+    {
+      "attempt": 0,
+      "data0": 4,
+      "data1": 1,
+      "event": 1,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 1744,
+      "uptime_ms": 378347
+    },
+    {
+      "attempt": 0,
+      "data0": 0,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 1745,
+      "uptime_ms": 378352
+    },
+    {
+      "attempt": 0,
+      "data0": 2,
+      "data1": 1001,
+      "event": 3,
+      "flags": 2,
+      "kind": "OK",
+      "seq": 1746,
+      "uptime_ms": 378355
+    },
+    {
+      "attempt": 1,
+      "data0": 1,
+      "data1": 1,
+      "event": 2,
+      "flags": 0,
+      "kind": "OK",
+      "seq": 1747,
+      "uptime_ms": 378356
+    },
+    {
+      "attempt": 1,
+      "data0": 2,
+      "data1": 1300,
+      "event": 3,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 1748,
+      "uptime_ms": 378359
+    },
+    {
+      "attempt": 1,
+      "data0": 1,
+      "data1": 0,
+      "event": 5,
+      "flags": 3,
+      "kind": "OK",
+      "seq": 1749,
+      "uptime_ms": 378359
+    }
+  ],
+  "hello": {
+    "a_baud": 921600,
+    "a_control": true,
+    "a_expected": "dutbus",
+    "a_identity_tokens": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+    "a_profile": "weact_stm32g474ceu6_fi_dev",
+    "a_version": 3,
+    "b_baud": 921600,
+    "b_expected": "tester",
+    "b_identity_tokens": "fw=tester ver=3 ext=weact_stm32g474ceu6_target_sim_dev profile=dual_mode acq=1",
+    "b_profile": "weact_stm32g474ceu6_target_sim_dev",
+    "boot_id": "a693f3cdb3010669",
+    "firmware": "pico_v61",
+    "lease_ms": 5000,
+    "max_payload": 2048,
+    "measurement_only": false,
+    "ok": true,
+    "protocol": 1,
+    "queue_capacity": 32,
+    "session_limit": 128,
+    "timestamp_kind": "pico_line_processing_us",
+    "version": 61
+  },
+  "identity_a": {
+    "baud": 921600,
+    "clk": "HSE",
+    "dll": 1,
+    "ext": "weact_stm32g474ceu6_fi_dev",
+    "filt": 0,
+    "fw": "dutbus",
+    "hclk": 170000000,
+    "kind": "OK",
+    "profile": "connected_hrtim",
+    "rst": "SW",
+    "ver": 3
+  },
+  "identity_b": {
+    "acq": 1,
+    "baud": 921600,
+    "clk": "HSE",
+    "crash": 0,
+    "dll": 1,
+    "ext": "weact_stm32g474ceu6_target_sim_dev",
+    "fw": "tester",
+    "hclk": 170000000,
+    "kind": "OK",
+    "loader": 1,
+    "profile": "dual_mode",
+    "rst": "SW",
+    "ver": 3
+  },
+  "kind": "physical_two_axis_target_sim_campaign",
+  "observations": [
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 649580611,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 649640198,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 5,
+        "up": 4322083,
+        "vdda": 3299,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239392077617463683d302075703d3433323230383320736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3520736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_clear",
+      "params": {},
+      "pico_us": 649692711,
+      "reply": {
+        "attempt": 0,
+        "axes": 0,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 0,
+        "points": 0,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 0,
+        "trig": 0,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3020706f696e74733d3020617865733d3020747269673d3020747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 649795215,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "set_period",
+      "params": {
+        "period_counts": 8059
+      },
+      "pico_us": 649852953,
+      "reply": {
+        "f_Hz": 675022,
+        "f_mHz": 675021714,
+        "kind": "OK",
+        "per": 8059
+      },
+      "uart_hex": "4f4b207065723d3830353920665f6d487a3d36373530323137313420665f487a3d3637353032320a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 649954760,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "set_limits",
+      "params": {
+        "max_counts": 7963,
+        "min_counts": 96
+      },
+      "pico_us": 650004828,
+      "reply": {
+        "hi": 7963,
+        "kind": "OK",
+        "lo": 96
+      },
+      "uart_hex": "4f4b206c6f3d39362068693d373936330a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650107369,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_pwm_plan",
+      "params": {
+        "baseline_code": 2048,
+        "count": 1,
+        "delay_ms": 1,
+        "delta_code": 480,
+        "direction": "up",
+        "interval_ms": 0,
+        "lease_ms": 1000,
+        "width_ms": 1
+      },
+      "pico_us": 650161418,
+      "reply": {
+        "attempt": 0,
+        "axes": 0,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3020747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650266142,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "baseline_code",
+        "first": 2048,
+        "first_direction": "up",
+        "step": 48,
+        "step_direction": "up"
+      },
+      "pico_us": 650323124,
+      "reply": {
+        "attempt": 0,
+        "axes": 1,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3120747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650422206,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_axis",
+      "params": {
+        "choices": 2,
+        "field": "delta_code",
+        "first": 480,
+        "first_direction": "up",
+        "step": 32,
+        "step_direction": "up"
+      },
+      "pico_us": 650482048,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650581060,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_predicate",
+      "params": {
+        "cooldown_ms": 1,
+        "maximum_mv": 1400,
+        "minimum_mv": 1200,
+        "timeout_ms": 500
+      },
+      "pico_us": 650636722,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 0,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 0,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3020617474656d70743d3020746f74616c3d30206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650734465,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_commit",
+      "params": {},
+      "pico_us": 650789810,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 324,
+        "flash_status": 0,
+        "flash_used": 1724,
+        "kind": "OK",
+        "log_free": 128,
+        "log_used": 0,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 0,
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d30206572726f723d302072656164793d3120617474656d70743d3020746f74616c3d34206c6f675f757365643d30206c6f675f667265653d31323820666c6173685f7374617475733d3020666c6173685f757365643d3137323420666c6173685f667265653d333234206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_status",
+      "params": {},
+      "pico_us": 650838582,
+      "reply": {
+        "free": 324,
+        "kind": "OK",
+        "next_seq": 1724,
+        "status": 0,
+        "used": 1724
+      },
+      "uart_hex": "4f4b207374617475733d3020757365643d3137323420667265653d333234206e6578745f7365713d313732340a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 650891094,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 5,
+        "up": 4323334,
+        "vdda": 3298,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239382077617463683d302075703d3433323333333420736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3520736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_config",
+      "params": {
+        "baseline_mv": 1000,
+        "high_max_ticks": 162,
+        "high_min_ticks": 150,
+        "match_periods": 16,
+        "period_max_ticks": 256,
+        "period_min_ticks": 248,
+        "release_periods": 8,
+        "response_mv": 1300,
+        "success_attempt": 2
+      },
+      "pico_us": 650941447,
+      "reply": {
+        "active": 0,
+        "attempts": 2,
+        "configured": 1,
+        "dac_s_mv": "-1",
+        "kind": "OK",
+        "lease_left_ms": 0,
+        "loss": 0,
+        "matched": 1,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 2717,
+        "result": 0
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3020726573756c743d3020617474656d7074733d3220706572696f64733d32373137206d6174636865643d31206c6f73733d30206461635f735f6d763d2d31206c656173655f6c6566745f6d733d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 651041696,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 651094071,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 0,
+        "up": 4323537,
+        "vdda": 3298,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239382077617463683d302075703d3433323335333720736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3020736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_run",
+      "params": {
+        "lease_ms": 5000
+      },
+      "pico_us": 651144587,
+      "reply": {
+        "active": 1,
+        "attempts": 0,
+        "configured": 1,
+        "dac_s_mv": 1000,
+        "kind": "OK",
+        "lease_left_ms": 4998,
+        "loss": 0,
+        "matched": 0,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 0,
+        "result": 1
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3120726573756c743d3120617474656d7074733d3020706572696f64733d30206d6174636865643d30206c6f73733d30206461635f735f6d763d31303030206c656173655f6c6566745f6d733d343939380a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 651245550,
+      "reply": {
+        "armed": 0,
+        "cause": 0,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d30207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_run_unwired",
+      "params": {
+        "ack_reduced_protection": 1
+      },
+      "pico_us": 651315267,
+      "reply": {
+        "attempt": 0,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 0,
+        "flash_free": 303,
+        "flash_status": 0,
+        "flash_used": 1745,
+        "kind": "OK",
+        "log_free": 127,
+        "log_used": 1,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 1,
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d31206572726f723d302072656164793d3120617474656d70743d3020746f74616c3d34206c6f675f757365643d31206c6f675f667265653d31323720666c6173685f7374617475733d3020666c6173685f757365643d3137343520666c6173685f667265653d333033206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d302070776d5f6572726f723d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_status",
+      "params": {},
+      "pico_us": 651365853,
+      "reply": {
+        "attempt": 1,
+        "axes": 2,
+        "dac_on": 0,
+        "error": 0,
+        "events": 2,
+        "flash_free": 298,
+        "flash_status": 0,
+        "flash_used": 1750,
+        "kind": "OK",
+        "log_free": 122,
+        "log_used": 6,
+        "mode": 1,
+        "points": 1,
+        "pwm_error": 0,
+        "ready": 1,
+        "rule_nodes": 0,
+        "rule_samples": 0,
+        "rule_stage": 0,
+        "rule_stages": 0,
+        "state": 3,
+        "total": 4,
+        "trig": 6,
+        "trig_attempt": 0,
+        "trig_cooldown": 0,
+        "trig_hi": 0,
+        "trig_loss": 0,
+        "trig_mv": 0,
+        "trig_n": 0,
+        "trig_per": 0,
+        "trig_period_steps": 0,
+        "trig_steps": 0,
+        "trig_wait": 0
+      },
+      "uart_hex": "4f4b2073746174653d33206572726f723d302072656164793d3120617474656d70743d3120746f74616c3d34206c6f675f757365643d36206c6f675f667265653d31323220666c6173685f7374617475733d3020666c6173685f757365643d3137353020666c6173685f667265653d323938206461635f6f6e3d30206d6f64653d3120706f696e74733d3120617865733d3220747269673d3620747269675f776169743d3020747269675f617474656d70743d3020747269675f636f6f6c646f776e3d3020747269675f6d763d3020747269675f68693d3020747269675f7065723d3020747269675f6e3d3020747269675f73746570733d302072756c655f6e6f6465733d302072756c655f7374616765733d302072756c655f73746167653d302072756c655f73616d706c65733d3020747269675f706572696f645f73746570733d3020747269675f6c6f73733d30206576656e74733d322070776d5f6572726f723d300a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_status",
+      "params": {},
+      "pico_us": 651414386,
+      "reply": {
+        "active": 1,
+        "attempts": 2,
+        "configured": 1,
+        "dac_s_mv": 1300,
+        "kind": "OK",
+        "lease_left_ms": 4728,
+        "loss": 0,
+        "matched": 1,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 2570,
+        "result": 2
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3120726573756c743d3220617474656d7074733d3220706572696f64733d32353730206d6174636865643d31206c6f73733d30206461635f735f6d763d31333030206c656173655f6c6566745f6d733d343732380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 0
+      },
+      "pico_us": 651569384,
+      "reply": {
+        "attempt": 0,
+        "data0": 4,
+        "data1": 1,
+        "event": 1,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 0,
+        "uptime_ms": 378347
+      },
+      "uart_hex": "4f4b206576656e743d3120666c6167733d30207365713d3020617474656d70743d3020757074696d655f6d733d3337383334372064617461303d342064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 1
+      },
+      "pico_us": 651620958,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 1,
+        "uptime_ms": 378352
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d3120617474656d70743d3020757074696d655f6d733d3337383335322064617461303d302064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 2
+      },
+      "pico_us": 651671298,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 1001,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 2,
+        "uptime_ms": 378355
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d3220617474656d70743d3020757074696d655f6d733d3337383335352064617461303d322064617461313d313030310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 3
+      },
+      "pico_us": 651722179,
+      "reply": {
+        "attempt": 1,
+        "data0": 1,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 3,
+        "uptime_ms": 378356
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d3320617474656d70743d3120757074696d655f6d733d3337383335362064617461303d312064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 4
+      },
+      "pico_us": 651781543,
+      "reply": {
+        "attempt": 1,
+        "data0": 2,
+        "data1": 1300,
+        "event": 3,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 4,
+        "uptime_ms": 378359
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d33207365713d3420617474656d70743d3120757074696d655f6d733d3337383335392064617461303d322064617461313d313330300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_campaign_log",
+      "params": {
+        "index": 5
+      },
+      "pico_us": 651836364,
+      "reply": {
+        "attempt": 1,
+        "data0": 1,
+        "data1": 0,
+        "event": 5,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 5,
+        "uptime_ms": 378359
+      },
+      "uart_hex": "4f4b206576656e743d3520666c6167733d33207365713d3520617474656d70743d3120757074696d655f6d733d3337383335392064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_status",
+      "params": {},
+      "pico_us": 651887910,
+      "reply": {
+        "free": 298,
+        "kind": "OK",
+        "next_seq": 1750,
+        "status": 0,
+        "used": 1750
+      },
+      "uart_hex": "4f4b207374617475733d3020757365643d3137353020667265653d323938206e6578745f7365713d313735300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1724
+      },
+      "pico_us": 652041536,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 20261212,
+        "event": 6,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 1724,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d30207365713d3137323420617474656d70743d3020757074696d655f6d733d3337383334302064617461303d312064617461313d32303236313231320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1725
+      },
+      "pico_us": 652096349,
+      "reply": {
+        "attempt": 0,
+        "data0": 4,
+        "data1": 1,
+        "event": 6,
+        "flags": 1,
+        "kind": "OK",
+        "seq": 1725,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d31207365713d3137323520617474656d70743d3020757074696d655f6d733d3337383334302064617461303d342064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1726
+      },
+      "pico_us": 652147473,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 1,
+        "event": 6,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 1726,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d32207365713d3137323620617474656d70743d3020757074696d655f6d733d3337383334302064617461303d312064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1727
+      },
+      "pico_us": 652200461,
+      "reply": {
+        "attempt": 0,
+        "data0": 6,
+        "data1": 2048,
+        "event": 6,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 1727,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d33207365713d3137323720617474656d70743d3020757074696d655f6d733d3337383334302064617461303d362064617461313d323034380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1728
+      },
+      "pico_us": 652252635,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1000000,
+        "event": 6,
+        "flags": 4,
+        "kind": "OK",
+        "seq": 1728,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d34207365713d3137323820617474656d70743d3020757074696d655f6d733d3337383334302064617461303d302064617461313d313030303030300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1729
+      },
+      "pico_us": 652305892,
+      "reply": {
+        "attempt": 0,
+        "data0": 1000000,
+        "data1": 0,
+        "event": 6,
+        "flags": 5,
+        "kind": "OK",
+        "seq": 1729,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d35207365713d3137323920617474656d70743d3020757074696d655f6d733d3337383334302064617461303d313030303030302064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1730
+      },
+      "pico_us": 652366021,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 1000000000,
+        "event": 6,
+        "flags": 6,
+        "kind": "OK",
+        "seq": 1730,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d36207365713d3137333020617474656d70743d3020757074696d655f6d733d3337383334302064617461303d312064617461313d313030303030303030300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1731
+      },
+      "pico_us": 652416481,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 0,
+        "event": 6,
+        "flags": 7,
+        "kind": "OK",
+        "seq": 1731,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d37207365713d3137333120617474656d70743d3020757074696d655f6d733d3337383334302064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1732
+      },
+      "pico_us": 652567280,
+      "reply": {
+        "attempt": 0,
+        "data0": 480,
+        "data1": 2,
+        "event": 6,
+        "flags": 8,
+        "kind": "OK",
+        "seq": 1732,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d38207365713d3137333220617474656d70743d3020757074696d655f6d733d3337383334302064617461303d3438302064617461313d320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1733
+      },
+      "pico_us": 652619090,
+      "reply": {
+        "attempt": 0,
+        "data0": 1,
+        "data1": 0,
+        "event": 6,
+        "flags": 9,
+        "kind": "OK",
+        "seq": 1733,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d39207365713d3137333320617474656d70743d3020757074696d655f6d733d3337383334302064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1734
+      },
+      "pico_us": 652669496,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 2048,
+        "event": 6,
+        "flags": 10,
+        "kind": "OK",
+        "seq": 1734,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3130207365713d3137333420617474656d70743d3020757074696d655f6d733d3337383334302064617461303d322064617461313d323034380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1735
+      },
+      "pico_us": 652722445,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 48,
+        "event": 6,
+        "flags": 11,
+        "kind": "OK",
+        "seq": 1735,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3131207365713d3137333520617474656d70743d3020757074696d655f6d733d3337383334302064617461303d302064617461313d34380a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1736
+      },
+      "pico_us": 652773289,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 9,
+        "event": 6,
+        "flags": 12,
+        "kind": "OK",
+        "seq": 1736,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3132207365713d3137333620617474656d70743d3020757074696d655f6d733d3337383334302064617461303d302064617461313d390a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1737
+      },
+      "pico_us": 652825143,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 2,
+        "event": 6,
+        "flags": 13,
+        "kind": "OK",
+        "seq": 1737,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3133207365713d3137333720617474656d70743d3020757074696d655f6d733d3337383334302064617461303d302064617461313d320a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1738
+      },
+      "pico_us": 652876323,
+      "reply": {
+        "attempt": 0,
+        "data0": 480,
+        "data1": 0,
+        "event": 6,
+        "flags": 14,
+        "kind": "OK",
+        "seq": 1738,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3134207365713d3137333820617474656d70743d3020757074696d655f6d733d3337383334302064617461303d3438302064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1739
+      },
+      "pico_us": 652933382,
+      "reply": {
+        "attempt": 0,
+        "data0": 32,
+        "data1": 0,
+        "event": 6,
+        "flags": 15,
+        "kind": "OK",
+        "seq": 1739,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3135207365713d3137333920617474656d70743d3020757074696d655f6d733d3337383334302064617461303d33322064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1740
+      },
+      "pico_us": 653091806,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 0,
+        "event": 6,
+        "flags": 16,
+        "kind": "OK",
+        "seq": 1740,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3136207365713d3137343020617474656d70743d3020757074696d655f6d733d3337383334302064617461303d322064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1741
+      },
+      "pico_us": 653142357,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1200,
+        "event": 6,
+        "flags": 17,
+        "kind": "OK",
+        "seq": 1741,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3137207365713d3137343120617474656d70743d3020757074696d655f6d733d3337383334302064617461303d302064617461313d313230300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1742
+      },
+      "pico_us": 653200350,
+      "reply": {
+        "attempt": 0,
+        "data0": 1400,
+        "data1": 1,
+        "event": 6,
+        "flags": 18,
+        "kind": "OK",
+        "seq": 1742,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3138207365713d3137343220617474656d70743d3020757074696d655f6d733d3337383334302064617461303d313430302064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1743
+      },
+      "pico_us": 653251451,
+      "reply": {
+        "attempt": 0,
+        "data0": 500,
+        "data1": 3306,
+        "event": 6,
+        "flags": 19,
+        "kind": "OK",
+        "seq": 1743,
+        "uptime_ms": 378340
+      },
+      "uart_hex": "4f4b206576656e743d3620666c6167733d3139207365713d3137343320617474656d70743d3020757074696d655f6d733d3337383334302064617461303d3530302064617461313d333330360a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1744
+      },
+      "pico_us": 653302382,
+      "reply": {
+        "attempt": 0,
+        "data0": 4,
+        "data1": 1,
+        "event": 1,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 1744,
+        "uptime_ms": 378347
+      },
+      "uart_hex": "4f4b206576656e743d3120666c6167733d30207365713d3137343420617474656d70743d3020757074696d655f6d733d3337383334372064617461303d342064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1745
+      },
+      "pico_us": 653353086,
+      "reply": {
+        "attempt": 0,
+        "data0": 0,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 1745,
+        "uptime_ms": 378352
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d3137343520617474656d70743d3020757074696d655f6d733d3337383335322064617461303d302064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1746
+      },
+      "pico_us": 653404183,
+      "reply": {
+        "attempt": 0,
+        "data0": 2,
+        "data1": 1001,
+        "event": 3,
+        "flags": 2,
+        "kind": "OK",
+        "seq": 1746,
+        "uptime_ms": 378355
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d32207365713d3137343620617474656d70743d3020757074696d655f6d733d3337383335352064617461303d322064617461313d313030310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1747
+      },
+      "pico_us": 653455689,
+      "reply": {
+        "attempt": 1,
+        "data0": 1,
+        "data1": 1,
+        "event": 2,
+        "flags": 0,
+        "kind": "OK",
+        "seq": 1747,
+        "uptime_ms": 378356
+      },
+      "uart_hex": "4f4b206576656e743d3220666c6167733d30207365713d3137343720617474656d70743d3120757074696d655f6d733d3337383335362064617461303d312064617461313d310a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1748
+      },
+      "pico_us": 653610163,
+      "reply": {
+        "attempt": 1,
+        "data0": 2,
+        "data1": 1300,
+        "event": 3,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 1748,
+        "uptime_ms": 378359
+      },
+      "uart_hex": "4f4b206576656e743d3320666c6167733d33207365713d3137343820617474656d70743d3120757074696d655f6d733d3337383335392064617461303d322064617461313d313330300a"
+    },
+    {
+      "device": "A",
+      "operation": "a_flash_log",
+      "params": {
+        "index": 1749
+      },
+      "pico_us": 653666763,
+      "reply": {
+        "attempt": 1,
+        "data0": 1,
+        "data1": 0,
+        "event": 5,
+        "flags": 3,
+        "kind": "OK",
+        "seq": 1749,
+        "uptime_ms": 378359
+      },
+      "uart_hex": "4f4b206576656e743d3520666c6167733d33207365713d3137343920617474656d70743d3120757074696d655f6d733d3337383335392064617461303d312064617461313d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 653769017,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    },
+    {
+      "device": "B",
+      "operation": "target_sim_stop",
+      "params": {},
+      "pico_us": 653823918,
+      "reply": {
+        "active": 0,
+        "attempts": 2,
+        "configured": 1,
+        "dac_s_mv": "-1",
+        "kind": "OK",
+        "lease_left_ms": 0,
+        "loss": 0,
+        "matched": 1,
+        "mode": "line_to_sense_target_emulator",
+        "periods": 2570,
+        "result": 5
+      },
+      "uart_hex": "4f4b206d6f64653d6c696e655f746f5f73656e73655f7461726765745f656d756c61746f7220636f6e666967757265643d31206163746976653d3020726573756c743d3520617474656d7074733d3220706572696f64733d32353730206d6174636865643d31206c6f73733d30206461635f735f6d763d2d31206c656173655f6c6566745f6d733d300a"
+    },
+    {
+      "device": "A",
+      "operation": "stop",
+      "params": {},
+      "pico_us": 653874469,
+      "reply": {
+        "armed": 0,
+        "kind": "OK",
+        "out": 0,
+        "pa9": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d30207061393d3120756e77697265643d300a"
+    },
+    {
+      "device": "B",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 653927311,
+      "reply": {
+        "acq_busy": 0,
+        "acq_capture": 0,
+        "acq_state": "idle",
+        "cmp": 2418,
+        "dacg": "-1",
+        "dacs": "-1",
+        "drive": 0,
+        "kind": "OK",
+        "level": "P",
+        "mod": 0,
+        "out": "Z",
+        "passive": 1,
+        "per": 8059,
+        "smod": 0,
+        "source_lease_active": 0,
+        "source_lease_enforced": 1,
+        "source_lease_left_ms": 0,
+        "target_sim": 0,
+        "target_sim_result": 5,
+        "up": 4326370,
+        "vdda": 3299,
+        "watch": 0
+      },
+      "uart_hex": "4f4b206f75743d5a206c6576656c3d50207065723d3830353920636d703d32343138206d6f643d3020646163733d2d3120646163673d2d3120766464613d333239392077617463683d302075703d3433323633373020736d6f643d30207461726765745f73696d3d30207461726765745f73696d5f726573756c743d3520736f757263655f6c656173655f656e666f726365643d3120736f757263655f6c656173655f6163746976653d3020736f757263655f6c656173655f6c6566745f6d733d302064726976653d3020706173736976653d31206163715f627573793d30206163715f73746174653d69646c65206163715f636170747572653d300a"
+    },
+    {
+      "device": "A",
+      "operation": "query",
+      "params": {
+        "query": "status"
+      },
+      "pico_us": 654028414,
+      "reply": {
+        "armed": 0,
+        "cause": 1,
+        "dac_on": 0,
+        "flt": 0,
+        "hb": 1,
+        "kind": "OK",
+        "out": 0,
+        "pa10": 1,
+        "pa9": 1,
+        "prot_state": 1,
+        "unwired": 0
+      },
+      "uart_hex": "4f4b2061726d65643d30206f75743d3020666c743d302063617573653d31207061393d3120706131303d312070726f745f73746174653d3120756e77697265643d30206461635f6f6e3d302068623d310a"
+    }
+  ],
+  "passed": true,
+  "pico_port": {
+    "description": "DemoTest V6.1 connected HRTIM A",
+    "device": "/dev/cu.usbmodem12401",
+    "pid": 10,
+    "serial_number": "B182FB16D12053F4",
+    "vid": 11914
+  },
+  "simulation_only_response": true,
+  "started_at_rome": "2026-12-12T04:14:57.080693+01:00",
+  "target_final": {
+    "active": 1,
+    "attempts": 2,
+    "configured": 1,
+    "dac_s_mv": 1300,
+    "kind": "OK",
+    "lease_left_ms": 4728,
+    "loss": 0,
+    "matched": 1,
+    "mode": "line_to_sense_target_emulator",
+    "periods": 2570,
+    "result": 2
+  }
+}

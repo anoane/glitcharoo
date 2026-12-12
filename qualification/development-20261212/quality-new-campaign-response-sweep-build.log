@@ -1,0 +1,1 @@
+cc -std=c89 -pedantic-errors -O1 -g -Wall -Wextra -Werror -Wconversion -Wsign-conversion -fsanitize=address,undefined -I. fi_campaign.c fi_sweep.c fi_plan.c tests/test_fi_campaign.c -o build/test_fi_campaign

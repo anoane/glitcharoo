@@ -1,0 +1,25 @@
+{
+  "archive": "/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/results/v78-board-a-journal-qualified-final.bin",
+  "attempts": [
+    {
+      "delta_counts": 400,
+      "direction": "up",
+      "first_slot": 824,
+      "observed_shift_ps": 73580,
+      "terminal_slot": 828
+    },
+    {
+      "delta_counts": -400,
+      "direction": "down",
+      "first_slot": 829,
+      "observed_shift_ps": -73884,
+      "terminal_slot": 833
+    }
+  ],
+  "capacity": 2048,
+  "free": 1214,
+  "passed": true,
+  "prior_records_preserved": 824,
+  "sha256": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+  "used": 834
+}

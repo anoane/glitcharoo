@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="0" column="0"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="20" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="25" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="29" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="33" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="47" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="69" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="92" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="99" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="104" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="127" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="138" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="144" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="146" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_pmbus_runtime.c">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="187" column="9"/>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;fi_pmbr_begin&apos; is never used." verbose="The function &apos;fi_pmbr_begin&apos; is never used." cwe="561" hash="2073261465460282538">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="75" column="21"/>
+            <symbol>fi_pmbr_begin</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;fi_pmbr_poll&apos; is never used." verbose="The function &apos;fi_pmbr_poll&apos; is never used." cwe="561" hash="8010487293271310356">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="132" column="21"/>
+            <symbol>fi_pmbr_poll</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;fi_pmbr_request_cancel&apos; is never used." verbose="The function &apos;fi_pmbr_request_cancel&apos; is never used." cwe="561" hash="6090719375457828201">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="192" column="6"/>
+            <symbol>fi_pmbr_request_cancel</symbol>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_pmbus_actuator.h" line="11" column="0"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="75" column="21"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="132" column="21"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_pmbus_runtime.c" line="192" column="6"/>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 270/389 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 270/389 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>

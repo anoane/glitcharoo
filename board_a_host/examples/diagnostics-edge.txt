@@ -1,0 +1,6 @@
+OK EDGE tick_hz=1000000 complete=1 count=4
+EDGE 0 1000
+EDGE 1 2000
+EDGE 2 3000
+EDGE 3 4000
+END

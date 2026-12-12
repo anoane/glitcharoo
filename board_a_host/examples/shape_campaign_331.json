@@ -1,0 +1,48 @@
+{
+  "carrier": {
+    "period_counts": 8059,
+    "min_counts": 96,
+    "max_counts": 7963
+  },
+  "shape": {
+    "kind": "rectangle",
+    "baseline_code": 2048,
+    "delta_code": -331,
+    "delay_us": 351,
+    "offset_us": -60,
+    "width_us": 198,
+    "gap_us": 150,
+    "pulse_count": 3,
+    "interval_us": 0,
+    "burst_count": 1,
+    "lease_ms": 100,
+    "max_lateness_us": 10,
+    "steps": 0,
+    "anchor_count": 0,
+    "anchors": []
+  },
+  "axes": [
+    {"field": "width_us", "first": 198, "step": 6, "choices": 2},
+    {"field": "delta_code", "first": -331, "step": 31, "choices": 2}
+  ],
+  "rule": {
+    "timeout_ms": 900,
+    "nodes": [
+      {"kind": "pwm_range", "lo": 70, "hi": 95, "aux_lo": 240, "aux_hi": 260, "age_ms": 0},
+      {"kind": "sense_range", "lo": 900, "hi": 1100, "aux_lo": 0, "aux_hi": 0, "age_ms": 1},
+      {"kind": "and", "lo": 0, "hi": 0, "aux_lo": 0, "aux_hi": 0, "age_ms": 0}
+    ],
+    "stages": [{"first": 0, "count": 3, "min_ms": 0, "max_ms": 800}]
+  },
+  "response": {
+    "window_start_ms": 0,
+    "window_end_ms": 50,
+    "timeout_ms": 100,
+    "cooldown_ms": 1,
+    "active_watchdog_ms": 500,
+    "nodes": [
+      {"kind": "sense_range", "lower": 1200, "upper": 1400,
+       "run_length": 0, "maximum_gap_ms": 0}
+    ]
+  }
+}

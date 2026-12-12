@@ -1,0 +1,3 @@
+[tool.ruff]
+target-version = "py39"
+extend-exclude = ["other-dev-boards/pico2/build-*"]

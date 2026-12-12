@@ -1,0 +1,22 @@
+breadboard,lead,colour,comes from,plug into hole,pin in that column
+pico,SDA,grey,board A hole I9,J1,GP0
+pico,SCL,brown,board A hole I6,J2,GP1
+pico,G-BUS,black,"board A, top − rail, row 7",J3,GND
+pico,S1,orange,"second WeAct breadboard, hole J17",J6,GP4
+pico,S2,yellow,"second WeAct breadboard, hole J16",J7,GP5
+pico,S3,black,"second WeAct breadboard, hole J24",J8,GND
+second weact,G-OUT,black,board A hole G35,J1,G
+second weact,G-PWM,black,"board A, bottom − rail, row 56",J2,G
+second weact,PWM-IN,violet,board A hole A56,J10,A8
+second weact,S2,yellow,"Pico breadboard, hole J7",J16,C10
+second weact,S1,orange,"Pico breadboard, hole J6",J17,C11
+second weact,S3,black,"Pico breadboard, hole J8",J24,G
+second weact,G-LINE,black,"board A, top − rail, row 47",A1,G
+second weact,G-SENSE,black,"board A, bottom − rail, row 36",A2,G
+second weact,LINE,blue,board A hole G47,A12,A7
+second weact,SENSE,green,board A hole A36,A15,A4
+second weact,OUT,orange,board A hole G32,A18,A1
+second weact,LINK,white,loose jumper,B14 and I10,A5 and A8
+"st-link, while loading",female-to-female jumper,any,ST-LINK pin GND,debug pin GND of the WeAct being loaded,GND
+"st-link, while loading",female-to-female jumper,any,ST-LINK pin SWDIO,debug pin DIO of the WeAct being loaded,DIO
+"st-link, while loading",female-to-female jumper,any,ST-LINK pin SWCLK,debug pin CLK of the WeAct being loaded,CLK

@@ -1,0 +1,17 @@
+{
+  "lease_ms": 3000,
+  "duration_ms": 1000,
+  "actions": [
+    {"op": "gpu_period", "period_counts": 8059},
+    {"op": "gpu_duty", "compare_counts": 4030},
+    {"op": "gpu_out", "mode": "on"},
+    {
+      "op": "gpu_mod",
+      "shape": "step",
+      "low_counts": 2418,
+      "high_counts": 5641,
+      "period_ms": 200,
+      "cycles": 2
+    }
+  ]
+}

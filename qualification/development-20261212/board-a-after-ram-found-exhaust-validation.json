@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-ram-unwired-source-candidate.bin",
+  "application_bytes": 73284,
+  "application_sha256": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-ram-unwired-postinstall-first.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-ram-found-exhaust-full-flash.bin",
+  "readback_sha256": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5"
+}

@@ -1,0 +1,31 @@
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g test_adc_timeout.c -o build/test_adc_timeout
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g -Wno-int-to-pointer-cast -fsanitize=address,undefined test_uart_receive.c -o build/test_uart_receive
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -O1 -g -DUART_ON_BUS -Wno-int-to-pointer-cast \
+		-fsanitize=address,undefined test_uart_receive.c -o build/test_uart_receive_bus
+clang-format --dry-run --Werror ../uart.c test_uart_receive.c
+clang-tidy ../uart.c --checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner,-misc-use-internal-linkage' \
+		--warnings-as-errors='*' -- -target armv7em-none-eabi -mcpu=cortex-m4 \
+		-mthumb -std=c89 -Dinline=__inline__ -DSTM32G474xx -I.. \
+		-isystem ../../vendor/cmsis_device_g4/Include \
+		-isystem ../../vendor/cmsis_core/CMSIS/Core/Include
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --std=c89 \
+		--error-exitcode=1 --suppress=missingIncludeSystem --suppress=variableScope \
+		../uart.c test_uart_receive.c
+Checking ../uart.c ...
+Checking ../uart.c: FAST_CCM=FAST_CCM...
+Checking ../uart.c: FAST_SRAM=FAST_SRAM...
+Checking ../uart.c: UART_ON_BUS=UART_ON_BUS...
+1/2 files checked 54% done
+Checking test_uart_receive.c ...
+Checking test_uart_receive.c: FAST_CCM=FAST_CCM...
+Checking test_uart_receive.c: FAST_SRAM=FAST_SRAM...
+Checking test_uart_receive.c: UART_ON_BUS=UART_ON_BUS...
+2/2 files checked 100% done
+./build/test_adc_timeout
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive
+USART3 complete-line admission tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_uart_receive_bus
+USART3 complete-line admission tests passed

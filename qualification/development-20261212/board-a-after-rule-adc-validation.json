@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-rule-adc-reviewed.bin",
+  "application_bytes": 60600,
+  "application_sha256": "dc560b96b404ae425d689d86942bb2f180848c7001739251e6c90ba24097e147",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 633,
+    "last_sequence": 1414,
+    "used": 1415
+  },
+  "previous": "qualification/development-20261212/board-a-before-step-readback-full-flash.bin",
+  "previous_journal_used": 1415,
+  "readback": "qualification/development-20261212/board-a-after-rule-adc-full-flash.bin",
+  "readback_sha256": "edf7296629f5cbb941c931dd04502a81c7dd262b1a54ed7135de60468be2c813"
+}

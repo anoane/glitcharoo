@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-response-guard-tim3-candidate.bin",
+  "application_bytes": 82040,
+  "application_sha256": "b78fca1fcb8871c095f7355520488b48b88191acb1c5eaf49ac7ce3512c25218",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-after-response-guard-install-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-response-guard-regression-full-flash.bin",
+  "readback_sha256": "c56459150754760f7aab0a92d083543680e60e449efb97e84c6fd829cbb312e1"
+}

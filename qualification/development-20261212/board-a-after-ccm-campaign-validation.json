@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-tim3-urs-ccm-uart-safe-candidate.bin",
+  "application_bytes": 81652,
+  "application_sha256": "e220b7866693f410ddd21951734fc764324317017474a63e57f1a425b75ae996",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-after-b-uart-crlf-regression-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-ccm-campaign-full-flash.bin",
+  "readback_sha256": "7e4e45f923bb402d6bc11fef251552cfa96f8848f04b8441bd02cc7631e5d41a"
+}

@@ -1,0 +1,37 @@
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+hla_swd
+Info : The selected transport took over low-level target control. The results might differ compared to plain JTAG/SWD
+adapter speed: 1000 kHz
+
+none separate
+
+Info : clock speed 1000 kHz
+Info : STLINK V2J37S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.303434
+Info : [stm32g4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32g4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : gdb port disabled
+[stm32g4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x080003de msp: 0x20003db0
+P1_HALTED
+0x20036469
+verified 1000 bytes in 0.041526s (23.517 KiB/s)
+
+P1_MATCHED
+Info : device idcode = 0x20036469 (STM32G47/G48xx - Rev 'unknown' : 0x2003)
+Info : RDP level 0 (0xAA)
+Info : flash size = 512 KiB
+Info : flash mode : dual-bank
+Warn : Adding extra erase range, 0x080003e8 .. 0x080007ff
+auto erase enabled
+wrote 1000 bytes from file passive/evidence/internal-temperature.bin in 0.096400s (10.130 KiB/s)
+
+verified 1000 bytes in 0.046660s (20.929 KiB/s)
+
+P1_REPLACED
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+shutdown command invoked

@@ -1,0 +1,5 @@
+fault/fi_us_schedule.c:10:16:fi_us_schedule_prepare	344	static
+fault/fi_us_schedule.c:83:5:fi_us_schedule_begin	0	static
+fault/fi_us_schedule.c:91:5:fi_us_schedule_due_ns	0	static
+fault/fi_us_schedule.c:99:26:fi_us_schedule_poll	16	static
+fault/fi_us_schedule.c:146:6:fi_us_schedule_cancel	0	static

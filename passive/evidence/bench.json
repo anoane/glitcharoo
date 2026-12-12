@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "mailbox_sha256": "7586a41179d5feb026931f685cfb735a4155119b12de32fd84250581d1d399f0",
+      "paired_reads_identical": true,
+      "phase": "before",
+      "readback": {
+        "application_bytes_compared": 52872,
+        "first_page_padding_erased": true,
+        "journal_matches": true,
+        "journal_sha256": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+        "readback_sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+        "retained_tail_matches": true,
+        "retained_tail_sha256": "17d975a5088160826b821d144738db521f90bc736109a441fc9e5d55cb5ae469",
+        "time_utc": "2026-12-12T00:45:39.455757+00:00"
+      },
+      "recording_id": 1,
+      "recording_sha256": "df35a1e14edfd90b26ece5f83a77bd8fa6784f9110734d7eddedf8d931a942f5",
+      "samples": 16
+    },
+    {
+      "mailbox_sha256": "a11770d0d07c3e09fabc6a259347f8b2debc365ab9dfa084ccb98eace5f98db5",
+      "paired_reads_identical": true,
+      "phase": "after",
+      "readback": {
+        "application_bytes_compared": 52872,
+        "first_page_padding_erased": true,
+        "journal_matches": true,
+        "journal_sha256": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+        "readback_sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+        "retained_tail_matches": true,
+        "retained_tail_sha256": "17d975a5088160826b821d144738db521f90bc736109a441fc9e5d55cb5ae469",
+        "time_utc": "2026-12-12T00:45:52.724199+00:00"
+      },
+      "recording_id": 2,
+      "recording_sha256": "28ba1e9a178ea99e447e1dbe43810aed50a60cc7d6864ef18bf540a7d258b66d",
+      "samples": 16
+    }
+  ],
+  "artifact_hashes": {
+    "board-a-20261212/after-1.ram": "a11770d0d07c3e09fabc6a259347f8b2debc365ab9dfa084ccb98eace5f98db5",
+    "board-a-20261212/after-2.ram": "a11770d0d07c3e09fabc6a259347f8b2debc365ab9dfa084ccb98eace5f98db5",
+    "board-a-20261212/after.pad": "28ba1e9a178ea99e447e1dbe43810aed50a60cc7d6864ef18bf540a7d258b66d",
+    "board-a-20261212/before-1.ram": "7586a41179d5feb026931f685cfb735a4155119b12de32fd84250581d1d399f0",
+    "board-a-20261212/before-2.ram": "7586a41179d5feb026931f685cfb735a4155119b12de32fd84250581d1d399f0",
+    "board-a-20261212/before.pad": "df35a1e14edfd90b26ece5f83a77bd8fa6784f9110734d7eddedf8d931a942f5",
+    "board-a-20261212/post-install.json": "5a8649c740a1a8c2adec8bc02faff850123e1c60ceffd6ab2449a0354e46236c",
+    "board-a-20261212/post-restart.json": "9f7085cc43addf1f873d1eb2e4756bcf1f87a7420a8514a277cf9bb3947893f1",
+    "board-a-20261212/recovery.log": "0c5879b75993dcf0fea6d027a90dddf5e8306e85fb4fa58efaaa08a456a724af",
+    "board-a-20261212/restart.log": "ff68e770866d1138c9ded73dc9b3f84579c6a1a72a66c77bcbc80623e63d0a41"
+  },
+  "calibrated_accuracy_assessed": false,
+  "chip_id": "0x469",
+  "image_bytes": 1000,
+  "independent_post_restart_verification": true,
+  "independent_reviewer_approval": false,
+  "initial_trial": {
+    "chip_id": "0x469",
+    "image_bytes": 1000,
+    "image_sha256": "e084c4cef0ee8660f66edb5c876e1ea94f57f6869827be0cc478b7e6cc26c32c",
+    "independent_post_restart_verification": false,
+    "journal_before": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+    "measurement_accepted": false,
+    "post_trial_probe_result": "ST-LINK visible, chip ID unavailable, software reset unsuccessful",
+    "prior_code_sha256": "79b1adaf996323972bace94b32a9b832e8508b4b62263682e997b272ae6fad31",
+    "probe": "ST-LINK V2 V2J37S7",
+    "programmer_log": "program.log",
+    "recovery_process_active": false,
+    "replacement_image_sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+    "replacement_programming_started": false,
+    "reset_wire_connected": false,
+    "result": "SWD unavailable after restart",
+    "started": "2026-12-12T00:29:24.040640+00:00",
+    "subsequent_probe": {
+      "chip_id_available": false,
+      "identity_confirmed": false,
+      "probe_version": "V2J37S7",
+      "reset_wire_connected": false,
+      "usb_location": "0x00130000",
+      "usb_serial": "000000000000000000000001"
+    },
+    "usb_serial": "000000000001",
+    "write_verified_by_programmer": true
+  },
+  "journal_before": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+  "observed_device_id": "0x20036469",
+  "physical_acquisition_passed": true,
+  "pre_flash_verified_sha256": "e084c4cef0ee8660f66edb5c876e1ea94f57f6869827be0cc478b7e6cc26c32c",
+  "prior_code_sha256": "79b1adaf996323972bace94b32a9b832e8508b4b62263682e997b272ae6fad31",
+  "probe": "ST-LINK V2 V2J37S7",
+  "recovery_process_active": false,
+  "recovery_usb_serial": "000000000000000000000001",
+  "replacement_image_sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+  "reset_wire_connected": false,
+  "result": "Corrected Board A internal sensor diagnostic installed, verified and read back after software restart"
+}

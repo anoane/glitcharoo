@@ -1,0 +1,5 @@
+instrument_id,channel,index,time_s,voltage_v,voltage_uncertainty_v,classification
+simulated-standalone-a-adc,ADC_PA0,0,0.1,0.0,0.02,calculated
+simulated-standalone-a-adc,ADC_PA0,1,0.101,1.1,0.02,calculated
+simulated-standalone-a-adc,ADC_PA0,2,0.102,2.2,0.02,calculated
+simulated-standalone-a-adc,ADC_PA0,3,0.103,3.3,0.02,calculated

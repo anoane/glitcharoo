@@ -1,0 +1,242 @@
+Using PICO_SDK_PATH from environment ('/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk')
+PICO_SDK_PATH is /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/boards/include/boards/pico2.h
+Auto-converting non-specific PICO_PLATFORM='rp2350' to 'rp2350-arm-s'
+Defaulting platform (PICO_PLATFORM) to 'rp2350-arm-s' based on PICO_BOARD setting.
+Detected GCC so defaulting PICO_COMPILER to `pico_arm_cortex_m33_gcc`
+Configuring toolchain based on PICO_COMPILER 'pico_arm_cortex_m33_gcc'
+Defaulting PICO_GCC_TRIPLE to 'arm-none-eabi'
+-- The C compiler identification is GNU 14.3.1
+-- The CXX compiler identification is GNU 14.3.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Build type is Release
+CMake Warning at /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/tools/Findpicotool.cmake:30 (message):
+  No installed picotool with version 2.3.0 found - building from source
+
+  It is recommended to build and install picotool separately, or to set
+  PICOTOOL_FETCH_FROM_GIT_PATH to a common directory for all your SDK
+  projects
+Call Stack (most recent call first):
+  /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/tools/CMakeLists.txt:180 (find_package)
+  /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/cmake/on_device.cmake:54 (pico_init_picotool)
+  /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2350/boot_stage2/CMakeLists.txt:62 (pico_add_dis_output)
+  /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2350/boot_stage2/CMakeLists.txt:103 (pico_define_boot_stage2)
+
+
+Downloading Picotool
+Using picotool from /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture/_deps/picotool/picotool
+-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15 (found version "3.15.3") found components: Interpreter
+-- Detected emulated TLS (__emutls_get_address)
+TinyUSB available at /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+C library type is newlib
+-- Configuring done (2.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture
+[  0%] Built target picotoolForceReconfigure
+[  1%] Creating directories for 'picotoolBuild'
+[  2%] No download step for 'picotoolBuild'
+[  2%] No update step for 'picotoolBuild'
+[  3%] No patch step for 'picotoolBuild'
+[  4%] Performing configure step for 'picotoolBuild'
+The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using the single-header code from /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture/_deps/picotool-src/lib/nlohmann_json/single_include/
+lib/mbedtls submodule needs to be initialized for bintool hashing/signing
+mbedtls not found - no signing/hashing support will be built
+PICOTOOL_NO_LIBUSB is set - no USB support will be built
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture/_deps/picotool-build
+[  5%] Performing build step for 'picotoolBuild'
+[ 10%] Built target unreadable_rom_data
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+[ 17%] Built target errors
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Using precompiled enc_bootloader.elf
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/other-dev-boards/pico2/build-fi-attempt-capture/_deps/picotool-build/enc_bootloader
+[ 44%] Built target enc_bootloader
+[ 51%] Built target model
+[ 55%] Built target embedded_data_no_libusb
+[ 62%] Built target elf
+[ 68%] Built target elf2uf2
+[ 75%] Built target bintool
+ld: warning: ignoring duplicate libraries: 'errors/liberrors.a', 'model/libmodel.a'
+[100%] Built target picotool
+[  6%] Performing install step for 'picotoolBuild'
+[ 10%] Built target unreadable_rom_data
+[ 17%] Built target errors
+[ 24%] Built target model
+[ 51%] Built target enc_bootloader
+[ 55%] Built target embedded_data_no_libusb
+[ 62%] Built target elf
+[ 75%] Built target elf2uf2
+[ 75%] Built target bintool
+[100%] Built target picotool
+Install the project...
+-- Install configuration: "Release"
+[  7%] Performing test step for 'picotoolBuild'
+picotool v2.3.1 (Darwin, AppleClang-21.0.0.21000401, Release)
+
+This version of picotool was compiled without USB support. Some commands are not available.
+[  8%] Completed 'picotoolBuild'
+[  8%] Built target picotoolBuild
+[  8%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+[ 10%] Linking ASM executable bs2_default.elf
+[ 10%] Built target bs2_default
+[ 11%] Generating bs2_default.bin
+[ 12%] Generating bs2_default_padded.S
+[ 13%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded.S.o
+[ 13%] Built target bs2_default_library
+[ 13%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/bridge.c.o
+[ 16%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/usb_descriptors.c.o
+[ 16%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/pico_ops.c.o
+[ 16%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/main.c.o
+[ 17%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_stdlib/stdlib.c.o
+[ 18%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_gpio/gpio.c.o
+[ 20%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2350/pico_platform/platform.c.o
+[ 21%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_platform_common/common.c.o
+[ 22%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_platform_panic/panic.c.o
+[ 23%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_platform_panic/custom_panic_function.S.o
+[ 23%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/hardware_claim/claim.c.o
+[ 24%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_sync/sync.c.o
+[ 25%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o
+[ 26%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_irq/irq.c.o
+[ 27%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o
+[ 28%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_sync/sem.c.o
+[ 30%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_sync/lock_core.c.o
+[ 31%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_sync/mutex.c.o
+[ 32%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_sync/critical_section.c.o
+[ 32%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_time/time.c.o
+[ 33%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_time/timeout_helper.c.o
+[ 34%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_timer/timer.c.o
+[ 35%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_util/datetime.c.o
+[ 36%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_util/fixed_bitset.c.o
+[ 38%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_util/pheap.c.o
+[ 38%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/common/pico_util/queue.c.o
+[ 40%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_uart/uart.c.o
+[ 40%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_clocks/clocks.c.o
+[ 41%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_pll/pll.c.o
+[ 42%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_vreg/vreg.c.o
+[ 43%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_watchdog/watchdog.c.o
+[ 44%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_ticks/ticks.c.o
+[ 45%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_bootrom/bootrom.c.o
+[ 46%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o
+[ 47%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o
+[ 48%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_flash/flash.c.o
+[ 48%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_xosc/xosc.c.o
+[ 50%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_divider/divider.c.o
+[ 51%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_runtime/runtime.c.o
+[ 52%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o
+[ 53%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o
+[ 54%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o
+[ 55%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o
+[ 56%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_divider/divider_compiler.c.o
+[ 57%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_double/double_math.c.o
+[ 57%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_double/double_aeabi_dcp.S.o
+[ 58%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_double/double_fma_dcp.S.o
+[ 60%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_double/double_sci_m33.S.o
+[ 61%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_double/double_conv_m33.S.o
+[ 63%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_float/float_conv32_vfp.S.o
+[ 63%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_float/float_math.c.o
+[ 64%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_float/float_common_m33.S.o
+[ 65%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_float/float_sci_m33_vfp.S.o
+[ 65%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_malloc/malloc.c.o
+[ 66%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_atomic/atomic.c.o
+[ 67%] Building CXX object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[ 68%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+[ 70%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[ 71%] Building ASM object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_crt0/crt0.S.o
+[ 72%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+[ 73%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_clib_interface/cxa_guard.c.o
+[ 74%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+[ 74%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_thread_local/thread_local.c.o
+[ 75%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+[ 76%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+[ 77%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+[ 78%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_rand/rand.c.o
+[ 80%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c.o
+[ 81%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c.o
+[ 82%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/device/usbd.c.o
+[ 83%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/device/usbd_control.c.o
+[ 83%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/audio/audio_device.c.o
+[ 84%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/cdc/cdc_device.c.o
+[ 85%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/dfu/dfu_device.c.o
+[ 86%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/dfu/dfu_rt_device.c.o
+[ 87%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/hid/hid_device.c.o
+[ 88%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/midi/midi_device.c.o
+[ 90%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/msc/msc_device.c.o
+[ 91%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/net/ecm_rndis_device.c.o
+[ 91%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/net/ncm_device.c.o
+[ 92%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/usbtmc/usbtmc_device.c.o
+[ 93%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/vendor/vendor_device.c.o
+[ 94%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/class/video/video_device.c.o
+[ 95%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/tusb.c.o
+[ 96%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/src/common/tusb_fifo.c.o
+[ 97%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/rp2040_usb_device_enumeration.c.o
+[ 98%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/hw/bsp/rp2040/family.c.o
+[100%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/rp2_common/hardware_adc/adc.c.o
+[100%] Linking CXX executable pico_weact_stm32g474ceu6_fi_dev_dual.elf
+[100%] Built target pico_weact_stm32g474ceu6_fi_dev_dual
+{
+  "classification": "static-file-validation",
+  "physical_validation": false,
+  "elf_machine": "ARM",
+  "uf2_blocks": 474,
+  "uf2_family_ids": [
+    "0xe48bff57",
+    "0xe48bff59"
+  ],
+  "binary_payload_equal": true,
+  "auxiliary_extension_blocks": 1,
+  "files": {
+    "pico_weact_stm32g474ceu6_fi_dev_dual.uf2": {
+      "bytes": 242688,
+      "sha256": "511dab762dda09f7c5bc8f7c9e90338e9fea9aae7b5bd82ee9471ae90bffe3ab"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.elf": {
+      "bytes": 1066868,
+      "sha256": "e314d9abb669b5d7819715155df40d2d7b5477eb710c1a2382a2826f617216a3"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.bin": {
+      "bytes": 120896,
+      "sha256": "2aded22ab1a749fbcf7477a6f61c052aff6d7bc47d4ed209a73330508a4627bc"
+    }
+  }
+}

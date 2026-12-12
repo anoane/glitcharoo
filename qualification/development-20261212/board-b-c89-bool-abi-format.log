@@ -1,0 +1,3 @@
+other-dev-boards/board-b/firmware/tests/test_bool_abi.c:84:83: error: code should be clang-formatted [-Wclang-format-violations]
+    (void)printf("bool %lu %u %u\n", (unsigned long)sizeof(bool), (unsigned)false,
+                                                                                  ^

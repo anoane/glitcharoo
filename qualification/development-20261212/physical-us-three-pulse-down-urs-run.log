@@ -1,0 +1,136 @@
+{
+  "a_us_final": {
+    "active": 0,
+    "applied": 6,
+    "armed": 0,
+    "due_us": 0,
+    "kind": "OK",
+    "mode": "tim3_pwm_unwired_dev",
+    "out": 0,
+    "output_unit": "duty_code_12bit",
+    "terminal": 1,
+    "time_unit": "us",
+    "unwired": 0
+  },
+  "b_watch": {
+    "extra": 0,
+    "fill": 27,
+    "gaps": 0,
+    "hi_max": 741176,
+    "hi_max_ns": 741,
+    "hi_mean": 447179,
+    "hi_min": 441176,
+    "hi_sd": 17830,
+    "kind": "OK",
+    "lo_max": 1041176,
+    "lo_max_ns": 1041,
+    "lo_min": 270588,
+    "miss": 0,
+    "n": 150623,
+    "ovf": 0,
+    "per_max": 1482352,
+    "per_max_ns": 1482,
+    "per_mean": 1481423,
+    "per_min": 752941,
+    "per_sd": 3239,
+    "snap": 2048,
+    "tpos": 1023
+  },
+  "b_watch_analysis": {
+    "anomalous_period_outliers": [],
+    "board_a_baseline_high_ticks": 126,
+    "direction": "down",
+    "gaps_us": [
+      151.106,
+      149.624
+    ],
+    "limits": "Pulse widths and gaps are rounded to complete carrier periods. The WATCH handoff is not Board A TIM3's time origin.",
+    "passive_high_ticks": 76,
+    "period_outliers": [
+      {
+        "high_ticks": 75,
+        "index": 1023,
+        "period_ticks": 128
+      },
+      {
+        "high_ticks": 95,
+        "index": 1024,
+        "period_ticks": 221
+      },
+      {
+        "high_ticks": 106,
+        "index": 1827,
+        "period_ticks": 152
+      }
+    ],
+    "pulse_count": 3,
+    "pulses": [
+      {
+        "first": 1225,
+        "last_exclusive": 1358,
+        "median_high_ticks": 106,
+        "periods": 133,
+        "start_after_handoff_us": 298.341,
+        "width_us": 197.035
+      },
+      {
+        "first": 1460,
+        "last_exclusive": 1593,
+        "median_high_ticks": 106,
+        "periods": 133,
+        "start_after_handoff_us": 646.482,
+        "width_us": 197.035
+      },
+      {
+        "first": 1694,
+        "last_exclusive": 1828,
+        "median_high_ticks": 106,
+        "periods": 134,
+        "start_after_handoff_us": 993.141,
+        "width_us": 197.929
+      }
+    ],
+    "tail_high_ticks": 76,
+    "timer_hz": 170000000,
+    "watch_trigger": "passive_to_board_a_baseline_handoff"
+  },
+  "error": null,
+  "final_a": {
+    "armed": 0,
+    "cause": 1,
+    "dac_on": 0,
+    "flt": 0,
+    "hb": 1,
+    "kind": "OK",
+    "out": 0,
+    "pa10": 1,
+    "pa9": 1,
+    "prot_state": 1,
+    "unwired": 0
+  },
+  "final_b": {
+    "acq_busy": 0,
+    "acq_capture": 0,
+    "acq_state": "idle",
+    "cmp": 2418,
+    "dacg": "-1",
+    "dacs": "-1",
+    "drive": 0,
+    "kind": "OK",
+    "level": "P",
+    "mod": 0,
+    "out": "Z",
+    "passive": 1,
+    "per": 8059,
+    "smod": 0,
+    "source_lease_active": 0,
+    "source_lease_enforced": 1,
+    "source_lease_left_ms": 0,
+    "target_sim": 0,
+    "target_sim_result": 5,
+    "up": 15137038,
+    "vdda": 3296,
+    "watch": 0
+  },
+  "passed": true
+}

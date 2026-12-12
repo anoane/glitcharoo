@@ -1,0 +1,97 @@
+{
+  "axes": [
+    {
+      "choices": 4,
+      "field": "width_us",
+      "first": 200,
+      "step": 20
+    },
+    {
+      "choices": 4,
+      "field": "delta_code",
+      "first": -331,
+      "step": 10
+    },
+    {
+      "choices": 2,
+      "field": "delay_us",
+      "first": 351,
+      "step": 20
+    }
+  ],
+  "carrier": {
+    "max_counts": 7963,
+    "min_counts": 96,
+    "period_counts": 8059
+  },
+  "response": {
+    "active_watchdog_ms": 500,
+    "cooldown_ms": 1,
+    "nodes": [
+      {
+        "kind": "sense_range",
+        "lower": 1200,
+        "maximum_gap_ms": 0,
+        "run_length": 0,
+        "upper": 1400
+      }
+    ],
+    "timeout_ms": 100,
+    "window_end_ms": 50,
+    "window_start_ms": 0
+  },
+  "rule": {
+    "nodes": [
+      {
+        "age_ms": 0,
+        "aux_hi": 260,
+        "aux_lo": 240,
+        "hi": 95,
+        "kind": "pwm_range",
+        "lo": 70
+      },
+      {
+        "age_ms": 1,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 1100,
+        "kind": "sense_range",
+        "lo": 900
+      },
+      {
+        "age_ms": 0,
+        "aux_hi": 0,
+        "aux_lo": 0,
+        "hi": 0,
+        "kind": "and",
+        "lo": 0
+      }
+    ],
+    "stages": [
+      {
+        "count": 3,
+        "first": 0,
+        "max_ms": 800,
+        "min_ms": 0
+      }
+    ],
+    "timeout_ms": 900
+  },
+  "shape": {
+    "anchor_count": 0,
+    "anchors": [],
+    "baseline_code": 2048,
+    "burst_count": 1,
+    "delay_us": 351,
+    "delta_code": -331,
+    "gap_us": 150,
+    "interval_us": 0,
+    "kind": "ramp",
+    "lease_ms": 100,
+    "max_lateness_us": 10,
+    "offset_us": -60,
+    "pulse_count": 3,
+    "steps": 4,
+    "width_us": 200
+  }
+}

@@ -1,0 +1,6 @@
+platform/log.c:37:13:finish	8	static
+platform/log.c:46:13:put_v	16	static
+platform/log.c:32:5:log_busy	0	static
+platform/log.c:61:6:log_tick	0	static
+platform/log.c:70:6:log_poll	32	static
+platform/log.c:137:5:log_cmd	56	static

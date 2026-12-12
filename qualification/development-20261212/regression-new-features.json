@@ -1,0 +1,58 @@
+{
+  "application_bytes": 67076,
+  "application_sha256": "6f3e63868a6833f8904c06d6451f135450c9e7b48e5ce0206ad6c7ab1f3087b4",
+  "cases": [
+    {
+      "events": 2,
+      "evidence_sha256": "6f3f59525d89e1ba42fd57f2321f941a6d0bda99b333b99a21abf6a273f0172d",
+      "journal_after": 1973,
+      "journal_before": 1932,
+      "journal_slice_sha256": "2066557dd6b00258017e6912dcfdd689e49e1eec9f8949e3ad5e4c591b2cc169",
+      "line_periods": 202503,
+      "name": "pattern16",
+      "raw_passed": true,
+      "records_added": 41,
+      "revalidated": false,
+      "runner_postcheck_error": null,
+      "trigger_steps": 16
+    },
+    {
+      "base_offset_ms": 5,
+      "candidates_attempted": 2,
+      "evidence_sha256": "91a10c7322a8d88609e0da77bc606d29fd9be084dcc51a1777ee925704e776db",
+      "journal_after": 1999,
+      "journal_before": 1973,
+      "journal_slice_sha256": "a0832d743fd6a302abc97709b6ddc06650d52a6d43eac9f792de6632943fc1c8",
+      "name": "offset",
+      "predicate_mode": 2,
+      "raw_passed": false,
+      "records_added": 26,
+      "revalidated": true,
+      "runner_postcheck_error": "ValueError: offset sweep configuration or event journal mismatch"
+    },
+    {
+      "baseline_mv": 999,
+      "delta_mv": 302,
+      "evidence_sha256": "f73c5fc009781981fa4c2d7abaf2838fa0971105df2436a35a95872914b27455",
+      "final_mv": 1301,
+      "journal_after": 2028,
+      "journal_before": 1999,
+      "journal_slice_sha256": "0de375fd35bd42708c4b91f85022cd13854172a7b9c8bf3318ba3f9c926313bf",
+      "name": "response",
+      "raw_passed": true,
+      "records_added": 29,
+      "revalidated": false,
+      "rule_hash": 2379829834,
+      "runner_postcheck_error": null
+    }
+  ],
+  "final_flash_sha256": "dcacf1ab203d24790d334287a110a026253e587caa6f4b575608d81a42fbd49e",
+  "fingerprint_sha256": "f8fbec9da932957317936c13d6f10127997b769a4af3e578673f9d5421937d41",
+  "journal_free": 20,
+  "journal_used": 2028,
+  "kind": "fi_new_feature_regression",
+  "limits": "Board B simulated SENSE; no target rail or electrical trigger-to-LINE timing measurement",
+  "passed": true,
+  "previous_flash_sha256": "c5220df53c9f794b62d7173b9787dae51a7a9dfe64c4dfd509bbc5ac5c9a2eb9",
+  "prior_journal_records_preserved": 1932
+}

@@ -1,0 +1,42 @@
+PICO_SDK_PATH is /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-arm-s'.
+Build type is Release
+Using picotool from /tmp/pico-weact-fi-dev-build/_deps/picotool/picotool
+TinyUSB available at /Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+C library type is newlib
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/pico-weact-fi-dev-build
+[  1%] Built target bs2_default
+[  4%] Built target bs2_default_library
+[  5%] Building C object CMakeFiles/pico_weact_stm32g474ceu6_fi_dev_dual.dir/src/bridge.c.o
+[  6%] Linking CXX executable pico_weact_stm32g474ceu6_fi_dev_dual.elf
+[100%] Built target pico_weact_stm32g474ceu6_fi_dev_dual
+{
+  "classification": "static-file-validation",
+  "physical_validation": false,
+  "elf_machine": "ARM",
+  "uf2_blocks": 448,
+  "uf2_family_ids": [
+    "0xe48bff57",
+    "0xe48bff59"
+  ],
+  "binary_payload_equal": true,
+  "auxiliary_extension_blocks": 1,
+  "files": {
+    "pico_weact_stm32g474ceu6_fi_dev_dual.uf2": {
+      "bytes": 229376,
+      "sha256": "c259febc26dca65429d2c8144f1de82d235ad89bffb0fe34841dd95df3ac8ceb"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.elf": {
+      "bytes": 1037972,
+      "sha256": "08d110416f61235a03e1fe80260d8c19c443d44a6a14b5b8b441b4e7677f357f"
+    },
+    "pico_weact_stm32g474ceu6_fi_dev_dual.bin": {
+      "bytes": 114392,
+      "sha256": "38c1780d315f5dcbc1fc593c9b8cea537c740ef83b1c14f3c55624c8a5c06355"
+    }
+  }
+}

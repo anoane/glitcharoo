@@ -1,0 +1,66 @@
+ref,new_in_V2,value_or_part,package,hole_1,hole_2,hole_3,function
+R1,no,220 Ω MFP-25BRD52-220R,through-hole flat,C28,C32,,divider top (bench output)
+R2,no,270 Ω MFR-25FBF52-270R,through-hole flat,D31,D35,,divider bottom (bench output)
+R3,no,10 kΩ RNF14FTD10K0,through-hole flat,C33,C37,,pull-down on PA8 with SW1 at ACTIVE
+R4,no,33 Ω CF14JT33R0,through-hole flat,H29,H33,,gate output series
+R5,yes,10 kΩ RNF14FTD10K0,"through-hole upright, body on C27",C27,C25,,"control line pull-up, stands upright"
+R6,yes,33 Ω CF14JT33R0,through-hole flat,H43,H47,,series toward the LINE terminal
+R8,yes,270 Ω MFR-25FBF52-270R,through-hole flat,C41,C45,,dummy load resistor
+RT1,yes,2.2 kΩ from the kit,through-hole flat,bottom + rail row 5,B5,,"1.8 V rail monitor, from the bottom + rail straight to the PB12 strip"
+RI1,yes,2.2 kΩ from the kit,through-hole flat,H6,H10,,"SCL sense, series to PB0; lies along the edge of the WeAct board"
+RI2,yes,2.2 kΩ from the kit,through-hole flat,J9,J5,,"SDA sense, series to PB11"
+RS3,yes,2.2 kΩ from the kit,through-hole flat,B36,B40,,"rail sense divider, top; matched with RS6"
+RS6,yes,2.2 kΩ from the kit,through-hole flat,D40,D44,,"rail sense divider, bottom; matched with RS3"
+RS4,yes,1 kΩ from the kit,through-hole flat,B55,B51,,pull-down that keeps the pass-through on
+RS5,yes,2.2 kΩ from the kit,through-hole flat,I59,top − rail row 59,,"PWM IN pull-down, so U3 never sees a floating input"
+RS2,yes,2.2 kΩ from the kit,through-hole flat,C56,C60,,"GPU PWM capture, series to PA7"
+RD1,yes,2.2 kΩ from the kit,through-hole flat,G44,E44,,"dummy load bleed, across the centre channel"
+RB1,yes,1 kΩ from the kit,"through-hole flat, slanted",bottom + rail row 30,bottom − rail row 34,,"1.8 V bleeder, slanted across the two bottom rails"
+RS1A,yes,22 Ω from the kit,"through-hole upright, body on H57",H57,H58,,"pass-through series, at U3"
+RS1B,yes,47 Ω from the kit,"through-hole upright, body on I48",I48,I47,,"pass-through series, at the LINE terminal"
+RS7,yes,2.2 kΩ from the kit,"through-hole upright, body on F47",F47,F46,,"read-back taken at the LINE terminal, series to PA1"
+RBP,yes,2.2 kΩ from the kit,"through-hole upright, body on G59",G59,G58,,keep-alive bypass from PWM IN toward the LINE terminal
+R5B,yes,2.2 kΩ,"through-hole, on the solder side between two joints",E49,A50,,"second control line pull-up, a through-hole resistor on the SOLDER SIDE from the joint of U4 pin 1 to the joint of wire W28"
+C6,yes,1 µF FG28X7R1E105KRT06,through-hole,A45,bottom − rail row 45,,dummy load filter: the spare radial 1 µF of the first order
+C7,yes,"100 nF from the kit, code 104",through-hole,bottom + rail row 47,bottom − rail row 47,,1.8 V rail near U4: a ceramic marked 104 from the kit
+C1,no,1 µF FG28X7R1E105KRT06,through-hole,top + rail row 40,top − rail row 40,,3.3 V into U2
+C2,no,1 µF FG28X7R1E105KRT06,through-hole,bottom + rail row 41,bottom − rail row 41,,1.8 V out of U2
+C3,no,100 nF K104K15X7RF5TL2,through-hole,H27,H26,,1.8 V at U1
+C4,yes,100 nF K104K15X7RF5TL2,through-hole,H55,H54,,1.8 V at U3
+C5,yes,1 µF FG28X7R1E105KRT06,through-hole,bottom + rail row 60,bottom − rail row 60,,"1.8 V rail, far end"
+SW1,no,EG1218 SPDT slide,through-hole,A31,A32,A33,"left = PASSIVE, right = ACTIVE"
+SW2,no,EG1218 SPDT slide,through-hole,J31,J32,J33,"left = PASSIVE, right = ACTIVE"
+SW3,yes,EG1218 SPDT slide,through-hole,C47,C48,C49,"left = SAFE, right = ARM"
+SW4,yes,EG1218 SPDT slide,through-hole,J41,J42,J43,"left = DUMMY, right = GPU"
+U1,changed,SN74AUC1G125DBVR,SOT-23 on SparkFun adapter,pin1=E27 pin2=E28 pin3=E29 pin4=F29 pin5=F27,,,more leads toward row E
+U2,no,MCP1700T-1802E/TT,SOT-23 on SparkFun adapter,pin1=E37 pin2=E39 pin3=F38,,,more leads toward row E
+U3,yes,SN74AUC1G125DBVR,SOT-23 on SparkFun adapter,pin1=E55 pin2=E56 pin3=E57 pin4=F57 pin5=F55,,,more leads toward row E
+U4,yes,SN74AUC1G125DBVR,SOT-23 on SparkFun adapter,pin1=E49 pin2=E50 pin3=E51 pin4=F51 pin5=F49,,,more leads toward row E
+OUT,no,cable terminal,wire in hole,G32,,,OUT
+OUT_GND,no,cable terminal,wire in hole,G35,,,GND
+LINE_GPU,yes,cable terminal,wire in hole,G47,,,LINE
+LINE_GND,yes,cable terminal,wire in hole,top − rail row 47,,,GND
+PWM_T,yes,cable terminal,wire in hole,A56,,,PWM IN
+PWM_GND,yes,cable terminal,wire in hole,bottom − rail row 56,,,GND
+SENSE_T,yes,cable terminal,wire in hole,A36,,,SENSE
+SENSE_GND,yes,cable terminal,wire in hole,bottom − rail row 36,,,GND
+SCL_T,yes,cable terminal,wire in hole,I6,,,SCL
+SDA_T,yes,cable terminal,wire in hole,I9,,,SDA
+I2C_GND,yes,cable terminal,wire in hole,top − rail row 7,,,GND
+T_GND,yes,cable terminal,wire in hole,top − rail row 2,,,T
+T_GND2,yes,cable terminal,wire in hole,bottom − rail row 2,,,T
+T_TX,yes,cable terminal,wire in hole,A16,,,T
+T_RX,yes,cable terminal,wire in hole,A17,,,T
+T_NRST,yes,cable terminal,wire in hole,J20,,,T
+T_HB,yes,cable terminal,wire in hole,A8,,,T
+T_STATE,yes,cable terminal,wire in hole,A12,,,T
+T_PA9,yes,cable terminal,wire in hole,A11,,,T
+T_LINE2,yes,cable terminal,wire in hole,J47,,,T
+T_DUMMY,yes,cable terminal,wire in hole,D45,,,T
+T_DUMMY2,yes,cable terminal,wire in hole,H19,,,T
+T_JUMP,yes,cable terminal,wire in hole,G45,,,T
+T_CTRL,yes,cable terminal,wire in hole,A27,,,T
+T_PWM2,yes,cable terminal,wire in hole,H59,,,T
+T_V18,yes,cable terminal,wire in hole,bottom + rail row 2,,,T
+HDR1,no,24-pin female header,through-hole,C1..C24,,,WeAct bottom row
+HDR2,no,24-pin female header,through-hole,G1..G24,,,WeAct top row

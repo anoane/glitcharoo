@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-rule-run-adc-reviewed.bin",
+  "application_bytes": 62064,
+  "application_sha256": "84484847f282f720c04b50636c0dd62f2b1caaf36fc92254d0f12e62b5b5f726",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 238,
+    "last_sequence": 1809,
+    "used": 1810
+  },
+  "previous": "qualification/development-20261212/board-a-before-rule-run-adc-full-flash.bin",
+  "previous_journal_used": 1810,
+  "readback": "qualification/development-20261212/board-a-after-rule-run-adc-full-flash.bin",
+  "readback_sha256": "47c571995fc4551012913431d4d786b810edd6151ff9b0fde07c480640e97b52"
+}

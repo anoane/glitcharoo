@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-12T00:45:39.455757+00:00",
+  "readback_sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+  "application_bytes_compared": 52872,
+  "retained_tail_sha256": "17d975a5088160826b821d144738db521f90bc736109a441fc9e5d55cb5ae469",
+  "journal_sha256": "771ef8cd878872972dbaedf22e00ba45b90b34238fb349e4fb93bda031b8ade3",
+  "journal_matches": true,
+  "retained_tail_matches": true,
+  "first_page_padding_erased": true
+}

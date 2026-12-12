@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-period-pattern-reviewed.bin",
+  "application_bytes": 54800,
+  "application_sha256": "0bd6663f5ef3246d1ea59a4c5001042934a824a23804c01cffdc6c209a7a9bee",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 633,
+    "last_sequence": 1414,
+    "used": 1415
+  },
+  "previous": "qualification/development-20261212/board-a-final-combined-full-flash.bin",
+  "previous_journal_used": 1415,
+  "readback": "qualification/development-20261212/board-a-before-step-readback-full-flash.bin",
+  "readback_sha256": "5940c23ae0a3d20e08a18069bbd023d54e237bf3adf5f63030bfd95115efd2d0"
+}

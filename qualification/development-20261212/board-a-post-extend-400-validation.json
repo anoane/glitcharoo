@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-variable-duty-extend-tight-bound-source-only.bin",
+  "application_bytes": 69880,
+  "application_sha256": "0f7b86b9283a0055c0c6a7e29a2ab973dae0a7fcad4219600db517e922446bde",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-post-follow-status-fix-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-post-extend-400-full-flash.bin",
+  "readback_sha256": "0410dad51a4606209dbed006c6be2f5efe2010368772360c230864a970e345f8"
+}

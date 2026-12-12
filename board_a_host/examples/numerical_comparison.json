@@ -1,0 +1,24 @@
+{
+  "low_v": 1.2,
+  "high_v": 2.1,
+  "alignment": "none",
+  "allow_interpolation": false,
+  "calibration": {
+    "signal": {
+      "reference_voltage_u_v": 0.002,
+      "observed_voltage_u_v": 0.003,
+      "reference_time_u_s": 1e-06,
+      "observed_time_u_s": 2e-06,
+      "reference_resolution_v": 0.0008,
+      "observed_resolution_v": 0.0008
+    }
+  },
+  "expected_samples": {
+    "reference": {
+      "signal": 401
+    },
+    "observed": {
+      "signal": 401
+    }
+  }
+}

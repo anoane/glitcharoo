@@ -1,0 +1,5 @@
+st-flash 1.9.0
+2026-12-12T01:45:50 INFO common_legacy.c: STM32G47x_G48x: 128 KiB SRAM, 512 KiB flash in at least 2 KiB pages.
+2026-12-12T01:45:50 INFO common_legacy.c: NRST is not connected --> using software reset via AIRCR
+2026-12-12T01:45:50 INFO common_legacy.c: Go to Thumb mode
+2026-12-12T01:45:50 INFO common_legacy.c: Go to Thumb mode

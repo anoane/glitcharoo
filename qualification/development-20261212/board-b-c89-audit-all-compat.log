@@ -1,0 +1,709 @@
+other-dev-boards/board-b/firmware/startup.c: other-dev-boards/board-b/firmware/startup.c:25:5: error: // comments are not allowed in this language [-Werror,-Wcomment]
+other-dev-boards/board-b/firmware/startup.c:    25 |     // cppcheck-suppress comparePointers
+other-dev-boards/board-b/firmware/startup.c:       |     ^
+other-dev-boards/board-b/firmware/startup.c: other-dev-boards/board-b/firmware/startup.c:39:14: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/startup.c:    39 |     uint32_t sp;
+other-dev-boards/board-b/firmware/startup.c:       |              ^
+other-dev-boards/board-b/firmware/startup.c: other-dev-boards/board-b/firmware/startup.c:51:5: error: designated initializers are a C99 feature [-Werror,-Wc99-designator]
+other-dev-boards/board-b/firmware/startup.c:    51 |     [0] = (void (*)(void))&_estack, [1] = Reset_Handler,    [2] = Default_Handler,
+other-dev-boards/board-b/firmware/startup.c:       |     ^
+other-dev-boards/board-b/firmware/startup.c: 3 errors generated.
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:28:52: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    28 | struct lab_table { uint16_t values[LAB_TABLE_MAX]; bool written[LAB_TABLE_MAX]; uint32_t length; };
+other-dev-boards/board-b/firmware/main.c:       |                                                    ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:31:61: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    31 | struct lab_gate { enum lab_mode mode; enum lab_fault fault; bool armed, limits_set;
+other-dev-boards/board-b/firmware/main.c:       |                                                             ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:35:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    35 | bool lab_u32(const char *s, uint32_t *v);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    37 | bool lab_pwm_plan(uint32_t hz, uint32_t permille, struct lab_pwm *p);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    38 | bool lab_dac_valid(const struct lab_dac *p, const struct lab_table *t);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    39 | bool lab_table_begin(struct lab_table *t, uint32_t n);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:40:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    40 | bool lab_table_set(struct lab_table *t, uint32_t i, uint32_t v);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    41 | bool lab_table_ready(const struct lab_table *t);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    44 | bool lab_elapsed(uint32_t now, uint32_t deadline);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    48 | bool lab_gate_limits(struct lab_gate *g, uint32_t lo, uint32_t hi);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:50:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    50 | bool lab_gate_clear(struct lab_gate *g, uint32_t now);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:51:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    51 | bool lab_gate_arm(struct lab_gate *g, uint32_t duration, uint32_t now);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:52:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    52 | bool lab_gate_start(struct lab_gate *g, enum lab_mode mode, uint32_t now);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/main.c: board-a/firmware/waveform/lab.h:53:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    53 | bool lab_gate_tick(struct lab_gate *g, uint32_t now);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:16:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    16 |     bool committed;
+other-dev-boards/board-b/firmware/main.c:       |     ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:22:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    22 |     bool written;
+other-dev-boards/board-b/firmware/main.c:       |     ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:29:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    29 |     bool committed;
+other-dev-boards/board-b/firmware/main.c:       |     ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:34:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    34 |     bool running, complete, cancelled;
+other-dev-boards/board-b/firmware/main.c:       |     ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    37 | bool playback_table_begin(struct playback_program *p, uint32_t bank, uint32_t length);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    38 | bool playback_table_set(struct playback_program *p, uint32_t bank, uint32_t index, uint32_t value);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    39 | bool playback_table_commit(struct playback_program *p, uint32_t bank, uint32_t expected_crc);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    41 | bool playback_program_begin(struct playback_program *p, uint32_t count);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:42:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    42 | bool playback_segment_set(struct playback_program *p, uint32_t index,
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    44 | bool playback_program_commit(struct playback_program *p);
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:45:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    45 | bool playback_start(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: In file included from other-dev-boards/board-b/firmware/main.c:17:
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/playback.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:    48 | bool playback_step(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/main.c:       | ^
+other-dev-boards/board-b/firmware/main.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/main.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:78:14: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:    78 |     uint32_t en = chan == 1 ? DAC_CR_EN1 : DAC_CR_EN2;
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:127:14: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:   127 |     uint32_t t = now - dm.t0;
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:475:10: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:   475 |     for (unsigned i = 0; i < sizeof T / sizeof T[0]; i++)
+other-dev-boards/board-b/firmware/main.c:       |          ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:475:10: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:530:14: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:   530 |     uint32_t at = (TIM3->CNT + 4000u) & 0xFFFFu;
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:667:10: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:   667 |     for (uint32_t i = 0; i < n && good; i++)
+other-dev-boards/board-b/firmware/main.c:       |          ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:667:10: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1199:13: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:  1199 |         int k = shape_of(a[3]);
+other-dev-boards/board-b/firmware/main.c:       |             ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1306:18: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:  1306 |         uint32_t vdda = adc_vdda_mv();
+other-dev-boards/board-b/firmware/main.c:       |                  ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1386:18: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+other-dev-boards/board-b/firmware/main.c:  1386 |         uint32_t vdda = adc_vdda_mv(), got = scope_run(adc, ch, (uint32_t)x, y);
+other-dev-boards/board-b/firmware/main.c:       |                  ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1400:14: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:  1400 |         for (int32_t i = 0; i < y; i++)
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1400:14: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1403:18: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:  1403 |             for (int k = 0; k < 3; k++)
+other-dev-boards/board-b/firmware/main.c:       |                  ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1403:18: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1501:14: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/main.c:  1501 |         for (int32_t i = 0; i < y; i++)
+other-dev-boards/board-b/firmware/main.c:       |              ^
+other-dev-boards/board-b/firmware/main.c: other-dev-boards/board-b/firmware/main.c:1501:14: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+other-dev-boards/board-b/firmware/main.c: 5 warnings and 37 errors generated.
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:28:52: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    28 | struct lab_table { uint16_t values[LAB_TABLE_MAX]; bool written[LAB_TABLE_MAX]; uint32_t length; };
+other-dev-boards/board-b/firmware/playback.c:       |                                                    ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:31:61: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    31 | struct lab_gate { enum lab_mode mode; enum lab_fault fault; bool armed, limits_set;
+other-dev-boards/board-b/firmware/playback.c:       |                                                             ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:35:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    35 | bool lab_u32(const char *s, uint32_t *v);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    37 | bool lab_pwm_plan(uint32_t hz, uint32_t permille, struct lab_pwm *p);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    38 | bool lab_dac_valid(const struct lab_dac *p, const struct lab_table *t);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    39 | bool lab_table_begin(struct lab_table *t, uint32_t n);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:40:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    40 | bool lab_table_set(struct lab_table *t, uint32_t i, uint32_t v);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    41 | bool lab_table_ready(const struct lab_table *t);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    44 | bool lab_elapsed(uint32_t now, uint32_t deadline);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    48 | bool lab_gate_limits(struct lab_gate *g, uint32_t lo, uint32_t hi);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:50:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    50 | bool lab_gate_clear(struct lab_gate *g, uint32_t now);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:51:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    51 | bool lab_gate_arm(struct lab_gate *g, uint32_t duration, uint32_t now);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:52:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    52 | bool lab_gate_start(struct lab_gate *g, enum lab_mode mode, uint32_t now);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.h:3:
+other-dev-boards/board-b/firmware/playback.c: board-a/firmware/waveform/lab.h:53:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    53 | bool lab_gate_tick(struct lab_gate *g, uint32_t now);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:16:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    16 |     bool committed;
+other-dev-boards/board-b/firmware/playback.c:       |     ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:22:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    22 |     bool written;
+other-dev-boards/board-b/firmware/playback.c:       |     ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:29:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    29 |     bool committed;
+other-dev-boards/board-b/firmware/playback.c:       |     ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:34:5: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    34 |     bool running, complete, cancelled;
+other-dev-boards/board-b/firmware/playback.c:       |     ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    37 | bool playback_table_begin(struct playback_program *p, uint32_t bank, uint32_t length);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    38 | bool playback_table_set(struct playback_program *p, uint32_t bank, uint32_t index, uint32_t value);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    39 | bool playback_table_commit(struct playback_program *p, uint32_t bank, uint32_t expected_crc);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    41 | bool playback_program_begin(struct playback_program *p, uint32_t count);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:42:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    42 | bool playback_segment_set(struct playback_program *p, uint32_t index,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    44 | bool playback_program_commit(struct playback_program *p);
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:45:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    45 | bool playback_start(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: In file included from other-dev-boards/board-b/firmware/playback.c:2:
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    48 | bool playback_step(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:50:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    50 | bool playback_table_begin(struct playback_program *p, uint32_t bank, uint32_t length)
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:60:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    60 | bool playback_table_set(struct playback_program *p, uint32_t bank, uint32_t index, uint32_t value)
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:74:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    74 | bool playback_table_commit(struct playback_program *p, uint32_t bank, uint32_t expected_crc)
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:90:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:    90 | bool playback_program_begin(struct playback_program *p, uint32_t count)
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:107:8: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:   107 | static bool segment_valid(const struct playback_program *p, const struct playback_segment *s)
+other-dev-boards/board-b/firmware/playback.c:       |        ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:116:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:   116 | bool playback_segment_set(struct playback_program *p, uint32_t index,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:128:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:   128 | bool playback_program_commit(struct playback_program *p)
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:164:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:   164 | bool playback_start(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: other-dev-boards/board-b/firmware/playback.c:185:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+other-dev-boards/board-b/firmware/playback.c:   185 | bool playback_step(const struct playback_program *p, struct playback_state *s, uint32_t now,
+other-dev-boards/board-b/firmware/playback.c:       | ^
+other-dev-boards/board-b/firmware/playback.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+other-dev-boards/board-b/firmware/playback.c:    24 | #define bool _Bool
+other-dev-boards/board-b/firmware/playback.c:       |              ^
+other-dev-boards/board-b/firmware/playback.c: 35 errors generated.
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:28:52: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    28 | struct lab_table { uint16_t values[LAB_TABLE_MAX]; bool written[LAB_TABLE_MAX]; uint32_t length; };
+board-a/firmware/waveform/lab.c:       |                                                    ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:31:61: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    31 | struct lab_gate { enum lab_mode mode; enum lab_fault fault; bool armed, limits_set;
+board-a/firmware/waveform/lab.c:       |                                                             ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:35:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    35 | bool lab_u32(const char *s, uint32_t *v);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:37:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    37 | bool lab_pwm_plan(uint32_t hz, uint32_t permille, struct lab_pwm *p);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:38:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    38 | bool lab_dac_valid(const struct lab_dac *p, const struct lab_table *t);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:39:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    39 | bool lab_table_begin(struct lab_table *t, uint32_t n);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:40:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    40 | bool lab_table_set(struct lab_table *t, uint32_t i, uint32_t v);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:41:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    41 | bool lab_table_ready(const struct lab_table *t);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:44:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    44 | bool lab_elapsed(uint32_t now, uint32_t deadline);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:48:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    48 | bool lab_gate_limits(struct lab_gate *g, uint32_t lo, uint32_t hi);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:50:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    50 | bool lab_gate_clear(struct lab_gate *g, uint32_t now);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:51:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    51 | bool lab_gate_arm(struct lab_gate *g, uint32_t duration, uint32_t now);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:52:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    52 | bool lab_gate_start(struct lab_gate *g, enum lab_mode mode, uint32_t now);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: In file included from board-a/firmware/waveform/lab.c:2:
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.h:53:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    53 | bool lab_gate_tick(struct lab_gate *g, uint32_t now);
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:5:8: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:     5 | static bool equal(const char *a, const char *b) { while (*a && *a == *b) { ++a; ++b; } return *a == *b; }
+board-a/firmware/waveform/lab.c:       |        ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:7:43: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:     7 | int lab_shape_parse(const char *s) { for (unsigned i=0;i<LAB_SHAPE_COUNT;i++) if (equal(s,names[i])) return (int)i; return -1; }
+board-a/firmware/waveform/lab.c:       |                                           ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:7:43: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:8:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:     8 | bool lab_u32(const char *s, uint32_t *v) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:10:63: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+board-a/firmware/waveform/lab.c:    10 |     while (*s) { if (*s<'0' || *s>'9') return false; unsigned d=(unsigned)(*s++-'0');
+board-a/firmware/waveform/lab.c:       |                                                               ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:18:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    18 | bool lab_pwm_plan(uint32_t hz, uint32_t duty, struct lab_pwm *p) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:24:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    24 | bool lab_table_begin(struct lab_table *t,uint32_t n) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:26:23: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    26 |     t->length=n; for (unsigned i=0;i<LAB_TABLE_MAX;i++) {t->written[i]=false;t->values[i]=0;} return true;
+board-a/firmware/waveform/lab.c:       |                       ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:26:23: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:28:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    28 | bool lab_table_set(struct lab_table *t,uint32_t i,uint32_t v) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:32:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    32 | bool lab_table_ready(const struct lab_table *t) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:34:10: error: variable declaration in for loop is a C99-specific feature [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    34 |     for (unsigned i=0;i<t->length;i++) if (!t->written[i]) return false; return true;
+board-a/firmware/waveform/lab.c:       |          ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:34:10: warning: GCC does not allow variable declarations in for loop initializers before C99 [-Wgcc-compat]
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:36:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    36 | bool lab_dac_valid(const struct lab_dac *p,const struct lab_table *t) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:51:65: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+board-a/firmware/waveform/lab.c:    51 |     case LAB_TABLE: {if (!lab_table_ready(t)) return 0;uint32_t p=ph*t->length,i=p>>16;
+board-a/firmware/waveform/lab.c:       |                                                                 ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:42:28: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+board-a/firmware/waveform/lab.c:    42 |     ph &= 65535u; uint32_t y;
+board-a/firmware/waveform/lab.c:       |                            ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:59:14: error: mixing declarations and code is a C99 extension [-Werror,-Wdeclaration-after-statement]
+board-a/firmware/waveform/lab.c:    59 |     uint32_t phase=((elapsed%p->period_ms)*65536u/p->period_ms+p->phase)&65535u;
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:62:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    62 | bool lab_elapsed(uint32_t now,uint32_t deadline) { return (uint32_t)(now-deadline)<0x80000000u; }
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:63:8: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    63 | static bool fresh(const struct lab_gate *g,uint32_t now) {
+board-a/firmware/waveform/lab.c:       |        ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:67:45: error: compound literals are a C99-specific feature [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    67 | void lab_gate_init(struct lab_gate *g) { *g=(struct lab_gate){.rate=LAB_MAX_RATE}; }
+board-a/firmware/waveform/lab.c:       |                                             ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:67:63: error: designated initializers are a C99 feature [-Werror,-Wc99-designator]
+board-a/firmware/waveform/lab.c:    67 | void lab_gate_init(struct lab_gate *g) { *g=(struct lab_gate){.rate=LAB_MAX_RATE}; }
+board-a/firmware/waveform/lab.c:       |                                                               ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:70:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    70 | bool lab_gate_limits(struct lab_gate *g,uint32_t lo,uint32_t hi) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:79:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    79 | bool lab_gate_clear(struct lab_gate *g,uint32_t now) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:83:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    83 | bool lab_gate_arm(struct lab_gate *g,uint32_t duration,uint32_t now) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:87:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    87 | bool lab_gate_start(struct lab_gate *g,enum lab_mode m,uint32_t now) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: board-a/firmware/waveform/lab.c:91:1: error: '_Bool' is a C99 extension [-Werror,-Wc99-extensions]
+board-a/firmware/waveform/lab.c:    91 | bool lab_gate_tick(struct lab_gate *g,uint32_t now) {
+board-a/firmware/waveform/lab.c:       | ^
+board-a/firmware/waveform/lab.c: /opt/homebrew/Cellar/llvm/23.1.1/lib/clang/23/include/stdbool.h:24:14: note: expanded from macro 'bool'
+board-a/firmware/waveform/lab.c:    24 | #define bool _Bool
+board-a/firmware/waveform/lab.c:       |              ^
+board-a/firmware/waveform/lab.c: 3 warnings and 37 errors generated.

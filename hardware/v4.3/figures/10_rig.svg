@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig-rig" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Test rig: the PC talks to the Pico over USB; the Pico forwards commands to board A and to the second WeAct over two serial links; Pico and second WeAct are wired to test points on board A">
+<style type="text/css"><![CDATA[
+/* Plan: a bench drawing. Cool paper, ink text, wire colours carry the meaning; one column of text, wide figures that scroll sideways. */
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202b;--muted:#5a6876;--line:#c9d1db;--board:#e7ebf0;--strip:#cdd4dd;--accent:#1b66c9;--warn:#a8480f;
+--k:#1b2530;--r:#d23f3f;--y:#c48f00;--b:#2a79e2;--metal:#8d98a5;--gold:#e3c15a;--res:#ead9ad;--cap:#e9b95a;--swf:#d5dbe3;--adp:rgba(92,128,168,.24);--mcu:rgba(60,96,140,.13);--hdr:#39434f;--hole:#9aa5b1;
+--s-gnd:#aab3bd;--s-3v3:#f0b3b3;--s-1v8:#efd58c;--s-sig:#b3d0f6;
+--disp:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1319;--panel:#151c24;--ink:#e3e8ee;--muted:#93a0ae;--line:#2a3541;--board:#19212b;--strip:#2b3744;--accent:#62a6f7;--warn:#f0a468;--k:#d3dae2;--r:#ef6464;--y:#e2b53c;--b:#5b9df2;--metal:#7f8b98;--swf:#35414e;--adp:rgba(120,160,205,.22);--mcu:rgba(120,160,205,.12);--hdr:#0a0e13;--hole:#566270;--s-gnd:#55606c;--s-3v3:#6e3030;--s-1v8:#6a561b;--s-sig:#254b7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1319;--panel:#151c24;--ink:#e3e8ee;--muted:#93a0ae;--line:#2a3541;--board:#19212b;--strip:#2b3744;--accent:#62a6f7;--warn:#f0a468;--k:#d3dae2;--r:#ef6464;--y:#e2b53c;--b:#5b9df2;--metal:#7f8b98;--swf:#35414e;--adp:rgba(120,160,205,.22);--mcu:rgba(120,160,205,.12);--hdr:#0a0e13;--hole:#566270;--s-gnd:#55606c;--s-3v3:#6e3030;--s-1v8:#6a561b;--s-sig:#254b7a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15} h1{font-size:2.1rem} h2{font-size:1.45rem} p{margin:0;max-width:70ch}
+section{display:flex;flex-direction:column;gap:14px} code,.h,.ref{font-family:var(--mono)} a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lede{font-size:1.08rem} .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px}
+.facts b{display:block;font-family:var(--disp);font-size:1.05rem} .facts li.w{border-left-color:var(--warn)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px} .scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.scroll svg{display:block;max-width:none} figcaption{color:var(--muted);font-size:.93rem;max-width:80ch}
+.pcb{fill:var(--board);stroke:var(--line);stroke-width:1.5} .silk-p{stroke:var(--r);stroke-width:1.4} .silk-n{stroke:var(--b);stroke-width:1.4} .silk-pt{fill:var(--r)} .silk-nt{fill:var(--b)}
+.strip{stroke:var(--strip);stroke-linecap:round;fill:none} .n-gnd{stroke:var(--s-gnd)} .n-3v3{stroke:var(--s-3v3)} .n-1v8{stroke:var(--s-1v8)} .n-sig{stroke:var(--s-sig)} .n-dead{stroke-dasharray:1 9}
+.hole{fill:var(--bg);stroke:var(--hole);stroke-width:1} .hole.used{stroke:var(--ink);stroke-width:1.4} .mount{fill:var(--bg);stroke:var(--muted);stroke-dasharray:4 3}
+.mcu{fill:var(--mcu);stroke:var(--ink);stroke-width:1.2} .usb{fill:var(--metal);stroke:var(--ink)} .hdr{fill:var(--hdr);opacity:.5}
+.t{font-family:var(--mono);fill:var(--ink)} .tm{fill:var(--muted)} .pk{fill:var(--accent);font-weight:700} .tag{fill:var(--ink)}
+.wire{stroke-linecap:round;fill:none} .w-k{stroke:var(--k)} .w-r{stroke:var(--r)} .w-y{stroke:var(--y)} .w-b{stroke:var(--b)} .wend{fill:var(--panel);stroke-width:2.5}
+.wl{paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round}
+.adp,.adp2{fill:var(--adp);stroke:var(--ink);stroke-width:1.2} .trace,.trace2{fill:none;stroke:var(--metal);stroke-width:2} .trace2{stroke-width:3} .leadp,.leg{fill:var(--ink)} .smd{fill:var(--gold);opacity:.8}
+.apin,.apin2{fill:var(--gold);stroke:var(--ink)} .apx{fill:var(--panel);stroke-dasharray:3 2} .pn{fill:#1a1a1a} .chip,.chip2{fill:#20262d;stroke:var(--ink)} .chipt{fill:#fff}
+.lead{stroke:var(--metal);stroke-width:2.5} .res{fill:var(--res);stroke:var(--ink);stroke-width:1.2} .rt{fill:#1a1a1a} .cap{fill:var(--cap);stroke:var(--ink);stroke-width:1.2}
+.pad{fill:var(--metal);stroke:var(--ink);stroke-width:.8} .sw{fill:var(--swf);stroke:var(--ink);stroke-width:1.2} .term{fill:none;stroke:var(--accent);stroke-width:3} .xmark{stroke:var(--r);stroke-width:2.2;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle} .legend .ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px} .pair .scroll svg{max-width:100%;height:auto;margin:0 auto}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-width:none}
+ol.steps{margin:0;padding-left:1.3em;max-width:74ch;display:flex;flex-direction:column;gap:6px}
+
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)} .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top} th{font-family:var(--disp);font-size:.95rem;white-space:nowrap}
+tr:last-child td{border-bottom:0} td.ref{font-weight:700;white-space:nowrap} td.h{white-space:nowrap} td.n{white-space:nowrap;font-variant-numeric:tabular-nums} .pn{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+[class^="sw-"]{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)} .sw-k{background:var(--k)} .sw-r{background:var(--r)} .sw-y{background:var(--y)} .sw-b{background:var(--b)}
+h3{font-family:var(--disp);font-size:1.12rem;margin:8px 0 0} .x{color:var(--r);font-weight:600}
+
+.sl{stroke:var(--ink);stroke-width:1.8;fill:none} .sbox{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sfill{fill:var(--ink)} .scon{fill:var(--panel);stroke:var(--ink);stroke-width:1.8} .sarm{stroke-width:2.6;stroke:var(--accent)}
+
+ul.notes{margin:0;padding-left:1.2em;max-width:76ch;display:flex;flex-direction:column;gap:8px}
+
+.sbox.snew{stroke:var(--accent)} .spanel{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.smdp{fill:#23282e;stroke:var(--gold);stroke-width:2} .wlp{stroke:var(--board)}
+tr.new td.ref{color:var(--accent)} tr.gone td{color:var(--muted)} tr.gone td.ref{text-decoration:line-through}
+.tag{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap} .ok{color:#2b8a3e;font-weight:600} .no{color:var(--r);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#69db7c}} :root[data-theme="dark"] .ok{color:#69db7c}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.95rem} .toc a{text-decoration:none} .toc a:hover{text-decoration:underline}
+.warnbox{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:12px 14px;max-width:none}
+ol.steps li b,ul.notes li b{font-weight:700} td code,p code,li code{font-size:.92em;background:rgba(127,127,127,.13);padding:0 .25em;border-radius:3px}
+.small{font-size:.9rem;color:var(--muted)}
+#fig-sch,#fig-rig{max-width:100%;height:auto}
+.tsec h2{border-top:3px solid var(--accent);padding-top:.5em}
+details{border:1px solid var(--line);border-radius:6px;margin:6px 0;background:var(--panel)} summary{cursor:pointer;padding:7px 12px} details>div{padding:0 12px 10px}
+summary .id{font-family:var(--mono);font-weight:700;margin-right:.6em} summary .rg{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:.6em}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}
+td.c{font-family:var(--mono);font-size:.8rem}
+
+
+svg{background:#fff;font-family:monospace}
+]]></style>
+
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="sfill"/></marker></defs>
+<rect class="sbox" x="20" y="140" width="150" height="90" rx="6"/>
+<text class="t" font-size="15" font-weight="700" text-anchor="middle" x="95.0" y="166">PC</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="95.0" y="186">run.py</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="95.0" y="201">the tests</text>
+<rect class="sbox snew" x="260" y="120" width="190" height="130" rx="6"/>
+<text class="t" font-size="15" font-weight="700" text-anchor="middle" x="355.0" y="146">Pico 2 W</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="355.0" y="166">main.py</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="355.0" y="181">bridge, reset, state,</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="355.0" y="196">heartbeat, bus lines,</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="355.0" y="211">slow stimulus and ADC</text>
+<rect class="sbox" x="700" y="30" width="280" height="130" rx="6"/>
+<text class="t" font-size="15" font-weight="700" text-anchor="middle" x="840.0" y="56">Board A</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="76">WeAct + output stage</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="91">test firmware fw/dut</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="106">the board under test</text>
+<rect class="sbox snew" x="700" y="230" width="280" height="120" rx="6"/>
+<text class="t" font-size="15" font-weight="700" text-anchor="middle" x="840.0" y="256">Second WeAct</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="276">stand-alone, fw/tester</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="291">fine PWM, DAC, comparator timing</text>
+<text class="t tm" font-size="11.5" text-anchor="middle" x="840.0" y="306">rig W only</text>
+<line class="sl" x1="170" y1="185" x2="260" y2="185" marker-end="url(#arr2)" marker-start="url(#arr2)"/>
+<text class="t" font-size="11.5" text-anchor="middle" x="215.0" y="178.0">USB serial</text>
+<line class="sl" x1="450" y1="150" x2="700" y2="80" marker-end="url(#arr2)" marker-start="url(#arr2)"/>
+<text class="t" font-size="11.5" text-anchor="middle" x="575.0" y="97.0">serial: commands D</text>
+<line class="sl" x1="450" y1="175" x2="700" y2="125" marker-end="url(#arr2)" marker-start="url(#arr2)"/>
+<text class="t" font-size="11.5" text-anchor="middle" x="575.0" y="172.0">10 signal wires</text>
+<line class="sl" x1="450" y1="225" x2="700" y2="290" marker-end="url(#arr2)" marker-start="url(#arr2)"/>
+<text class="t" font-size="11.5" text-anchor="middle" x="575.0" y="283.5">serial: commands T</text>
+<text class="t" font-size="11.5" x="850" y="199">7 signal wires</text>
+<line class="sl" x1="840" y1="230" x2="840" y2="160" marker-end="url(#arr2)" marker-start="url(#arr2)"/>
+<text class="t" font-size="11.5" text-anchor="middle" x="840.0" y="199.0"></text>
+<text class="t tm" font-size="11.5" x="20" y="290">Each board has its own USB cable for power,</text><text class="t tm" font-size="11.5" x="20" y="306">all from the same PC or hub.</text>
+</svg>

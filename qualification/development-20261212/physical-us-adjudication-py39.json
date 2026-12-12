@@ -1,0 +1,113 @@
+{
+  "board_a_full_flash": {
+    "application_bytes": 81652,
+    "application_sha256": "e220b7866693f410ddd21951734fc764324317017474a63e57f1a425b75ae996",
+    "full_flash_identical_after_both_shots": true,
+    "full_readback_bytes": 524288,
+    "journal_crc_valid_records": 2028,
+    "journal_erased_slots": 20
+  },
+  "board_a_stack": {
+    "criterion_untouched_prefix_bytes": 2048,
+    "observed_untouched_prefix_bytes": 5860,
+    "observed_written_suffix_bytes": 808,
+    "static_stack_gap_bytes": 6668
+  },
+  "final_a_off_b_passive": true,
+  "inputs_sha256": {
+    "board-a-after-tim3-urs-install-full-flash.bin": "7e4e45f923bb402d6bc11fef251552cfa96f8848f04b8441bd02cc7631e5d41a",
+    "board-a-after-tim3-urs-shots-full-flash.bin": "7e4e45f923bb402d6bc11fef251552cfa96f8848f04b8441bd02cc7631e5d41a",
+    "board-a-after-tim3-urs-shots-stack.bin": "35cec4f29b3c75248d801f9bee885f4092fb61b8a987a2508807f4ea27d9df2d",
+    "board-a-after-tim3-urs-shots-validation.json": "4b5c369a0552710ac9146751a21ef038d2d51f618cd8fdcf4f106b07ad4cdbe8",
+    "board-a-tim3-urs-ccm-uart-safe-candidate.bin": "e220b7866693f410ddd21951734fc764324317017474a63e57f1a425b75ae996",
+    "physical-us-three-pulse-down-urs.json": "48b260e7d6147d2b7af8878d15ceb6b91634fe92740944708d596423e05aa317",
+    "physical-us-three-pulse-up-urs.json": "5b5e9818744c8c86110dd8c18ee79bee54861c115420eff394868699728c8e82",
+    "physical-us-urs-after-shots-safe-readback.json": "543028a6f1c850794981c702f13d8ad2f9872efcfa76e0fcd28a8a9a4b72ca0d",
+    "pico2-us-watch-candidate.uf2": "e44256e9758635c6140021a1a07b5c7ce0d64a85dedbd9f040a721d447356494"
+  },
+  "limits": [
+    "No target MCU, regulator rail or target-voltage measurement was connected.",
+    "Board B supplied PWM-IN and measured LINE at its own 170 MHz TIM2 clock.",
+    "WATCH is referenced to the passive-to-baseline handoff, not Board A TIM3 start or an external trigger.",
+    "Carrier periods round the measured pulse widths and gaps; no common electrical trigger-to-LINE latency was measured.",
+    "The painted-stack result is observed high water for these paths only, not a worst-case stack proof.",
+    "Pico's coarse GPIO edge counter did not resolve these brief pulses; Board B's retained period/high pairs provide the waveform evidence.",
+    "Full-flash equality confirms application and journal preservation; it does not prove target-connected timing or independent hardware cutoff."
+  ],
+  "negative_duty": {
+    "line": {
+      "action_high_ticks": [
+        106,
+        106,
+        106
+      ],
+      "armed_baseline_high_ticks": 126,
+      "captured_periods_total": 150623,
+      "carrier_period_outliers": [
+        {
+          "high_ticks": 75,
+          "index": 1023,
+          "period_ticks": 128
+        },
+        {
+          "high_ticks": 95,
+          "index": 1024,
+          "period_ticks": 221
+        },
+        {
+          "high_ticks": 106,
+          "index": 1827,
+          "period_ticks": 152
+        }
+      ],
+      "gaps_us": [
+        151.106,
+        149.624
+      ],
+      "passive_high_ticks": 76,
+      "passive_restore_high_ticks": 76,
+      "pulse_widths_us": [
+        197.035,
+        197.035,
+        197.929
+      ],
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "positive_duty": {
+    "line": {
+      "action_high_ticks": [
+        146,
+        146,
+        146
+      ],
+      "armed_baseline_high_ticks": 126,
+      "captured_periods_total": 151859,
+      "carrier_period_outliers": [],
+      "gaps_us": [
+        149.624,
+        149.624
+      ],
+      "passive_high_ticks": 76,
+      "passive_restore_high_ticks": 76,
+      "pulse_widths_us": [
+        198.518,
+        198.518,
+        197.0
+      ],
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "qualified_targetless_three_pulses_both_directions": true,
+  "schema": "glitcharoo.targetless-tim3-physical-adjudication/1"
+}

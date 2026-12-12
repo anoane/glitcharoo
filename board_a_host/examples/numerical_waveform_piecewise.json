@@ -1,0 +1,27 @@
+{
+  "schema": "demotest.waveform/1",
+  "name": "signal",
+  "shape": "piecewise",
+  "baseline_v": 1.65,
+  "amplitude_v": 1.0,
+  "offset_v": 0,
+  "period_s": 0.2,
+  "phase_turns": 0,
+  "duty_cycle": 0.5,
+  "duration_s": 0.4,
+  "repetitions": 2,
+  "sample_interval_s": 0.001,
+  "interpolation": "linear",
+  "pieces": [
+    {
+      "start": 0,
+      "end": 0.5,
+      "expression": "2*u-1"
+    },
+    {
+      "start": 0.5,
+      "end": 1,
+      "expression": "1-2*u"
+    }
+  ]
+}

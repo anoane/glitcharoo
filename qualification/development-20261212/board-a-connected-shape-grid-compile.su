@@ -1,0 +1,2 @@
+fault/fi_shape_compile.c:13:23:fi_shape_append	20	static
+fault/fi_shape_compile.c:162:16:fi_shape_compile	776	static

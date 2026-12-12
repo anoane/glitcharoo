@@ -1,0 +1,58 @@
+{
+  "before_run_archive_sha256": "837514cffa6822abc6ced291346fbf1c44b71c7a83ba7f7374fd2c9ea0f94dfb",
+  "board_b_image_sha256": "421861e2fac425b6a1dd313f4d56483bb062e6fed5175bf95a4cfc3e1d707ea5",
+  "candidate_count": 4,
+  "captures": [
+    {
+      "count": 16,
+      "high_max_ticks": 156,
+      "high_min_ticks": 155,
+      "high_sum_ticks": 2493,
+      "index": 0,
+      "period_sum_ticks": 4029,
+      "requested_code": 2528
+    },
+    {
+      "count": 16,
+      "high_max_ticks": 159,
+      "high_min_ticks": 158,
+      "high_sum_ticks": 2542,
+      "index": 1,
+      "period_sum_ticks": 4030,
+      "requested_code": 2576
+    },
+    {
+      "count": 16,
+      "high_max_ticks": 158,
+      "high_min_ticks": 157,
+      "high_sum_ticks": 2526,
+      "index": 2,
+      "period_sum_ticks": 4030,
+      "requested_code": 2560
+    },
+    {
+      "count": 16,
+      "high_max_ticks": 161,
+      "high_min_ticks": 160,
+      "high_sum_ticks": 2572,
+      "index": 3,
+      "period_sum_ticks": 4029,
+      "requested_code": 2608
+    }
+  ],
+  "evidence": "physical-two-axis-full-grid-attempt-capture.json",
+  "evidence_sha256": "c0351caf0a64a7317efa2654ecc6a849faff9321081a7692714148df8186b29f",
+  "full_flash_after_run_verified": false,
+  "journal_after_uart": 1810,
+  "journal_before": 1780,
+  "journal_free_after_uart": 238,
+  "kind": "board_a_independent_candidate_capture_regression",
+  "limits": [
+    "Board B supplied a simulated SENSE target response.",
+    "The LINE waveform was measured through Board B TIM2; no target rail was measured.",
+    "The after-run journal was checked over UART; no later ST-LINK readback is included."
+  ],
+  "passed": true,
+  "pico_image_sha256": "e9d13d04a36d93b0f61fb4dd8e24c123f036fbc7124335082951f28c122ef3e9",
+  "schema": 1
+}

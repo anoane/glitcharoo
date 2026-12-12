@@ -1,0 +1,190 @@
+{
+  "artifact": {
+    "linker": {
+      "_eccm": "0x10002c98",
+      "_eimage": "0x08014648",
+      "_enoinit": "0x20014b80",
+      "_estack": "0x20018000",
+      "_sccm": "0x10000ccc",
+      "ccm_noload": true,
+      "ordinary_ram_stack_headroom_bytes": 13440
+    },
+    "origin_hex": "0x08002000",
+    "raw": {
+      "bytes": 75336,
+      "path": "fw-src/connected_b_v61/build/connected_b_v61-review.bin",
+      "sha256": "a821b1b9758cce7939f067edb8ec08a0d4b46db8fb35b1eae609ff8591d4cc41"
+    },
+    "resident_loader_app": {
+      "bytes": 75344,
+      "path": "fw-src/connected_b_v61/build/connected_b_v61-app.bin",
+      "sha256": "0e25b21104824cfc6f8fb2883426b15428518d146f4fbc55d629ae3abf3c400b"
+    },
+    "resident_loader_validation": "pass: tester_update.validate_image"
+  },
+  "checks": {
+    "arm_clang_lld": {
+      "command": "make -C fw-src/connected_b_v61 all",
+      "flags": "-std=c11 -O2 -DFAST_CCM -Wall -Wextra -Werror -Wno-unused-parameter",
+      "status": "pass"
+    },
+    "c89_portable_units": {
+      "command": "clang -std=c89 -pedantic-errors -fsyntax-only",
+      "files": [
+        "b_mode.c",
+        "b_lease.c",
+        "b_output.c",
+        "runtime.c"
+      ],
+      "status": "pass"
+    },
+    "c89_whole_target": {
+      "reason": "copied V3 and V6.1 cores use C99/C11 constructs; ARM build intentionally uses C11",
+      "status": "unmet"
+    },
+    "clang_format": {
+      "command": "clang-format --dry-run --Werror",
+      "scope": "connected_b_v61/*.c,*.h,tests/*.c",
+      "status": "pass"
+    },
+    "clang_tidy": {
+      "checks": "clang-analyzer-*,bugprone-*",
+      "filters": [
+        "bugprone-easily-swappable-parameters: inherited V3 argument APIs",
+        "bugprone-reserved-identifier: EABI symbol",
+        "clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling: freestanding C library stubs",
+        "clang-analyzer-security.ArrayBound: linker section boundary symbols in startup.c",
+        "clang-analyzer-optin.core.FixedAddressDereference: MCU flash calibration addresses"
+      ],
+      "remaining_diagnostics": 0,
+      "scope": "connected_b_v61/*.c",
+      "status": "pass_with_documented_filters",
+      "warnings_as_errors": true
+    },
+    "cppcheck_general": {
+      "device_preprocessor": "STM32G474xx, __GNUC__=13, __ARM_ARCH_PROFILE=77, __ARM_ARCH_7EM__=1",
+      "enable": "warning,performance,portability",
+      "error_exitcode": true,
+      "scope": "connected_b_v61",
+      "status": "pass",
+      "vendor_suppression": "two CMSIS GCC comparePointers false positives"
+    },
+    "misra_c2012_cppcheck": {
+      "by_rule": {
+        "10.3": 6,
+        "10.4": 15,
+        "10.5": 9,
+        "10.6": 1,
+        "10.8": 7,
+        "11.1": 2,
+        "11.4": 153,
+        "11.5": 3,
+        "11.9": 11,
+        "12.1": 258,
+        "12.2": 8,
+        "12.3": 133,
+        "13.3": 13,
+        "14.2": 3,
+        "14.4": 37,
+        "15.4": 2,
+        "15.5": 203,
+        "15.6": 57,
+        "15.7": 5,
+        "17.3": 26,
+        "17.7": 6,
+        "17.8": 19,
+        "18.4": 2,
+        "19.2": 6,
+        "2.3": 47,
+        "2.4": 47,
+        "2.5": 15001,
+        "2.7": 5,
+        "20.1": 10,
+        "20.10": 3,
+        "20.7": 3,
+        "21.1": 211,
+        "21.2": 3,
+        "5.5": 5,
+        "5.8": 6,
+        "5.9": 1,
+        "7.2": 2,
+        "7.3": 3,
+        "8.11": 1,
+        "8.4": 5,
+        "8.5": 3,
+        "8.7": 3,
+        "8.9": 1
+      },
+      "certified_compliance": false,
+      "external_header_diagnostics": 15485,
+      "output": "fw-src/connected_b_v61/build/misra-advisory.txt",
+      "owned_by_file": {
+        "acq_bridge.c": 103,
+        "acquisition.c": 131,
+        "acquisition.h": 32,
+        "b_lease.c": 13,
+        "b_mode.c": 19,
+        "b_output.c": 9,
+        "main.c": 436,
+        "playback.c": 66,
+        "playback.h": 15,
+        "runtime.c": 5,
+        "startup.c": 31
+      },
+      "owned_file_diagnostics": 860,
+      "preprocessor_errors": 0,
+      "status": "advisory_noncompliant_prior_build; current image not rescanned",
+      "scanned_raw_sha256": "876c1b7482d2fb83295200f5d02d58ac2b0aa446e76c6199ac7b6ced3104bb6e",
+      "suppression": "CMSIS GCC linker boundary comparePointers (two vendor false positives)",
+      "total_diagnostics": 16345
+    },
+    "native_asan_ubsan": {
+      "cases": [
+        "test_policy",
+        "test_acquisition: 363 assertions",
+        "test_dac_program",
+        "lab_v61/test_playback"
+      ],
+      "command": "make -C fw-src/connected_b_v61 check",
+      "status": "pass"
+    },
+    "python_package_helper": {
+      "bandit": "pass",
+      "mypy_python_3_10": "pass",
+      "pylint_errors_fatal": "pass",
+      "python_3_15_runtime_package_validation": "pass",
+      "python_3_9_grammar": "pass",
+      "python_3_9_runtime": "pass: Python 3.9.6 package and loader validation",
+      "ruff_format": "pass",
+      "ruff_lint": "pass"
+    }
+  },
+  "integration_limits": [
+    "Installed through the resident loader and exercised on the connected bench; no oscilloscope waveform or switch contact continuity measurement was made",
+    "V3 default source behavior has no UART-loss lease until SOURCE_LEASE is first configured",
+    "Board B DAC S drives the existing PA4-to-SENSE wire; it does not produce Board A PA4 output or change LINE amplitude"
+  ],
+  "physical_hardware_tested": true,
+  "rollback_images": [
+    {
+      "bytes": 36440,
+      "path": "fw-src/build/tester_app.bin",
+      "sha256": "4713bd69310f1b11d15f67e25126c05e51f5c7fd9905e419cf2aa6b0fd4116b4"
+    },
+    {
+      "bytes": 44632,
+      "path": "fw-src/build/tester.bin",
+      "sha256": "6f1c28516bc859920fb237ba02f33810a1abe133969bbb5ebd585912c649b894"
+    }
+  ],
+  "scope": "installed connected Board B dual-mode firmware and package helper",
+  "live_validation": {
+    "switches_assumed": "right/right/left/right",
+    "v2_standard_fixed_switch": "37 PASS, 0 FAIL; results/boardAB-v61-watchdog-standard-v2",
+    "v2_optional_slow": "X19 PASS, X46 FAIL twice at 20.1 MHz one-count slope; results/boardAB-v61-final-optional-v2 and boardAB-v61-final-x46-repeat",
+    "native_passive_acquisition": "20 frames, 60 records, no drop; results/native-b-passive-acquire-after-watchdog.json",
+    "native_source_window": "complete, source off verified; results/native-b-source-run-v2.json",
+    "native_dac_playlist": "complete, DAC S off verified; results/native-b-dac-run.json",
+    "native_v2_diagnostics": "self-test pass, 32-sample scope complete, CRC same=1; results/native-b-v2-selftest.json, native-b-v2-scope.json, native-b-v2-crc.json"
+  }
+}

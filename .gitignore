@@ -1,0 +1,17 @@
+**/build/
+**/build-*/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/*.dSYM/
+*.py[cod]
+*.ctu-info
+*.dump
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+.coverage
+.coverage.*
+.DS_Store

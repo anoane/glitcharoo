@@ -1,0 +1,212 @@
+HRTIM PWMVID board V4.3 (board A) - netlist computed from hole positions (model.py)
+part.pin(hole); WEACT.Tn / WEACT.Bn = n-th pin of the WeAct top / bottom row, counted from the USB-C end
+
+GND
+    C1.b             top − rail row 40
+    C2.b             bottom − rail row 41
+    C3.b             H26
+    C4.b             H54
+    C5.b             bottom − rail row 60
+    C6.b             bottom − rail row 45
+    C7.b             bottom − rail row 47
+    I2C_GND.1        top − rail row 7
+    LINE_GND.1       top − rail row 47
+    OUT_GND.1        G35
+    PWM_GND.1        bottom − rail row 56
+    R2.b             D35
+    R3.b             C37
+    RB1.b            bottom − rail row 34
+    RD1.b            E44
+    RS4.b            B51
+    RS5.b            top − rail row 59
+    RS6.b            D44
+    SENSE_GND.1      bottom − rail row 36
+    T_GND.1          top − rail row 2
+    T_GND2.1         bottom − rail row 2
+    U1.3             E29
+    U2.1             E37
+    U3.3             E57
+    U4.3             E51
+    WEACT.B1:G       C1
+    WEACT.B24:G      C24
+    WEACT.B2:G       C2
+    WEACT.T1:G       G1
+    WEACT.T24:G      G24
+    WEACT.T2:G       G2
+
+3V3
+    C1.a             top + rail row 40
+    U2.3             F38
+    WEACT.T23:3V3    G23
+    WEACT.T3:3V3     G3
+    WEACT.T4:3V3     G4
+
+WDI
+    T_HB.1           A8
+    WEACT.B8:B15     C8
+
+STATE
+    T_STATE.1        A12
+    WEACT.B12:A10    C12
+
+PC10
+    T_TX.1           A16
+    WEACT.B16:C10    C16
+
+PC11
+    T_RX.1           A17
+    WEACT.B17:C11    C17
+
+NRST
+    T_NRST.1         J20
+    WEACT.T20:NR     G20
+
+1V8
+    C2.a             bottom + rail row 41
+    C3.a             H27
+    C4.a             H55
+    C5.a             bottom + rail row 60
+    C7.a             bottom + rail row 47
+    R5.b             C25
+    R5B.b            A50
+    RB1.a            bottom + rail row 30
+    RT1.a            bottom + rail row 5
+    T_V18.1          bottom + rail row 2
+    U1.5             F27
+    U2.2             E39
+    U3.5             F55
+    U4.2             E50
+    U4.5             F49
+
+HRTIM
+    R1.a             C28
+    U1.2             E28
+    WEACT.B10:A8     C10
+
+R1B
+    R1.b             C32
+    SW1.C            A32
+
+DIV
+    R2.a             D31
+    SW1.L            A31
+    SW2.L            J31
+
+PD
+    R3.a             C33
+    SW1.R            A33
+
+Y
+    R4.a             H29
+    U1.4             F29
+
+BUFO
+    R4.b             H33
+    SW2.R            J33
+    SW4.C            J42
+
+OUT
+    OUT.1            G32
+    SW2.C            J32
+
+OE_N
+    R5.a             C27
+    R5B.a            E49
+    SW3.R            C49
+    T_CTRL.1         A27
+    U1.1             E27
+    U4.1             E49
+
+CTRL
+    SW3.C            C48
+    T_PA9.1          A11
+    WEACT.B11:A9     C11
+
+SAFE
+    SW3.L            C47
+
+PT_EN
+    RS4.a            B55
+    U3.1             E55
+    U4.4             F51
+
+PT_Y
+    RS1A.a           H57
+    U3.4             F57
+
+PT_MID
+    RBP.b            G58
+    RS1A.b           H58
+    RS1B.a           I48
+
+DUMMY_IN
+    R8.a             C41
+    SW4.L            J41
+
+DUMMY_V
+    C6.a             A45
+    R8.b             C45
+    RD1.a            G44
+    T_DUMMY.1        D45
+    T_DUMMY2.1       H19
+    T_JUMP.1         G45
+    WEACT.T19:A0     G19
+
+LINE_SW
+    R6.a             H43
+    SW4.R            J43
+
+LINE_GPU
+    LINE_GPU.1       G47
+    R6.b             H47
+    RS1B.b           I47
+    RS7.a            F47
+    T_LINE2.1        J47
+
+LINE_RB
+    RS7.b            F46
+    WEACT.T18:A1     G18
+
+PWM_T
+    PWM_T.1          A56
+    RBP.a            G59
+    RS2.a            C56
+    RS5.a            I59
+    T_PWM2.1         H59
+    U3.2             E56
+
+PWM_MCU
+    RS2.b            C60
+    WEACT.T12:A7     G12
+
+SENSE_T
+    RS3.a            B36
+    SENSE_T.1        A36
+
+SENSE_MCU
+    RS3.b            B40
+    RS6.a            D40
+    WEACT.B6:B13     C6
+
+V18_MON
+    RT1.b            B5
+    WEACT.B5:B12     C5
+
+SCL
+    RI1.a            H6
+    SCL_T.1          I6
+    WEACT.T6:B10     G6
+
+SCL_S
+    RI1.b            H10
+    WEACT.T10:B0     G10
+
+SDA
+    RI2.a            J9
+    SDA_T.1          I9
+    WEACT.T9:B1      G9
+
+SDA_S
+    RI2.b            J5
+    WEACT.T5:B11     G5
+

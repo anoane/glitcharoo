@@ -1,0 +1,143 @@
+{
+  "archive": {
+    "archive_id": "fd22b0f9fab2dd2fecceb426898c14b99c6c658cc0a236673040ac4cf348a146",
+    "directory": "board-a-journal-epoch0-final-rule-run-archive",
+    "double_read_match": true,
+    "full_flash_sha256": "c5220df53c9f794b62d7173b9787dae51a7a9dfe64c4dfd509bbc5ac5c9a2eb9",
+    "journal_free": 116,
+    "journal_used": 1932
+  },
+  "cases": [
+    {
+      "attempts": 1,
+      "case": "sense-run-match",
+      "error": 0,
+      "events": 2,
+      "evidence_file": "physical-sense-run-match-fixed.json",
+      "final_devices_safe": true,
+      "journal_after": 1841,
+      "journal_before": 1810,
+      "journal_records_added": 31,
+      "last_sample": {
+        "trig_mv": 993
+      },
+      "outcome_state": 4,
+      "rule_hash": 252286342,
+      "rule_node": [
+        11,
+        900,
+        1100,
+        3,
+        2,
+        0
+      ],
+      "rule_samples": 3,
+      "sha256": "49d61a245cb4b7ab7921d57a80ef0e8b5c24553bf152ba3c0c0d0966b61af31f"
+    },
+    {
+      "attempts": 1,
+      "case": "pwm-run-match",
+      "error": 0,
+      "events": 2,
+      "evidence_file": "physical-pwm-run-match.json",
+      "final_devices_safe": true,
+      "journal_after": 1872,
+      "journal_before": 1841,
+      "journal_records_added": 31,
+      "last_sample": {
+        "trig_hi": 83
+      },
+      "outcome_state": 4,
+      "rule_hash": 1672838510,
+      "rule_node": [
+        10,
+        70,
+        95,
+        3,
+        2,
+        0
+      ],
+      "rule_samples": 3,
+      "sha256": "a401a0e67114eacfa238946370d2049d2e64176d6e590472ae7e2813765fc4c5"
+    },
+    {
+      "attempts": 1,
+      "case": "event-edge-match",
+      "error": 0,
+      "events": 2,
+      "evidence_file": "physical-event-edge-match.json",
+      "final_devices_safe": true,
+      "journal_after": 1903,
+      "journal_before": 1872,
+      "journal_records_added": 31,
+      "last_sample": {
+        "trig_loss": 0
+      },
+      "outcome_state": 4,
+      "rule_hash": 3944409737,
+      "rule_node": [
+        3,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "rule_samples": 1,
+      "sha256": "7e177000c586eb325de8684b839ac5a0e25ed4fee27012fa3c4cd592ab72c90d"
+    },
+    {
+      "attempts": 0,
+      "case": "sense-run-reject",
+      "error": 7,
+      "events": 0,
+      "evidence_file": "physical-sense-run-reject.json",
+      "final_devices_safe": true,
+      "journal_after": 1932,
+      "journal_before": 1903,
+      "journal_records_added": 29,
+      "last_sample": {
+        "trig_mv": 1503
+      },
+      "outcome_state": 6,
+      "rule_hash": 252286342,
+      "rule_node": [
+        11,
+        900,
+        1100,
+        3,
+        2,
+        0
+      ],
+      "rule_samples": 877,
+      "sha256": "48642c38debf5d75f62246cfc85df297c58f737b88c007f9decdbb6157949155"
+    }
+  ],
+  "images": {
+    "board_a": {
+      "bytes": 62064,
+      "file": "board-a-rule-run-adc-reviewed.bin",
+      "sha256": "84484847f282f720c04b50636c0dd62f2b1caaf36fc92254d0f12e62b5b5f726"
+    },
+    "pico_2": {
+      "bytes": 231424,
+      "file": "pico-event-rule-reviewed.uf2",
+      "sha256": "9cea17367ce08dd621f105a7c8c96f6427e983235c1f2dd9568137453419c53e"
+    }
+  },
+  "journal_chain": [
+    1810,
+    1841,
+    1872,
+    1903,
+    1932
+  ],
+  "post_run_safe_readback": {
+    "file": "post-rule-run-safe-readback.json",
+    "safe": true,
+    "sha256": "ba35cc26300c2a6b65f32d5cce9fc2be0e11375b9b657a2e165f76a759115abd"
+  },
+  "result": "pass",
+  "schema": 1,
+  "scope": "offline verification of retained physical evidence"
+}

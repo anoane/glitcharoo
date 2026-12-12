@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-fi-diag-unsigned-crc-reviewed.bin",
+  "application_bytes": 72380,
+  "application_sha256": "7e5cfee206999fbb83176b2fd9987a76621191bbe439b90654ad30dea90cff23",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-fi-diag-unsigned-crc-postinstall-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-fi-diag-final-full-flash-first.bin",
+  "readback_sha256": "208c442a58804d8bf053b6be3454c73ec87195344b8b93661de04945e4d66a86"
+}

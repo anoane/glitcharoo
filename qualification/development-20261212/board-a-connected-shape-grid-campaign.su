@@ -1,0 +1,14 @@
+fault/fi_campaign.c:39:12:fi_response_observation_valid	0	static
+fault/fi_campaign.c:94:12:fi_append	48	static
+fault/fi_campaign.c:122:31:fi_fault	16	static
+fault/fi_campaign.c:130:31:fi_terminal	48	static
+fault/fi_campaign.c:165:17:fi_campaign_hash_word	12	static
+fault/fi_campaign.c:179:17:fi_campaign_plan_fingerprint	16	static
+fault/fi_campaign.c:14:12:fi_predicate_valid	0	static
+fault/fi_campaign.c:392:31:fi_finish_attempt	64	static
+fault/fi_campaign.c:224:24:fi_campaign_init	336	static
+fault/fi_campaign.c:291:24:fi_campaign_init_provider	656	static
+fault/fi_campaign.c:368:24:fi_campaign_begin	48	static
+fault/fi_campaign.c:446:24:fi_campaign_poll	336	static
+fault/fi_campaign.c:532:24:fi_campaign_cancel	48	static
+fault/fi_campaign.c:560:5:fi_campaign_set_backend_detail	0	static

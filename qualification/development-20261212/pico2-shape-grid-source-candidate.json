@@ -1,0 +1,110 @@
+{
+  "artifacts": {
+    "pico2-shape-grid-default-build.log": {
+      "bytes": 24910,
+      "sha256": "3b4884c809ae7253cbbf8dd20ce011913f6c5c66519976d203c5748db9c6ecd6"
+    },
+    "pico2-shape-grid-default-off-native.log": {
+      "bytes": 191,
+      "sha256": "ddff6fa4ef5e2e64716fa6ffaed136708f6b2de060ca2946f444f4d5e9079fe4"
+    },
+    "pico2-shape-grid-default-off-rebuild.uf2": {
+      "bytes": 286720,
+      "sha256": "6244b6dbd407b1f6cd252281961fc411ec1ac193bbfb199572b0c92278dcaac3"
+    },
+    "pico2-shape-grid-default-off-validation.json": {
+      "bytes": 762,
+      "sha256": "5bdf6ec73b1dc0d5f4da35c21e8d7958e859e9b566a146c3e89c7ab399de85ef"
+    },
+    "pico2-shape-grid-source-build.log": {
+      "bytes": 24905,
+      "sha256": "dc6076c9629b2d7908871f267a59af756439f1f94f3f6c8da21e616ca7956541"
+    },
+    "pico2-shape-grid-source-candidate.uf2": {
+      "bytes": 303616,
+      "sha256": "0a1c23f3e71304ab34b78b0ad20fcedbbbb32d463d3141dac58dd995fd52c5f1"
+    },
+    "pico2-shape-grid-source-native.log": {
+      "bytes": 139,
+      "sha256": "c497c18c261022325ad2b3878be68718af1e6d36123a005abdf0fe051d0dd72a"
+    },
+    "pico2-shape-grid-source-validation.json": {
+      "bytes": 762,
+      "sha256": "515f312ee17b4cef1440c0af305bd334b3a8dc72312460a18c1d6c87deb74594"
+    }
+  },
+  "board": "pico2 (RP2350)",
+  "build_commands": [
+    "PICO_SDK_PATH=<pinned SDK> PICO_TOOLCHAIN_PATH=<pinned arm-gnu/bin> cmake -S other-dev-boards/pico2 -B /tmp/pico-shape-grid-final2-20261212 -DPICO_BOARD=pico2 -DCMAKE_BUILD_TYPE=Release -DPICO_V61_A_PROFILE=weact-fi-dev-dual -DPICO_WEACT_FI_SHAPE_DEV=ON",
+    "cmake --build /tmp/pico-shape-grid-final2-20261212 --target pico_weact_stm32g474ceu6_fi_dev_dual --clean-first --parallel 4",
+    "PICO_SDK_PATH=<pinned SDK> PICO_TOOLCHAIN_PATH=<pinned arm-gnu/bin> cmake -S other-dev-boards/pico2 -B /tmp/pico-shape-grid-default-20261212 -DPICO_BOARD=pico2 -DCMAKE_BUILD_TYPE=Release -DPICO_V61_A_PROFILE=weact-fi-dev-dual -DPICO_WEACT_FI_SHAPE_DEV=OFF",
+    "cmake --build /tmp/pico-shape-grid-default-20261212 --target pico_weact_stm32g474ceu6_fi_dev_dual --clean-first --parallel 4"
+  ],
+  "build_type": "Release",
+  "classification": "source-only RP2350 optional shape-grid bridge candidate",
+  "compile_definitions_difference": {
+    "off_only": [],
+    "on_only": [
+      "PICO_WEACT_FI_SHAPE_DEV_CONNECTED_A=1"
+    ]
+  },
+  "current_default_off_byte_identical_to_installed": false,
+  "current_default_off_sha256": "6244b6dbd407b1f6cd252281961fc411ec1ac193bbfb199572b0c92278dcaac3",
+  "current_source_default_active_change": "Pico development bridge now accepts PWM duty trigger-rule kinds 16 and 17 under PICO_WEACT_FI_DEV_CONNECTED_A, which is enabled by weact-fi-dev-dual even when shape option is OFF.",
+  "default_off_native_test": "50 scenario groups and 5000 malformed chunks under Clang ASan/UBSan, including rule kinds 16 and 17 in the default development profile",
+  "installed_historical_default_sha256": "f278c4041fc6743697d74042dbbd0ba725d8568b4ca7994a2c4f620ab32659c3",
+  "native_test": "54 scenario groups and 5000 malformed chunks under Clang ASan/UBSan",
+  "optional_define": "PICO_WEACT_FI_SHAPE_DEV_CONNECTED_A=1",
+  "physical_validation": false,
+  "profile": "weact-fi-dev-dual",
+  "python_host_fingerprint_sha256": "dc5f18877d277a5da3332126b513a71b9fc0383808d150a9e5f5c42f9a00c693",
+  "python_host_test": "30 passed on Python 3.9 and 30 passed on Python 3.15",
+  "sdk": "Pico SDK 2.3.1",
+  "shape_command_strings_in_binary": {
+    "shape_off": [],
+    "shape_on": [
+      "FI_CAMP_SHAPE_AXIS",
+      "FI_CAMP_SHAPE_GRID?",
+      "FI_CAMP_SHAPE_DORMANT_ANCHOR"
+    ]
+  },
+  "source_files": {
+    "board_a_host/docs/shape_campaign.md": {
+      "bytes": 7676,
+      "sha256": "d24c088d1dd876c51638a9ca9ef28c26c78b6a7c36c5a4112f29c80062028673"
+    },
+    "board_a_host/shape_campaign.py": {
+      "bytes": 34773,
+      "sha256": "58626e64aad19547a776e2be7d670b5a956938532ae79668aa0c7266bf972589"
+    },
+    "board_a_host/tests/test_shape_campaign.py": {
+      "bytes": 16000,
+      "sha256": "29fcd08eff58c262046931f094e9d065c056a2a1ba5d4b3cfbaa4b2e5988bac7"
+    },
+    "other-dev-boards/pico2/CMakeLists.txt": {
+      "bytes": 18359,
+      "sha256": "5e693329ab99dac18c9d679574e34122da7bbf5e3eb4df8bbaf00edcc7a83567"
+    },
+    "other-dev-boards/pico2/PROTOCOL.md": {
+      "bytes": 53347,
+      "sha256": "fc1e4b9158886b3c697feb5f1496eea731a3c207137fbc2872c8e94598bef9d6"
+    },
+    "other-dev-boards/pico2/README.md": {
+      "bytes": 25191,
+      "sha256": "ca676fec3568cc067e19e2ef9fd7b032c97243ad9a9520919ac7bf2be303525a"
+    },
+    "other-dev-boards/pico2/src/bridge.c": {
+      "bytes": 308821,
+      "sha256": "0e341089c5a14d5747d25228f3a0d2a3377c9848dab0c9703e052a9503a36123"
+    },
+    "other-dev-boards/pico2/src/bridge.h": {
+      "bytes": 9923,
+      "sha256": "5c8b2cf5f6a5adfd407fa44b094b17cfd3f7f699c1e7a7bcca2b6cb522aa181d"
+    },
+    "other-dev-boards/pico2/tests/test_bridge.c": {
+      "bytes": 251077,
+      "sha256": "818e9699d8cc7480a7ab5f7e6e07ad85ebd2f475b7552e46feab1833d2938f1f"
+    }
+  },
+  "toolchain": "Arm GNU 14.3.1"
+}

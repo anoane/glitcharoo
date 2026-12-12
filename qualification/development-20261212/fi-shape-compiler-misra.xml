@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;fraction&apos; can be reduced." verbose="The scope of the variable &apos;fraction&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="6532058958987893996" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="54" column="14"/>
+            <symbol>fraction</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;index&apos; can be reduced." verbose="The scope of the variable &apos;index&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="14801581494314223244" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="109" column="14"/>
+            <symbol>index</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;previous&apos; can be reduced." verbose="The scope of the variable &apos;previous&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="2017462816925374651" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="110" column="14"/>
+            <symbol>previous</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;origin_us&apos; can be reduced." verbose="The scope of the variable &apos;origin_us&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" hash="13584402219731584693" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="172" column="14"/>
+            <symbol>origin_us</symbol>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="19" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="24" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="58" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="69" column="17"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="72" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="80" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="89" column="17"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="92" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="100" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="115" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="122" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="131" column="17"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="135" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="139" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="143" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="147" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="152" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="157" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="177" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="186" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="192" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="204" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="211" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="216" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="222" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="240" column="13"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="247" column="17"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="254" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="260" column="9"/>
+        </error>
+        <error id="misra-c2012-15.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" file0="board-a/firmware/fault/fi_shape_compile.c">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="265" column="9"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_plan.h" line="10" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_plan.h" line="20" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_plan.h" line="47" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_shape_compile.h" line="15" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_us_schedule.h" line="23" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="16" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_stm32_us_executor.h" line="21" column="1"/>
+        </error>
+        <error id="misra-c2012-2.4" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_stm32_us_executor.h" line="32" column="1"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_stm32_us_executor.h" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_stm32_us_executor.h" line="17" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_stm32_us_executor.h" line="18" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_us_schedule.h" line="9" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="8" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="10" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="11" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="12" column="0"/>
+        </error>
+        <error id="misra-c2012-2.5" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_trigger_rules.h" line="13" column="0"/>
+        </error>
+        <error id="misra-c2012-8.7" severity="style" msg="misra violation (use --rule-texts=&lt;file&gt; to get proper output)" verbose="misra violation (use --rule-texts=&lt;file&gt; to get proper output)">
+            <location file="board-a/firmware/fault/fi_shape_compile.c" line="162" column="16"/>
+        </error>
+    </errors>
+</results>

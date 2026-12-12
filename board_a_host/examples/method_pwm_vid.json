@@ -1,0 +1,18 @@
+{
+  "schema": "glitcharoo.method-preview/1",
+  "method": "pwm_vid",
+  "profile": {
+    "carrier_hz": 675000,
+    "min_code": 128,
+    "max_code": 3967,
+    "calibration": null
+  },
+  "plan": {
+    "background": {"duty_code": 2000},
+    "steps": [
+      {"target": {"duty_code": 1800}, "duration_ns": 2000000},
+      {"target": {"duty_code": 2000}, "duration_ns": 2000000}
+    ],
+    "post": {"duty_code": 2000}
+  }
+}

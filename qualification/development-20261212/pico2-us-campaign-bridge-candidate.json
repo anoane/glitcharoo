@@ -1,0 +1,29 @@
+{
+  "artifact": "pico2-us-campaign-bridge-candidate.uf2",
+  "target": "Raspberry Pi Pico 2, RP2350 ARM",
+  "profile": "weact-fi-dev-dual",
+  "board_a_identity": "fw=dutbus ver=3 ext=weact_stm32g474ceu6_fi_dev profile=connected_hrtim",
+  "bytes": 286720,
+  "sha256": "f278c4041fc6743697d74042dbbd0ba725d8568b4ca7994a2c4f620ab32659c3",
+  "uf2_blocks": 560,
+  "uf2_family_ids": [
+    "0xe48bff57",
+    "0xe48bff59"
+  ],
+  "source_sha256": {
+    "other-dev-boards/pico2/src/bridge.c": "1b68187849856ae4380721403e3497c7fee0302a83ad208cbce553521d21f035",
+    "other-dev-boards/pico2/src/bridge.h": "61e4a0f71013761604dc97b4610fafebb809a51570708e8fe37a7888a627e147",
+    "other-dev-boards/pico2/tests/test_bridge.c": "6cba67973a47391a527e1a7d63280248ff3cfd536114b2465872721059177e7b"
+  },
+  "verification": {
+    "native_c11_asan_ubsan": "50 scenario groups passed; 5000 malformed chunks checked",
+    "legacy_v78_native_c11_asan_ubsan": "38 scenario groups passed; 5000 malformed chunks checked",
+    "rp2350_build": "pass",
+    "uf2_static_validation": "pass: ARM ELF, 560 UF2 blocks, binary payload equal",
+    "cppcheck_c11": "pass: warning, performance, portability",
+    "clang_format_modified_regions": "pass: 6 modified regions clean"
+  },
+  "independent_review": true,
+  "flashed": true,
+  "physical_validation": false
+}

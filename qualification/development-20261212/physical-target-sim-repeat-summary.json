@@ -1,0 +1,62 @@
+{
+  "cycles_completed": 5,
+  "cycles_requested": 5,
+  "passed": true,
+  "results": [
+    {
+      "a_attempt": 1,
+      "b_attempts": 2,
+      "cycle": 1,
+      "error": null,
+      "final_a": 0,
+      "final_b": "Z",
+      "journal_used": 1232,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "a_attempt": 1,
+      "b_attempts": 2,
+      "cycle": 2,
+      "error": null,
+      "final_a": 0,
+      "final_b": "Z",
+      "journal_used": 1258,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "a_attempt": 1,
+      "b_attempts": 2,
+      "cycle": 3,
+      "error": null,
+      "final_a": 0,
+      "final_b": "Z",
+      "journal_used": 1284,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "a_attempt": 1,
+      "b_attempts": 2,
+      "cycle": 4,
+      "error": null,
+      "final_a": 0,
+      "final_b": "Z",
+      "journal_used": 1310,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "a_attempt": 1,
+      "b_attempts": 2,
+      "cycle": 5,
+      "error": null,
+      "final_a": 0,
+      "final_b": "Z",
+      "journal_used": 1336,
+      "passed": true,
+      "returncode": 0
+    }
+  ]
+}

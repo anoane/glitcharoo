@@ -1,0 +1,10 @@
+{
+  "application_match": true,
+  "application_sha256": "3cc327a2ef62e964bd0477721fc3c5caabd102572b262ee59033cde61a484aa6",
+  "journal_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11",
+  "journal_unchanged": true,
+  "stack_observed_used_upper_bound_bytes": 4568,
+  "stack_painted_untouched_leading_bytes": 1804,
+  "stack_same_boot_after_32_commit": true,
+  "stack_span_bytes": 6372
+}

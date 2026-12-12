@@ -1,0 +1,15 @@
+{
+  "status": "installed_on_board_a_for_bounded_targetless_validation",
+  "target": "WeAct Studio STM32G474CEU6 Board A",
+  "artifact": "board-a-us-dev-tim3-hrpwm-race-candidate.bin",
+  "size_bytes": 77080,
+  "sha256": "1e5967f5bee4f0f14eeb1c14aa2fc7173f55cf6893881d0e90d0a69aa3ff9e8f",
+  "predecessor_installed_sha256": "3928bd9abacf5873beceb712c4fe9713d59e27fe132ecc2ac10dc44368306a2e",
+  "default_off_sha256": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+  "change": "During the optional TIM3 shot, skip 1 ms hrpwm_tick so its cached compare cannot overwrite the higher-priority TIM3 ISR compare write.",
+  "quality": "strict ARM C89 ON/OFF builds and full Board A firmware check pass; 10000 seeded schedule property cases under C89 ASan/UBSan pass",
+  "install_log": "board-a-us-dev-tim3-hrpwm-race-install.log",
+  "full_flash_validation": "board-a-after-us-dev-race-fix-validation.json",
+  "postinstall_safe_readback": "physical-us-dev-race-fix-postinstall-safe-readback.json",
+  "physical_timing_check": "pending_pico2_typed_bridge_and_board_b_capture"
+}

@@ -1,0 +1,253 @@
+{
+  "schema": "demotest.pico-timing/1",
+  "classification": "calculated",
+  "source_classification": "simulated",
+  "source_raw_sha256": "e5cbf4904ca49590f55c20cd1873df19bf924f1d55eef904f4f77d14c710e3dd",
+  "source_capture_complete": true,
+  "source_errors": [],
+  "physical_qualification": false,
+  "channels": [
+    {
+      "channel": 0,
+      "records": 4,
+      "board_b_native_interval_s": {
+        "count": 3,
+        "minimum": 0.09999999999999998,
+        "maximum": 0.1,
+        "mean": 0.09999999999999999,
+        "median": 0.1,
+        "std_population": 1.3084103822364792e-17,
+        "p05": 0.09999999999999998,
+        "p95": 0.1
+      },
+      "pico_processing_interval_s": {
+        "count": 3,
+        "minimum": 0.099999,
+        "maximum": 0.099999,
+        "mean": 0.099999,
+        "median": 0.099999,
+        "std_population": 0.0,
+        "p05": 0.099999,
+        "p95": 0.099999
+      },
+      "relative_timing_residual_s": {
+        "count": 4,
+        "minimum": -2.9999999999752447e-06,
+        "maximum": 0.0,
+        "mean": -1.4999999999945612e-06,
+        "median": -1.5000000000015001e-06,
+        "std_population": 1.1180339887417035e-06,
+        "p05": -2.849999999979258e-06,
+        "p95": -1.500000000001504e-07
+      },
+      "fit": {
+        "apparent_relative_rate_error_ppm": -9.999999999843467,
+        "slope": 0.9999900000000002,
+        "offset_after_origin_removal_s": 0.0,
+        "detrended_residual_s": {
+          "count": 4,
+          "minimum": -2.7755575615628914e-17,
+          "maximum": 0.0,
+          "mean": -1.0408340855860843e-17,
+          "median": -6.938893903907228e-18,
+          "std_population": 1.1506853769672337e-17,
+          "p05": -2.5673907444456746e-17,
+          "p95": 0.0
+        },
+        "meaning": "combined clock-rate and transport-buffering proxy; not independent clock calibration"
+      },
+      "overlay": [
+        {
+          "board_b_relative_s": 0.0,
+          "pico_relative_s": 0.0,
+          "residual_s": 0.0
+        },
+        {
+          "board_b_relative_s": 0.1,
+          "pico_relative_s": 0.099999,
+          "residual_s": -1.000000000001e-06
+        },
+        {
+          "board_b_relative_s": 0.2,
+          "pico_relative_s": 0.199998,
+          "residual_s": -2.000000000002e-06
+        },
+        {
+          "board_b_relative_s": 0.3,
+          "pico_relative_s": 0.299997,
+          "residual_s": -2.9999999999752447e-06
+        }
+      ],
+      "timestamp_resolution_s": {
+        "board_b_nominal": 1e-06,
+        "pico_representation": 1e-06
+      },
+      "absolute_latency_s": null,
+      "independent_time_accuracy_s": null
+    },
+    {
+      "channel": 1,
+      "records": 4,
+      "board_b_native_interval_s": {
+        "count": 3,
+        "minimum": 0.09999999999999998,
+        "maximum": 0.1,
+        "mean": 0.09999999999999999,
+        "median": 0.1,
+        "std_population": 1.3084103822364792e-17,
+        "p05": 0.09999999999999998,
+        "p95": 0.1
+      },
+      "pico_processing_interval_s": {
+        "count": 3,
+        "minimum": 0.099999,
+        "maximum": 0.099999,
+        "mean": 0.099999,
+        "median": 0.099999,
+        "std_population": 0.0,
+        "p05": 0.099999,
+        "p95": 0.099999
+      },
+      "relative_timing_residual_s": {
+        "count": 4,
+        "minimum": -2.9999999999752447e-06,
+        "maximum": 0.0,
+        "mean": -1.4999999999945612e-06,
+        "median": -1.5000000000015001e-06,
+        "std_population": 1.1180339887417035e-06,
+        "p05": -2.849999999979258e-06,
+        "p95": -1.500000000001504e-07
+      },
+      "fit": {
+        "apparent_relative_rate_error_ppm": -9.999999999843467,
+        "slope": 0.9999900000000002,
+        "offset_after_origin_removal_s": 0.0,
+        "detrended_residual_s": {
+          "count": 4,
+          "minimum": -2.7755575615628914e-17,
+          "maximum": 0.0,
+          "mean": -1.0408340855860843e-17,
+          "median": -6.938893903907228e-18,
+          "std_population": 1.1506853769672337e-17,
+          "p05": -2.5673907444456746e-17,
+          "p95": 0.0
+        },
+        "meaning": "combined clock-rate and transport-buffering proxy; not independent clock calibration"
+      },
+      "overlay": [
+        {
+          "board_b_relative_s": 0.0,
+          "pico_relative_s": 0.0,
+          "residual_s": 0.0
+        },
+        {
+          "board_b_relative_s": 0.1,
+          "pico_relative_s": 0.099999,
+          "residual_s": -1.000000000001e-06
+        },
+        {
+          "board_b_relative_s": 0.2,
+          "pico_relative_s": 0.199998,
+          "residual_s": -2.000000000002e-06
+        },
+        {
+          "board_b_relative_s": 0.3,
+          "pico_relative_s": 0.299997,
+          "residual_s": -2.9999999999752447e-06
+        }
+      ],
+      "timestamp_resolution_s": {
+        "board_b_nominal": 1e-06,
+        "pico_representation": 1e-06
+      },
+      "absolute_latency_s": null,
+      "independent_time_accuracy_s": null
+    },
+    {
+      "channel": 2,
+      "records": 4,
+      "board_b_native_interval_s": {
+        "count": 3,
+        "minimum": 0.09999999999999998,
+        "maximum": 0.1,
+        "mean": 0.09999999999999999,
+        "median": 0.1,
+        "std_population": 1.3084103822364792e-17,
+        "p05": 0.09999999999999998,
+        "p95": 0.1
+      },
+      "pico_processing_interval_s": {
+        "count": 3,
+        "minimum": 0.099999,
+        "maximum": 0.099999,
+        "mean": 0.099999,
+        "median": 0.099999,
+        "std_population": 0.0,
+        "p05": 0.099999,
+        "p95": 0.099999
+      },
+      "relative_timing_residual_s": {
+        "count": 4,
+        "minimum": -2.9999999999752447e-06,
+        "maximum": 0.0,
+        "mean": -1.4999999999945612e-06,
+        "median": -1.5000000000015001e-06,
+        "std_population": 1.1180339887417035e-06,
+        "p05": -2.849999999979258e-06,
+        "p95": -1.500000000001504e-07
+      },
+      "fit": {
+        "apparent_relative_rate_error_ppm": -9.999999999843467,
+        "slope": 0.9999900000000002,
+        "offset_after_origin_removal_s": 0.0,
+        "detrended_residual_s": {
+          "count": 4,
+          "minimum": -2.7755575615628914e-17,
+          "maximum": 0.0,
+          "mean": -1.0408340855860843e-17,
+          "median": -6.938893903907228e-18,
+          "std_population": 1.1506853769672337e-17,
+          "p05": -2.5673907444456746e-17,
+          "p95": 0.0
+        },
+        "meaning": "combined clock-rate and transport-buffering proxy; not independent clock calibration"
+      },
+      "overlay": [
+        {
+          "board_b_relative_s": 0.0,
+          "pico_relative_s": 0.0,
+          "residual_s": 0.0
+        },
+        {
+          "board_b_relative_s": 0.1,
+          "pico_relative_s": 0.099999,
+          "residual_s": -1.000000000001e-06
+        },
+        {
+          "board_b_relative_s": 0.2,
+          "pico_relative_s": 0.199998,
+          "residual_s": -2.000000000002e-06
+        },
+        {
+          "board_b_relative_s": 0.3,
+          "pico_relative_s": 0.299997,
+          "residual_s": -2.9999999999752447e-06
+        }
+      ],
+      "timestamp_resolution_s": {
+        "board_b_nominal": 1e-06,
+        "pico_representation": 1e-06
+      },
+      "absolute_latency_s": null,
+      "independent_time_accuracy_s": null
+    }
+  ],
+  "clock_domains_synchronized": false,
+  "absolute_latency_s": null,
+  "limitations": [
+    "Origins are removed separately: absolute propagation or input-to-output latency cannot be inferred.",
+    "Pico timestamps are line-processing times after UART/USB buffering, not analog sample instants.",
+    "Relative rate and residuals include transport scheduling and buffering; they are not independent electrical jitter measurements.",
+    "Nominal timestamp representation is separate from independently calibrated clock uncertainty."
+  ]
+}

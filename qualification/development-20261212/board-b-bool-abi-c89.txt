@@ -1,0 +1,8 @@
+bool 1 0 1
+lab_table 196 4 128 192
+lab_gate 36 4 8 12
+wave_bank 204 4 200
+playback_segment 36 4 32
+playback_program 1120 4 816 1116
+playback_state 24 4 20
+canonical_struct_bytes_fnv32 884440557

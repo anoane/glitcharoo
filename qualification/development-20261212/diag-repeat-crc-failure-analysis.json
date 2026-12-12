@@ -1,0 +1,11 @@
+{
+  "cause": "Board A FI_DIAG status/page used signed-saturating kvu formatter for uint32 CRC",
+  "computed_crc": 2937270609,
+  "independent_safe_readback": "diag-repeat-failed-safe-readback.json",
+  "passed": true,
+  "pico_rejection": "final page full CRC mismatch",
+  "printed_crc": 2147483647,
+  "sample_count": 32,
+  "source_file": "qualification/development-20261212/physical-active-diag-sense-repeat.json",
+  "source_sha256": "d24a285070f529a1725dda53cafc5dff7c53fd2fb0860bfd9fa803a5860cc8c1"
+}

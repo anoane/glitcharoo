@@ -1,0 +1,81 @@
+{
+  "free_records": 842,
+  "image_sha256": "0bd6663f5ef3246d1ea59a4c5001042934a824a23804c01cffdc6c209a7a9bee",
+  "period_config_records": [
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 0,
+      "event": 6,
+      "flags": 65488,
+      "seq": 1141
+    },
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 1,
+      "event": 6,
+      "flags": 65489,
+      "seq": 1142
+    },
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 2,
+      "event": 6,
+      "flags": 65490,
+      "seq": 1143
+    },
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 0,
+      "event": 6,
+      "flags": 65488,
+      "seq": 1170
+    },
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 1,
+      "event": 6,
+      "flags": 65489,
+      "seq": 1171
+    },
+    {
+      "attempt": 0,
+      "data0": 17039600,
+      "data1": 2,
+      "event": 6,
+      "flags": 65490,
+      "seq": 1172
+    },
+    {
+      "attempt": 0,
+      "data0": 20971820,
+      "data1": 0,
+      "event": 6,
+      "flags": 65488,
+      "seq": 1201
+    },
+    {
+      "attempt": 0,
+      "data0": 20971820,
+      "data1": 1,
+      "event": 6,
+      "flags": 65489,
+      "seq": 1202
+    },
+    {
+      "attempt": 0,
+      "data0": 20971820,
+      "data1": 2,
+      "event": 6,
+      "flags": 65490,
+      "seq": 1203
+    }
+  ],
+  "prior_records_preserved": 1091,
+  "readback_sha256": "8660fa8f4e403455c42d21c3b69a6b78cba0d6899f3616414dfa8ce6d669a84b",
+  "valid_records": 1206
+}

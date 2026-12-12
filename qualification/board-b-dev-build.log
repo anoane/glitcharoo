@@ -1,0 +1,7 @@
+mkdir -p build
+/opt/homebrew/opt/llvm/bin/clang --target=arm-none-eabi -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c11 -O2 -DFAST_CCM -ffreestanding -fno-builtin -fno-unwind-tables -fno-asynchronous-unwind-tables -Wall -Wextra -Werror -Wno-unused-parameter -DSTM32G474xx -DBAUD=921600 -ffunction-sections -fdata-sections -I. -I../common -I../lab_v53 -I../ext/cmsis_device_g4/Include -I../ext/cmsis_core/CMSIS/Core/Include -nostdlib -fuse-ld=lld -Wl,-T,connected_b_v61.ld \
+	  -Wl,--nmagic -Wl,--gc-sections -Wl,-Map,build/connected_b_v61-review.map \
+	  ../common/adc.c ../common/comp.c ../common/health.c ../common/hrpwm.c ../common/inst.c ../common/log.c ../common/meter.c ../common/shape.c ../common/sys.c ../common/uart.c ../lab_v53/lab.c startup.c main.c acq_bridge.c acquisition.c b_mode.c b_lease.c b_output.c playback.c runtime.c -o build/connected_b_v61-review.elf
+/opt/homebrew/opt/llvm/bin/llvm-objcopy -O binary build/connected_b_v61-review.elf build/connected_b_v61-review.bin
+python3 package.py
+wrapped 75192 raw bytes into 75200 validated app bytes

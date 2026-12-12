@@ -1,0 +1,6 @@
+[1/2] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_response_rules.c.
+3 warnings generated.
+[2/2] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/board-a/firmware/fault/fi_adaptive.c.
+6 warnings generated.
+Suppressed 6 warnings (6 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

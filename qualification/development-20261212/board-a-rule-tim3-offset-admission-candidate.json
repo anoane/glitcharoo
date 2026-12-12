@@ -1,0 +1,20 @@
+{
+  "artifact": "board-a-rule-tim3-offset-admission-candidate.bin",
+  "board": "WeAct Studio STM32G474 Core Board (Long), STM32G474CEU6",
+  "build_profile": "BOARD_A_FI_US_DEV=1, strict C89 ARM",
+  "bytes": 86856,
+  "sha256": "bc66e16f3fb58cb4643c36c5cdfc7dde6692e8b35d172fa9e12954387a8bd23e",
+  "linked_source_change": "fi_us_schedule.c: reject unsupported negative-offset trigger classes before normalization; preserve TIMER, SELF_RESET and RULE",
+  "source_sha256": {
+    "board-a/firmware/fault/fi_us_schedule.c": "62a6137182f2dc7dcc1b7b93c07e0a9e17c369c642389b5b8190fdd929fabe61"
+  },
+  "independent_rebuild_identical": true,
+  "independent_source_review": "GO for bounded targetless install; no target-connected qualification",
+  "installed_exact_stlink": true,
+  "full_flash_sha256": "6cb943bffb07d9086f9c99778f520db64475e23e4db73828e229cf9043164b20",
+  "journal_sha256": "99dbb6b2dc652c5908ab19ce602ca275e27651ed419abde19c793560962faf11",
+  "post_run_full_flash_equal": true,
+  "no_output_timeout_report": "physical-rule-tim3-no-match-offset-admission.json",
+  "target_rail_qualified": false,
+  "rule_to_line_waveform_qualified": false
+}

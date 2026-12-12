@@ -1,0 +1,47 @@
+{
+  "axes": [
+    {
+      "name": "gain",
+      "path": "gain",
+      "start": 0.96,
+      "stop": 1.04,
+      "count": 5,
+      "scale": "linear"
+    },
+    {
+      "name": "offset",
+      "path": "offset_v",
+      "values": [
+        -0.02,
+        0,
+        0.02
+      ]
+    }
+  ],
+  "objective": {
+    "kind": "calibration_rmse",
+    "gain": 1.0,
+    "offset_v": 0.0,
+    "points": [
+      {
+        "measured_v": 0.5,
+        "reference_v": 0.51
+      },
+      {
+        "measured_v": 1.0,
+        "reference_v": 1.02
+      },
+      {
+        "measured_v": 2.0,
+        "reference_v": 2.04
+      }
+    ]
+  },
+  "mode": "adaptive",
+  "stopping": {
+    "max_evaluations": 96,
+    "batch_size": 16,
+    "target_score": 0.0001,
+    "stall_evaluations": 48
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-us-dev-tim3-hrpwm-race-candidate.bin",
+  "application_bytes": 77080,
+  "application_sha256": "1e5967f5bee4f0f14eeb1c14aa2fc7173f55cf6893881d0e90d0a69aa3ff9e8f",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-after-us-dev-race-fix-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-us-dev-timer-fault-full-flash.bin",
+  "readback_sha256": "426d106c378525b5fbd5bee87ce78145192106712a5a5e83cd329f5b44fa0aba"
+}

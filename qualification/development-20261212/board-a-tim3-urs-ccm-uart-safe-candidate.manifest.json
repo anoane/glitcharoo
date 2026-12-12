@@ -1,0 +1,41 @@
+{
+  "board": "WeAct Studio STM32G474CEU6 Long, Board A, HRTIM PWM-VID V4.3",
+  "profile": "connected_hrtim; BOARD_A_FI_US_DEV=1; targetless development only",
+  "artifacts": {
+    "bin": {
+      "path": "board-a-tim3-urs-ccm-uart-safe-candidate.bin",
+      "bytes": 81652,
+      "sha256": "e220b7866693f410ddd21951734fc764324317017474a63e57f1a425b75ae996"
+    },
+    "map": {
+      "path": "board-a-tim3-urs-ccm-uart-safe-candidate.map",
+      "bytes": 114882,
+      "sha256": "dd3f14fac8e98535e267a23b67fc6d4753068522b171bfcd5e2fd4ea6c0c9ae9"
+    },
+    "elf": {
+      "path": "board-a-tim3-urs-ccm-uart-safe-candidate.elf",
+      "bytes": 124068,
+      "sha256": "cfd00c02515dd57355d839fef96f6e369ebdd398ddcaecd3006117de09069540"
+    }
+  },
+  "source_sha256": {
+    "board-a/firmware/fault/fi_stm32_us_executor.c": "f4083b76be610904f32ac35f21210ac9df73eaad98b40da597090308a1f32c46",
+    "board-a/firmware/fault/fi_stm32_us_executor.h": "cf5cb3a7a1574194afef40ac8cf38238d144225d5b4f954f40b4c5eeee33f2b1",
+    "board-a/firmware/app/main.c": "f16df0ae3fb2321de63bcf7a4fdd5c9e35f4c105dafc7fda997a532fa450fa1a",
+    "board-a/firmware/platform/uart.c": "4967fa1d1a539e93f4893ef77e06fe2ecb91fa3f27053dec0bdbc5b0c1f9d5bb",
+    "board-a/firmware/fault/board_a_fault.ld": "a26a9b92719c63840abf5bd493a5d4ac3d0334cdcff7ccc1b94f90be5341f5c6"
+  },
+  "static_memory": {
+    "sram_stack_gap_bytes": 6668,
+    "ccm_used_bytes": 6092,
+    "runtime_stack_high_water_measured": false
+  },
+  "verification": {
+    "fault_quality": "pass; qualification/development-20261212/tim3-urs-fault-quality.log",
+    "arm_default_and_dev_c89": "pass; qualification/development-20261212/tim3-urs-arm-build.log",
+    "independent_static_review": "GO for bounded targetless flash/retry",
+    "physical_waveform": "pending"
+  },
+  "pico_fi_us_reply_compatible": true,
+  "flash_journal_region": "0x08070000-0x0807ffff is not in this binary"
+}

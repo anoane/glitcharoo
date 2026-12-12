@@ -1,0 +1,162 @@
+{
+  "case_count": 10,
+  "cases": [
+    {
+      "attempt": 1,
+      "events": 2,
+      "evidence": "physical-pattern-high-only-new-rule-image.json",
+      "flash_used": 1443,
+      "id": "pwm_high_match",
+      "image_group": "earlier",
+      "sha256": "7da18975afd57a186e6678e8a9952a57152421fe659dc63ef0f0e5f467cd5158",
+      "state": 4,
+      "trigger": 5
+    },
+    {
+      "attempt": 1,
+      "events": 2,
+      "evidence": "physical-pattern-period-match-rule-image.json",
+      "flash_used": 1474,
+      "id": "pwm_period_match",
+      "image_group": "earlier",
+      "sha256": "9cdc2910f5ad712a8a47041c315e4a9ed5b92dd2b710999b8fb415a8938eecbd",
+      "state": 4,
+      "trigger": 5
+    },
+    {
+      "attempt": 0,
+      "events": 0,
+      "evidence": "physical-pattern-period-reject-rule-image.json",
+      "flash_used": 1503,
+      "id": "pwm_period_reject",
+      "image_group": "earlier",
+      "sha256": "2c84c50488e8a708f5f9c2d007917ee84e24830fc9862a5d9372c1b874f4128b",
+      "state": 6,
+      "trigger": 5
+    },
+    {
+      "attempt": 1,
+      "captured_line_periods": 202505,
+      "events": 2,
+      "evidence": "physical-mixed-rule-action-hash32.json",
+      "flash_used": 1586,
+      "id": "mixed_match",
+      "image_group": "final",
+      "journal_after": 1586,
+      "journal_before": 1549,
+      "rule_samples": 1,
+      "sense_mv": 994,
+      "sha256": "d6484f7924d7d706b2ba827e599db596b0f2d52f43b16c2fd1633611540d5488",
+      "state": 4,
+      "trigger": 8
+    },
+    {
+      "attempt": 0,
+      "events": 0,
+      "evidence": "physical-mixed-rule-reject-hash32-repeat.json",
+      "flash_used": 1621,
+      "id": "mixed_reject",
+      "image_group": "final",
+      "journal_after": 1621,
+      "journal_before": 1586,
+      "rule_samples": 870,
+      "sense_mv": 1503,
+      "sha256": "67b2d5ea929f4a0fd76920303eafc361ec595d379c7d87885c1820fb93dddfcd",
+      "state": 6,
+      "trigger": 8
+    },
+    {
+      "attempt": 1,
+      "captured_line_periods": 202505,
+      "events": 2,
+      "evidence": "physical-period-rule-image-capture.json",
+      "flash_used": 1652,
+      "id": "period_waveform",
+      "image_group": "final",
+      "journal_after": 1652,
+      "journal_before": 1621,
+      "sha256": "0beb6646bcb786c094b4e292aa7b855bfd1da2d1630fa43df6c5698bb54d261d",
+      "state": 4,
+      "trigger": 5
+    },
+    {
+      "attempt": 1,
+      "captured_line_periods": 202505,
+      "events": 3,
+      "evidence": "physical-eight-axis-shape-hash32.json",
+      "flash_used": 1698,
+      "id": "eight_axis_shape",
+      "image_group": "final",
+      "journal_after": 1698,
+      "journal_before": 1652,
+      "sha256": "f40cf9542b60a813b6d7684b599e04225e4b9c5565440a8a116c330b914010c7",
+      "state": 4,
+      "trigger": 6
+    },
+    {
+      "attempt": 1,
+      "events": 2,
+      "evidence": "physical-target-sim-campaign-hash32.json",
+      "flash_used": 1724,
+      "id": "target_response_search",
+      "image_group": "final",
+      "journal_after": 1724,
+      "journal_before": 1698,
+      "sha256": "b7f3cfd3b947ab00bb79ec00b3c2279d8c50f8220a4558407a04eee56192f3dc",
+      "state": 3,
+      "trigger": 6
+    },
+    {
+      "attempt": 1,
+      "candidate_order_scope": "decoded configuration; LINE duty per candidate not measured",
+      "events": 2,
+      "evidence": "physical-two-axis-target-sim.json",
+      "flash_used": 1750,
+      "id": "two_axis_target_response_search",
+      "image_group": "final",
+      "journal_after": 1750,
+      "journal_before": 1724,
+      "sha256": "62a79877eb6110a927ef935d70d4bc27cf0dcf620d380fcc8b4f1a132f8052ab",
+      "state": 3,
+      "trigger": 6
+    },
+    {
+      "attempt": 3,
+      "candidate_order_scope": "decoded configuration; LINE duty per candidate not measured",
+      "candidate_starts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "events": 2,
+      "evidence": "physical-two-axis-full-grid-target-sim.json",
+      "flash_used": 1780,
+      "id": "full_grid_target_response_search",
+      "image_group": "final",
+      "journal_after": 1780,
+      "journal_before": 1750,
+      "sha256": "6eecd167851e7fbe8b3ac97cb64cef6df400350f4934fb46a0acae92a2724d56",
+      "state": 3,
+      "trigger": 6
+    }
+  ],
+  "final_safe_readback_sha256": "0d84b58f1739d214352c4b81d0f078f29f1639b02554ac62dcbd97037ecd96f3",
+  "journal": {
+    "earlier_candidate_last_used": 1503,
+    "final_flash_free": 268,
+    "final_flash_used": 1780,
+    "final_flash_validation_sha256": "553d70ff9f813f3cace1d78cc934af23a40e3d6544e94585baad1fb88d9ff51a",
+    "final_image_first_used": 1549,
+    "final_image_last_used": 1780,
+    "uncompared_intermediate_records": 46
+  },
+  "kind": "board_a_physical_fi_regression",
+  "limits": [
+    "Board B target response is simulated on SENSE.",
+    "No target rail voltage or electrical trigger-to-LINE latency was measured.",
+    "Mixed PWM/SENSE rules use one-millisecond sampled snapshots."
+  ],
+  "passed": true,
+  "schema": 1
+}

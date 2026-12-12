@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-rule-hash32-reviewed.bin",
+  "application_bytes": 60684,
+  "application_sha256": "66b72f57a21b48589d4afb2a58ed9c789e51e9ab7cf682de1e7bdcc63d381903",
+  "exact_journal_preserved": false,
+  "journal": {
+    "free": 238,
+    "last_sequence": 1809,
+    "used": 1810
+  },
+  "previous": "qualification/development-20261212/board-a-final-full-grid-full-flash.bin",
+  "previous_journal_used": 1780,
+  "readback": "qualification/development-20261212/board-a-before-rule-run-adc-full-flash.bin",
+  "readback_sha256": "22362042a78c5b77f3c6379052c9d3117880f43bbb421e6fa34f6946d18d8d6b"
+}

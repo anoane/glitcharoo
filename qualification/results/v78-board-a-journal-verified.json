@@ -1,0 +1,43 @@
+{
+  "archive": "/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/results/v78-board-a-journal-final.bin",
+  "capacity": 2048,
+  "free": 1224,
+  "passed": true,
+  "prior_records_preserved": 788,
+  "sha256": "3692985fb0e93b649af721c5665e68ffa2394271f9e40eda641b8c0e93005af7",
+  "sweeps": [
+    {
+      "attempts": [
+        {
+          "delta_counts": -400,
+          "elapsed_ms": 250,
+          "first_slot": 796,
+          "sense_mv": 1001
+        }
+      ],
+      "first_slot": 788,
+      "mode": "found",
+      "terminal_slot": 802
+    },
+    {
+      "attempts": [
+        {
+          "delta_counts": -400,
+          "elapsed_ms": 250,
+          "first_slot": 811,
+          "sense_mv": 999
+        },
+        {
+          "delta_counts": 400,
+          "elapsed_ms": 250,
+          "first_slot": 817,
+          "sense_mv": 1001
+        }
+      ],
+      "first_slot": 803,
+      "mode": "exhausted",
+      "terminal_slot": 823
+    }
+  ],
+  "used": 824
+}

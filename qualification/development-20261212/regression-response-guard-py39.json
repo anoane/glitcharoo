@@ -1,0 +1,194 @@
+{
+  "board_a_full_flash": {
+    "application_bytes": 82040,
+    "application_sha256": "b78fca1fcb8871c095f7355520488b48b88191acb1c5eaf49ac7ce3512c25218",
+    "full_readback_bytes": 524288,
+    "identical_full_flash_after_regression": true,
+    "journal": {
+      "crc_valid_records": 2028,
+      "erased_slots": 20
+    }
+  },
+  "board_a_stack": {
+    "criterion_untouched_prefix_bytes": 2048,
+    "observed_untouched_prefix_bytes": 5108,
+    "observed_written_suffix_bytes": 1560,
+    "static_stack_gap_bytes": 6668
+  },
+  "final_a_off_b_passive": true,
+  "inputs_sha256": {
+    "board-a-after-response-guard-install-full-flash.bin": "c56459150754760f7aab0a92d083543680e60e449efb97e84c6fd829cbb312e1",
+    "board-a-after-response-guard-install-validation.json": "b82c1d5c425cf797c9efa001b7cabdaef1e839eb77a2a3b88fb3395cc30eb98d",
+    "board-a-after-response-guard-regression-full-flash.bin": "c56459150754760f7aab0a92d083543680e60e449efb97e84c6fd829cbb312e1",
+    "board-a-after-response-guard-regression-stack.bin": "81178b68d994209eb87f356f788af79c24b42863f11dda48dbf2de2beeb659dd",
+    "board-a-after-response-guard-regression-validation.json": "845faba0a547fef0179502a2856a40b477283c125601ad117b073099cf4d57cd",
+    "board-a-response-guard-candidate.manifest.json": "cebb6d3b7678b7c987e49a6a52f03190e8566df46418fb43f6260570ff4302ba",
+    "board-a-response-guard-tim3-candidate.bin": "b78fca1fcb8871c095f7355520488b48b88191acb1c5eaf49ac7ce3512c25218",
+    "board-a-response-guard-tim3-install.log": "a65d81432bc9cd183024b833ba6ae8c34ff94f836ce95d2cdc08ec311076a106",
+    "board-b-c89-source-only-candidate.bin": "171f55af24f18b80789a3962ab05133eb3de2aa6fded70d8b2ec2cc60166d310",
+    "physical-after-response-guard-stack-safe-readback.json": "db86e3abc50defc550ccafa0475a702c5f20150c4e61c36d3a58f34c39ddee7f",
+    "physical-ram-campaign-exhausted-response-guard.json": "ab74e3913154f496558913af72eef34f742097dc3e4c71d88011eaaff2cc1417",
+    "physical-ram-campaign-found-response-guard.json": "4cc06f6ebd98a8351f1e7bdad5e2397f0ee70350b330db2adf1b05ab7e901cb8",
+    "physical-response-guard-elapsed-only.json": "7e6ce344d1cdcb26ce67e2221407b7a6cf1828b436fe2a7d92050fdca1eb0aa7",
+    "physical-response-guard-or-bypass.json": "80dfe47464d2258d0b8142c4eb3edc74c327eb977a834f13b48033f1e003d170",
+    "physical-response-guard-sense-and-elapsed.json": "fbc812716848542ebdbf77f056ed18bc716e6e2bd1592a0327a88ca0c219d4b9",
+    "physical-us-three-pulse-down-response-guard.json": "320d1b9a5ab65f9b0cd45ca7f86203f20aa248fdc4074b8e94f43987a33301e1",
+    "physical-us-three-pulse-up-response-guard.json": "3bfe93556bfac6f174edb718125c2ca6203d68153a4c251d643631df4216ef69",
+    "pico2-us-watch-candidate.uf2": "e44256e9758635c6140021a1a07b5c7ce0d64a85dedbd9f040a721d447356494"
+  },
+  "limits": [
+    "No target MCU, regulator rail or target-voltage measurement was connected.",
+    "Board B measured LINE carrier cycles at its own 170 MHz timer; WATCH is not a common electrical trigger-to-output time origin.",
+    "The response admission cases never sent RUN and do not prove an active target response.",
+    "The campaign reports are pinned supplemental checks, not a reconstruction of every campaign Pico frame.",
+    "The stack result is observed high water for these paths, not a worst-case stack proof.",
+    "The RULE-to-TIM3 API remains unbound in this installed Board A image."
+  ],
+  "negative_duty": {
+    "line": {
+      "action_high_ticks": [
+        106,
+        106,
+        106
+      ],
+      "armed_baseline_high_ticks": 126,
+      "captured_periods_total": 159096,
+      "carrier_period_outliers": [
+        {
+          "high_ticks": 75,
+          "index": 1022,
+          "period_ticks": 236
+        }
+      ],
+      "gaps_us": [
+        151.106,
+        149.629
+      ],
+      "passive_high_ticks": 76,
+      "passive_restore_high_ticks": 76,
+      "pulse_widths_us": [
+        197.035,
+        197.035,
+        198.588
+      ],
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "positive_duty": {
+    "line": {
+      "action_high_ticks": [
+        146,
+        146,
+        146
+      ],
+      "armed_baseline_high_ticks": 126,
+      "captured_periods_total": 148232,
+      "carrier_period_outliers": [
+        {
+          "high_ticks": 75,
+          "index": 1023,
+          "period_ticks": 171
+        },
+        {
+          "high_ticks": 147,
+          "index": 1827,
+          "period_ticks": 330
+        }
+      ],
+      "gaps_us": [
+        149.624,
+        149.624
+      ],
+      "passive_high_ticks": 76,
+      "passive_restore_high_ticks": 76,
+      "pulse_widths_us": [
+        197.035,
+        198.518,
+        198.976
+      ],
+      "snapshot_pairs": 2048,
+      "timer_hz": 170000000
+    },
+    "transport": {
+      "crc_valid_pico_frames": 197,
+      "uart_operations_checked": 152
+    }
+  },
+  "qualified_disarmed_response_admission": true,
+  "qualified_targetless_timer_three_pulses_both_directions": true,
+  "response_guard": {
+    "elapsed_only": {
+      "board_a_valid": 0,
+      "externally_grounded": false,
+      "final_a_off_b_passive": true,
+      "journal_unchanged": true,
+      "no_run_or_output_events": true,
+      "primary_transport": {
+        "crc_valid_pico_frames": 26,
+        "expected_extra_stop_frame": 1,
+        "uart_operations_checked": 19
+      },
+      "recovery_transport": {
+        "crc_valid_pico_frames": 13,
+        "expected_extra_stop_frame": 0,
+        "uart_operations_checked": 8
+      }
+    },
+    "or_bypass": {
+      "board_a_valid": 0,
+      "externally_grounded": false,
+      "final_a_off_b_passive": true,
+      "journal_unchanged": true,
+      "no_run_or_output_events": true,
+      "primary_transport": {
+        "crc_valid_pico_frames": 34,
+        "expected_extra_stop_frame": 1,
+        "uart_operations_checked": 27
+      },
+      "recovery_transport": {
+        "crc_valid_pico_frames": 13,
+        "expected_extra_stop_frame": 0,
+        "uart_operations_checked": 8
+      }
+    },
+    "sense_and_elapsed": {
+      "board_a_valid": 1,
+      "externally_grounded": true,
+      "final_a_off_b_passive": true,
+      "journal_unchanged": true,
+      "no_run_or_output_events": true,
+      "primary_transport": {
+        "crc_valid_pico_frames": 35,
+        "expected_extra_stop_frame": 0,
+        "uart_operations_checked": 30
+      },
+      "recovery_transport": {
+        "crc_valid_pico_frames": 13,
+        "expected_extra_stop_frame": 0,
+        "uart_operations_checked": 8
+      }
+    }
+  },
+  "schema": "glitcharoo.targetless-response-guard-physical-adjudication/1",
+  "supplemental_campaigns": {
+    "exhausted": {
+      "ram_records": 30,
+      "runner_passed": true,
+      "safe_final": true,
+      "terminal_state": 4,
+      "validation_scope": "pinned runner result, status, RAM count, safe state only"
+    },
+    "found": {
+      "ram_records": 30,
+      "runner_passed": true,
+      "safe_final": true,
+      "terminal_state": 3,
+      "validation_scope": "pinned runner result, status, RAM count, safe state only"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "operations": [
+    {
+      "operation": "segment",
+      "start_s": 0.02,
+      "end_s": 0.38,
+      "zero_origin": true
+    },
+    {
+      "operation": "resample",
+      "sample_interval_s": 0.0005,
+      "method": "linear"
+    },
+    {
+      "operation": "baseline",
+      "method": "mean",
+      "target_v": 1.65
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "board_a_full_flash": {
+    "flash_byte_identical_to_pre_watch": true,
+    "installed_application_bytes": 73284,
+    "installed_application_sha256": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+    "journal_crc_valid_records": 2028,
+    "journal_free": 20,
+    "readback_bytes": 524288,
+    "readback_sha256": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5"
+  },
+  "board_a_ram_campaign": {
+    "attempt_start_to_result_ms": 502,
+    "configuration_records": 33,
+    "result_sense_mv": 1021,
+    "run_records": 4,
+    "trigger_pwm_high_ticks": 82,
+    "trigger_pwm_period_ticks": 251,
+    "trigger_sense_mv": 1003
+  },
+  "board_b_line_watch": {
+    "action_carrier_periods": 674,
+    "action_high_ticks": [
+      155,
+      156
+    ],
+    "action_span_ticks": 169766,
+    "action_span_us_at_170mhz": 998.624,
+    "armed_baseline_high_ticks": 126,
+    "captured_periods_total": 541257,
+    "dump_requests": 73,
+    "handoff_period_outliers": [
+      {
+        "high_ticks": 156,
+        "index": 1696,
+        "period_ticks": 273
+      }
+    ],
+    "passive_bypass_high_ticks": 76,
+    "reported_miss_extra_overflow_gaps": 0,
+    "snapshot_pairs": 2048,
+    "stored_transition_pairs": 1153,
+    "trigger_position": 1023
+  },
+  "final_a_off_b_passive": true,
+  "inputs_sha256": {
+    "board-a-after-ram-mixed-rule-full-flash.bin": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5",
+    "board-a-after-ram-watch-full-flash.bin": "e344247db22a5aa278c5fb5fe9afbe2f2391fadfeb420907a90df24c4d235cd5",
+    "board-a-after-ram-watch-validation.json": "88004e1b3bdfa5419acc20e1ce2c9283f694a0aac9c0f30cd895733baf2afe75",
+    "board-a-ram-unwired-source-candidate.bin": "e29011d0d9fb2b0ede5f41401dec9037ed3efcc64ab61b8ea2179bb84fb9c856",
+    "physical-ram-mixed-rule-match-watch.json": "00e7c20d9921944816dfd666c5ad60464c4d06dd4d1a8ec1bdb4cd19ba594657",
+    "physical-ram-post-watch-final-safe-readback.json": "315fc9ddceb1cc26fd1e62b1d61a04e5a4260a356941b23bc7238feafdf3a436",
+    "physical-ram-post-watch-install-safe-readback.json": "1e33c441d57149dc73a2683a945ac792fe8078fd63d4a65ebbe6af1c7d1b8843",
+    "pico2-watch-line-candidate.uf2": "96e7a53780a9284b6ab91425a52dcf5d3c628ccb458838f25aaeee3ea3d1f2a0",
+    "pico2-watch-line-install.log": "b5be648843ccb015062dcb8f7fdfbc3a0764a4213b812d53684fc224daa55145",
+    "pico2-watch-line-preflash-rom-info.log": "96b61f8fd4f07fdc529af2a98cf0fead9b5dbd5f9cf2f12461cac8b3f0098537"
+  },
+  "limits": [
+    "Board B generated PWM-IN and SENSE; no target MCU or rail was connected.",
+    "Only 1153 transition-centered period/high pairs were stored; the full WATCH capture reports zero loss but does not expose every period.",
+    "The 273-tick period at the handoff is an observed waveform anomaly, not a clean carrier transition.",
+    "TIM2 pairs share a 170 MHz local clock; there is no common physical trigger-to-LINE latency measurement.",
+    "The ~999 us pulse span is inferred from period pairs and does not prove a target voltage shape.",
+    "A full ST-LINK read after WATCH was byte-identical to the pre-WATCH image, including 2028 CRC-valid journal records and 20 erased slots.",
+    "The Pico UF2 was verified by picotool; no independent Pico full-flash readback was made.",
+    "RAM record CRC bytes are not exported by FI_LOG?, and formal MISRA compliance is unverified."
+  ],
+  "pico_transport": {
+    "crc_valid_reply_frames": 199,
+    "matched_request_frames": 199,
+    "maximum_a_sequence": 90,
+    "maximum_b_sequence": 106,
+    "uart_operations_checked": 151
+  },
+  "qualified_targetless_transition_centered_duty_pulse": true,
+  "schema": "glitcharoo.ram-watch-adjudication/1"
+}

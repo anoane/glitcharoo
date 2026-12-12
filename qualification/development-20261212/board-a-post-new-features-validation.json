@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-new-features-reviewed.bin",
+  "application_bytes": 67076,
+  "application_sha256": "6f3e63868a6833f8904c06d6451f135450c9e7b48e5ce0206ad6c7ab1f3087b4",
+  "exact_journal_preserved": false,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-new-features-postflash-full-flash.bin",
+  "previous_journal_used": 1932,
+  "readback": "qualification/development-20261212/board-a-post-new-features-full-flash.bin",
+  "readback_sha256": "dcacf1ab203d24790d334287a110a026253e587caa6f4b575608d81a42fbd49e"
+}

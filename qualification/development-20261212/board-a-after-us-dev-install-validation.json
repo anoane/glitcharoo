@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-us-dev-tim3-source-candidate.bin",
+  "application_bytes": 77060,
+  "application_sha256": "3928bd9abacf5873beceb712c4fe9713d59e27fe132ecc2ac10dc44368306a2e",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-before-us-dev-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-after-us-dev-install-full-flash.bin",
+  "readback_sha256": "7f546285bb51ed9e241cd8f77344a12f984d46725eb573f3c9b31ee010e14fa6"
+}

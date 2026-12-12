@@ -1,0 +1,10 @@
+platform/adc.c:160:16:pct	8	static
+platform/adc.c:38:12:one_adc	12	static
+platform/adc.c:57:5:adc_healthy	0	static
+platform/adc.c:69:5:adc_conv_checked	20	static
+platform/adc.c:62:10:adc_conv	16	static
+platform/adc.c:114:10:adc_vdda_last	0	static
+platform/adc.c:119:10:adc_vdda_mv	24	static
+platform/adc.c:143:5:adc_init	8	static
+platform/adc.c:172:5:adc_stats_smp	72	static
+platform/adc.c:227:5:adc_stats	16	static

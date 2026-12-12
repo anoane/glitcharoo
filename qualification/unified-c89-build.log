@@ -1,0 +1,268 @@
+/Users/anon/Desktop/SideProjects/glitcharoo/unattended-2026-12-10/build-check/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=c89 -pedantic-errors -Dinline=__inline__ -D__PROGRAM_START=_start -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -Wdeclaration-after-statement -Wno-unused-parameter -DSTM32G474xx -DUART_ON_BUS -DBAUD=921600u -DFI_CLONE_SYNC_PROFILE -ffunction-sections -fdata-sections -Iinclude -Iplatform -Iwaveform -Icontrol -Ifault -isystem vendor/cmsis_device_g4/Include -isystem vendor/cmsis_core/CMSIS/Core/Include app/main.c control/duty.c control/profile.c control/protocol.c control/session.c control/table.c waveform/playback.c fault/fi_plan.c fault/fi_replay.c fault/fi_analog.c fault/fi_stm32_dac.c fault/fi_sweep.c fault/fi_campaign.c fault/fi_journal.c fault/fi_store.c fault/fi_config.c fault/fi_stm32_flash.c fault/fi_pwm_pulse.c fault/fi_clone_train.c fault/fi_train_log.c fault/fi_clone_sweep.c fault/fi_stm32_pwm_high.c platform/adc.c platform/comp.c platform/health.c platform/hrpwm.c platform/inst.c platform/log.c platform/meter.c platform/shape.c platform/startup.c platform/sys.c platform/uart.c -nostdlib -Wl,-T,fault/board_a_fault.ld -Wl,-e,Reset_Handler -Wl,--gc-sections -Wl,-Map,build/board-a.map -lgcc -o build/board-a.elf
+platform/adc.c: In function 'adc_vdda_mv':
+platform/adc.c:26:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   26 |     for (int i = 0; i < 16; i++) s += conv(ADC1, 18, 6);       /* channel 18 of ADC1 is the internal reference */
+      |     ^~~
+platform/adc.c:26:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/adc.c: In function 'pct':
+platform/adc.c:44:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   44 |     for (uint32_t b = 0; b < 1024u; b++) { c += hist[b]; if (c > k) return (int32_t)((b * 4u + 2u) * vdda / 4095u); }
+      |     ^~~
+platform/adc.c: In function 'adc_stats_smp':
+platform/adc.c:50:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   50 |     for (int b = 0; b < 1024; b++) hist[b] = 0;
+      |     ^~~
+platform/adc.c:51:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   51 |     uint32_t lo = 450u * 4095u / vdda, hi = 1350u * 4095u / vdda;
+      |     ^~~~~~~~
+platform/adc.c:59:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   59 |     for (int i = 0; i < n; i++) {
+      |     ^~~
+platform/adc.c:66:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   66 |         for (volatile uint32_t k = lfsr & 63u; k; k--) { }
+      |         ^~~
+platform/comp.c: In function 'comp_thr':
+platform/comp.c:23:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   23 |     uint32_t code = (uint32_t)sel * 4095u / adc_vdda_mv();
+      |     ^~~~~~~~
+platform/health.c: In function 'nv_sum':
+platform/health.c:32:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   32 |     for (unsigned i = 0; i < sizeof nv / 4u - 1u; i++) s = ((s << 5) | (s >> 27)) ^ p[i];
+      |     ^~~
+platform/health.c:32:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/health.c: In function 'evt':
+platform/health.c:38:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   38 |     ev_t *e = &nv.e[nv.total % EVTN];
+      |     ^~~~
+platform/health.c: In function 'crc32_mem':
+platform/health.c:46:30: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   46 |     while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); }
+      |                              ^~~
+platform/health.c: In function 'stack_free':
+platform/health.c:58:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   58 |     for (const volatile uint32_t *p = &_enoinit; p < &_estack && *p == 0x5A5A5A5Au; p++) n += 4u;
+      |     ^~~
+platform/health.c: In function 'health_boot':
+platform/health.c:67:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   67 |     int cause = eq(rst_name, "PIN") ? 1 : eq(rst_name, "IWDG") ? 2 : eq(rst_name, "SW") ? 3 : 0;
+      |     ^~~
+platform/health.c: In function 'temp_c10':
+platform/health.c:83:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   83 |     for (int i = 0; i < 8; i++) s += adc_conv(ADC1, 16, 6);     /* 247.5 cycles, 5.8 us: the sensor wants at least 5 us */
+      |     ^~~
+platform/health.c:84:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   84 |     int32_t raw = (int32_t)udiv64((uint64_t)s * vdda + 12000u, 3000u * 8u);   /* as the calibration: at 3.0 V */
+      |     ^~~~~~~
+platform/health.c: In function 'fault_c':
+platform/health.c:97:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   97 |     uint32_t ipsr = __get_IPSR();
+      |     ^~~~~~~~
+platform/health.c: In function 'health_cmd':
+platform/health.c:124:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  124 |         int t = temp_c10(); ok(); kv("temp_c10", t); kvu("vdda", adc_vdda_last()); done(); return 1;
+      |         ^~~
+platform/health.c:140:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  140 |         for (uint32_t i = 0; i < cnt && first + i < nv.total; i++) {
+      |         ^~~
+platform/health.c:153:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  153 |         uint32_t vdda = adc_vdda_mv(), sf = stack_free(), fails = 0; int t = temp_c10(), b = selftest_board();
+      |         ^~~~~~~~
+platform/hrpwm.c: In function 'hrpwm_init':
+platform/hrpwm.c:22:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   22 |     int locked = 0;
+      |     ^~~
+platform/hrpwm.c:23:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   23 |     for (uint32_t i = 0; i < 2000000u; i++) if (HRTIM1->sCommonRegs.ISR & HRTIM_ISR_DLLRDY) { locked = 1; break; }
+      |     ^~~
+platform/hrpwm.c:23:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/hrpwm.c: In function 'hrpwm_cmd':
+platform/hrpwm.c:114:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  114 |         uint32_t c = (uint32_t)udiv64((uint64_t)pwm.cmp * (uint32_t)x, pwm.per);       /* keep the duty */
+      |         ^~~~~~~~
+platform/hrpwm.c:119:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  119 |         uint64_t f = udiv64((uint64_t)HCLK_HZ * 32u * 1000u, pwm.per);                 /* above 2147 kHz the mHz value stops; f_Hz does not */
+      |         ^~~~~~~~
+platform/hrpwm.c:151:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  151 |         for (uint32_t i = 0; i < tab_n; i++) { if (tab[i] < lo) lo = tab[i]; if (tab[i] > hi) hi = tab[i]; }
+      |         ^~~
+platform/hrpwm.c:158:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  158 |         for (int i = 2; i < n; i++) if (!to_int(a[i], &y) || !in_limits(y)) { err("range"); return 1; }
+      |         ^~~
+platform/hrpwm.c:159:18: error: redefinition of 'i'
+  159 |         for (int i = 2; i < n; i++) { to_int(a[i], &y); tab[x + i - 2] = (uint16_t)y; }
+      |                  ^
+platform/hrpwm.c:158:18: note: previous definition of 'i' with type 'int'
+  158 |         for (int i = 2; i < n; i++) if (!to_int(a[i], &y) || !in_limits(y)) { err("range"); return 1; }
+      |                  ^
+platform/hrpwm.c:159:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  159 |         for (int i = 2; i < n; i++) { to_int(a[i], &y); tab[x + i - 2] = (uint16_t)y; }
+      |         ^~~
+platform/hrpwm.c:167:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  167 |         int kind = shape_of(a[1]); uint32_t cyc = 0;
+      |         ^~~
+platform/hrpwm.c:171:13: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  171 |             for (uint32_t i = 0; i < tab_n; i++) if (!in_limits(tab[i])) { err("range"); return 1; }   /* LIM may have changed since */
+      |             ^~~
+platform/hrpwm.c:176:13: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  176 |             int32_t c = 0; if (n > 5 && (!to_int(a[5], &c) || c < 0 || kind == SH_RAMP || kind == SH_DITH)) { err("syntax"); return 1; }
+      |             ^~~~~~~
+platform/inst.c: In function 'stat_mean_ps':
+platform/inst.c:28:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   28 |     uint64_t v = udiv64(s->sum * 100000u, 17u * s->n);
+      |     ^~~~~~~~
+platform/inst.c: In function 'stat_sd_ps':
+platform/inst.c:41:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   41 |     uint64_t e2 = s->sq < ((uint64_t)1 << 47) ? udiv64(s->sq << 16, s->n) : udiv64(s->sq, s->n) << 16;   /* mean of d squared, 16 fraction bits */
+      |     ^~~~~~~~
+platform/inst.c:46:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   46 |     uint64_t sd8 = isqrt64(e2 - m2);                              /* 8 fraction bits */
+      |     ^~~~~~~~
+platform/inst.c: In function 'cap_start':
+platform/inst.c:81:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   81 |     uint32_t c = DMA_CCR_MINC | DMA_CCR_CIRC | DMA_CCR_PSIZE_1 | DMA_CCR_MSIZE_1 | DMA_CCR_PL_1;
+      |     ^~~~~~~~
+platform/inst.c: In function 'cap_poll':
+platform/inst.c:104:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  104 |     uint32_t fl = DMA1->ISR & 0x66u;                              /* half and complete flags of channels 1 and 2 */
+      |     ^~~~~~~~
+platform/inst.c:109:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  109 |     uint32_t pa = cap.pa + ((wa - cap.wa) & (CAPN - 1u)), pb = cap.pb + ((wb - cap.wb) & (CAPN - 1u));
+      |     ^~~~~~~~
+platform/inst.c:117:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  117 |     uint32_t ia = cap.ia, ib = cap.ib, left = pa, prevA = cap.prevA, n = 0, miss = 0, extra = 0;
+      |     ^~~~~~~~
+platform/inst.c:142:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  142 |         uint32_t ta = bufA[ia];                                   /* the general code: one A edge */
+      |         ^~~~~~~~
+platform/inst.c:145:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  145 |         uint32_t tb = 0; int gotB = 0;
+      |         ^~~~~~~~
+platform/inst.c:154:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  154 |     uint32_t wa2 = (CAPN - DMA1_Channel1->CNDTR) & (CAPN - 1u), wb2 = (CAPN - DMA1_Channel2->CNDTR) & (CAPN - 1u);
+      |     ^~~~~~~~
+platform/inst.c:160:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  160 |     uint32_t k;
+      |     ^~~~~~~~
+platform/inst.c:162:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  162 |     const uint32_t pref = cap.per.ref, href = cap.hi.ref, base = cap.per.n;
+      |     ^~~~~
+platform/inst.c:173:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  173 |         uint32_t psq = 0, hsq = 0; int32_t psd = 0, hsd = 0;
+      |         ^~~~~~~~
+platform/inst.c:175:25: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  175 |             int32_t d = __SSAT((int32_t)(tper[k] - pref), 10), e = __SSAT((int32_t)(thi[k] - href), 10);
+      |                         ^~~~~~
+platform/inst.c:175:68: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  175 |             int32_t d = __SSAT((int32_t)(tper[k] - pref), 10), e = __SSAT((int32_t)(thi[k] - href), 10);
+      |                                                                    ^~~~~~
+platform/inst.c:189:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  189 |     uint32_t m = n;
+      |     ^~~~~~~~
+platform/inst.c:193:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  193 |     uint32_t sw = cap.sw;
+      |     ^~~~~~~~
+platform/inst.c:194:53: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  194 |     for (k = 0; k < m; k++) { snapP[sw] = (uint16_t)__USAT(tper[k], 16); snapH[sw] = (uint16_t)__USAT(thi[k], 16); sw = (sw + 1u) & (SNAPN - 1u); }
+      |                                                     ^~~~~~
+platform/inst.c:194:96: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  194 |     for (k = 0; k < m; k++) { snapP[sw] = (uint16_t)__USAT(tper[k], 16); snapH[sw] = (uint16_t)__USAT(thi[k], 16); sw = (sw + 1u) & (SNAPN - 1u); }
+      |                                                                                                ^~~~~~
+platform/inst.c: In function 'cap_stop':
+platform/inst.c:201:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+  201 |     for (int i = 0; i < 12; i++) cap_poll(0);                     /* everything that is left: at most half a ring, 512 per call */
+      |     ^~~
+platform/inst.c:201:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/inst.c: In function 'cap_snap':
+platform/inst.c:209:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  209 |     uint32_t k = (cap.sw + SNAPN - cap.sn + i) % SNAPN;
+      |     ^~~~~~~~
+platform/inst.c: In function 'scope_run':
+platform/inst.c:246:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  246 |     uint32_t t0 = DWT->CYCCNT, limit = n * 6000u + 170000u;       /* CPU cycles: twice the longest sampling time, and 1 ms */
+      |     ^~~~~~~~
+platform/inst.c:248:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+  248 |     uint32_t got = n - DMA1_Channel3->CNDTR;
+      |     ^~~~~~~~
+cc1: all warnings being treated as errors
+platform/log.c: In function 'log_poll':
+platform/log.c:49:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   49 |     uint32_t now = DWT->CYCCNT;
+      |     ^~~~~~~~
+platform/log.c:56:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   56 |         for (int i = 0; i < L.m; i++) s += adc_conv(L.adc, L.ch, 3);   /* 24.5 cycles a conversion, 0.87 us */
+      |         ^~~
+platform/log.c:56:9: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/log.c:61:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   61 |         uint32_t dc = c - L.c_prev, dg = g - L.g_prev, de = e - L.e_prev;
+      |         ^~~~~~~~
+platform/log.c:63:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   63 |         uint32_t v = de ? (uint32_t)udiv64((uint64_t)dg * 65535u + dc / 2u, dc) : (comp_out(L.comp) ? 65535u : 0u);
+      |         ^~~~~~~~
+platform/log.c: In function 'log_cmd':
+platform/log.c:78:9: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   78 |         uint16_t *b = inst_buf16(); char d[5]; d[4] = 0;
+      |         ^~~~~~~~
+platform/log.c:80:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   80 |         for (int32_t i = 0; i < y; i++) {
+      |         ^~~
+platform/log.c:82:13: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   82 |             for (int k = 0; k < 4; k++) d[k] = "0123456789ABCDEF"[(v >> (12 - 4 * k)) & 15u];
+      |             ^~~
+platform/log.c:91:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   91 |     int kind = 0, m = 16, comp = 0; ADC_TypeDef *adc = 0; int ch = 0; uint32_t every, cnt;
+      |     ^~~
+platform/meter.c: In function 'meter_run':
+platform/meter.c:35:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   35 |     uint32_t total = c1 - c0, high = g1 - g0;
+      |     ^~~~~~~~
+platform/meter.c:39:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   39 |     uint64_t f = udiv64((uint64_t)m->edges * HCLK_HZ * 1000u, total);
+      |     ^~~~~~~~
+platform/shape.c: In function 'shape_of':
+platform/shape.c:12:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   12 |     for (int k = 1; k < SH_COUNT; k++) if (eq(name, SHAPE_NAME[k])) return k;
+      |     ^~~
+platform/shape.c:12:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/shape.c: In function 'shape_phase':
+platform/shape.c:18:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   18 |     uint32_t r = t % period;
+      |     ^~~~~~~~
+platform/startup.c: In function 'Reset_Handler':
+platform/startup.c:26:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   26 |     uint32_t sp; __asm volatile ("mov %0, sp" : "=r"(sp));
+      |     ^~~~~~~~
+platform/sys.c: In function 'udiv64':
+platform/sys.c:28:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   28 |     for (int i = 63; i >= 0; i--) {
+      |     ^~~
+platform/sys.c:28:5: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/sys.c: In function 'sys_init':
+platform/sys.c:76:5: error: ISO C90 forbids mixed declarations and code [-Wdeclaration-after-statement]
+   76 |     uint32_t src = RCC_PLLCFGR_PLLSRC_HSI, m = 4;                 /* 16 MHz / 4 */
+      |     ^~~~~~~~
+platform/sys.c:77:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   77 |     for (uint32_t i = 0; i < 400000u; i++)
+      |     ^~~
+platform/sys.c:84:23: error: conflicting type qualifiers for 'i'
+   84 |     for (volatile int i = 0; i < 2000; i++) { }
+      |                       ^
+platform/sys.c:77:19: note: previous definition of 'i' with type 'uint32_t' {aka 'long unsigned int'}
+   77 |     for (uint32_t i = 0; i < 400000u; i++)
+      |                   ^
+platform/sys.c:84:5: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   84 |     for (volatile int i = 0; i < 2000; i++) { }
+      |     ^~~
+platform/uart.c: In function 'uart_line':
+platform/uart.c:41:63: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   41 |         if (c == '\n') { int n = ll < max - 1 ? ll : max - 1; for (int i = 0; i < n; i++) buf[i] = line[i]; buf[n] = 0; ll = 0; return n > 0; }
+      |                                                               ^~~
+platform/uart.c:41:63: note: use option '-std=c99', '-std=gnu99', '-std=c11' or '-std=gnu11' to compile your code
+platform/uart.c: In function 'put_hex':
+platform/uart.c:79:39: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   79 | void put_hex(uint32_t v) { char b[9]; for (int i = 0; i < 8; i++) b[i] = "0123456789ABCDEF"[(v >> (28 - 4 * i)) & 15u]; b[8] = 0; put(b); }
+      |                                       ^~~
+platform/uart.c: In function 'common_cmd':
+platform/uart.c:98:9: error: 'for' loop initial declarations are only allowed in C99 or C11 mode
+   98 |         for (int32_t i = 0; i < x; i++) { if (i) put(","); put("x"); put_hex(*(volatile uint32_t *)((u & ~3u) + 4u * (uint32_t)i)); }
+      |         ^~~
+make: *** [build/board-a.elf] Error 1

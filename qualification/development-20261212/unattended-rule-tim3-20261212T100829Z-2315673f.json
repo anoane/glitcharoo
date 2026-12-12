@@ -1,0 +1,220 @@
+{
+  "candidate_hashes": {
+    "board_a": "bc66e16f3fb58cb4643c36c5cdfc7dde6692e8b35d172fa9e12954387a8bd23e",
+    "pico2": "f278c4041fc6743697d74042dbbd0ba725d8568b4ca7994a2c4f620ab32659c3"
+  },
+  "case_reports": [],
+  "cases": [
+    "watch_up",
+    "watch_down",
+    "sweep_found",
+    "sweep_exhausted"
+  ],
+  "error": "TimeoutError: bounded Board B probe budget exhausted",
+  "kind": "unattended_targetless_rule_tim3_campaign",
+  "limits": "Read-only exact Pico/Board B identity, passive status/VDDA, and HEALTH plus full A/B safe preflight establish Board B power before any LINE action; no target MCU/rail is connected; stop on first failure",
+  "passed": false,
+  "polls": [
+    {
+      "attempt": 1,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 2,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 3,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 4,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 5,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 6,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 7,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 8,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 9,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 10,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 11,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 12,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 13,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 14,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 15,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 16,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 17,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 18,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 19,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 20,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 21,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 22,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 23,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 24,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 25,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 26,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 27,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 28,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 29,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 30,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 31,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 32,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 33,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 34,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 35,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 36,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 37,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 38,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 39,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    },
+    {
+      "attempt": 40,
+      "error": "ValueError: device rejected open: {'ok': False, 'error': 'uart_timeout', 'boot_id': 'eb2ab75e2a8fd82d'}",
+      "ready": false
+    }
+  ],
+  "run_id": "20261212T100829Z-2315673f"
+}

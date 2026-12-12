@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-variable-duty-identity-follow.bin",
+  "application_bytes": 69436,
+  "application_sha256": "1b34face388dcd2fad551ba6ff7babfd4718eb41adcfba8980014982b507f676",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-post-new-features-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-post-follow-status-fix-full-flash.bin",
+  "readback_sha256": "b8bbecf9e8de2c9b75c6f604a9dce1005943003d4c089fd1e61f85005e43373c"
+}

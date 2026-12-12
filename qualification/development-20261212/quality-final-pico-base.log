@@ -1,0 +1,1 @@
+native bridge: 10 scenario groups passed (CRC/framing, sessions, whitelist, faults, queue gaps, full queue request rejection, independent devices, A profile identity, integrity boundaries, rejected start recovery); 5000 malformed chunks checked

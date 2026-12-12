@@ -1,0 +1,39 @@
+wire,new_in_V2,colour,from,to,path_mm,cut_length_mm,route,function
+W1,no,red,J23,top + rail row 23,5.1,17,straight,3.3 V from WeAct pin 3V3 to top + rail
+W2,no,black,A24,bottom − rail row 24,5.1,17,straight,GND from WeAct pin G to bottom − rail
+W3,no,yellow,A25,bottom + rail row 25,7.6,20,straight,1.8 V from bottom + rail up to row 25
+W4,no,yellow,E25,F25,7.6,20,straight,1.8 V across the centre channel
+W5,no,yellow,I25,I27,5.1,17,straight,1.8 V to U1 pin 5
+W6,no,black,A26,bottom − rail row 26,5.1,17,straight,GND to row 26
+W7,no,black,D26,G26,12.7,25,straight,GND across the centre channel (for C3)
+W9,no,black,A29,bottom − rail row 29,5.1,17,straight,GND to U1 pin 3
+W10,no,blue,B10,B28,45.7,58,straight,HRTIM signal from PA8 to U1 input and R1
+W11,no,blue,E31,F31,7.6,20,straight,divider node across the centre channel
+W12,no,black,A35,bottom − rail row 35,5.1,17,straight,GND for R2
+W13,no,black,E35,F35,7.6,20,straight,GND across the centre channel (output ground)
+W14,no,black,J35,top − rail row 35,7.6,20,straight,GND to top − rail (for C1)
+W15,no,black,A37,bottom − rail row 37,5.1,17,straight,GND to U2 pin 1 and R3
+W16,no,yellow,A39,bottom + rail row 39,7.6,20,straight,1.8 V from U2 pin 2 to bottom + rail
+W17,no,red,J38,top + rail row 38,5.1,17,straight,3.3 V from top + rail to U2 pin 3
+W18,yes,blue,G33,H42,23.5,35,bent,"LINE: gate output after R4, to SW4"
+W19,yes,blue,A27,A49,74.5,87,board edge,"control line from U1 pin 1 to SW3 right pin and U4 pin 1, along the bottom edge"
+W20,yes,blue,A11,A48,113.7,126,board edge,"PA9 to SW3 centre pin, along the bottom edge"
+W21,yes,blue,E41,F41,7.6,20,straight,dummy load input across the centre channel
+W22,yes,blue,E45,F45,7.6,20,straight,dummy load voltage across the centre channel
+W23,yes,black,A44,bottom − rail row 44,5.1,17,straight,GND for the dummy load and the sense divider
+W24,yes,blue,J45,J19,84.7,97,board edge,"dummy load voltage to PA0, along the top edge"
+W25,yes,blue,J46,J18,90.9,103,board edge,"LINE terminal read-back to PA1, along the top edge"
+W26,yes,blue,A40,A6,107.2,119,board edge,"rail sense to PB13, along the bottom edge"
+W28,yes,yellow,A50,bottom + rail row 50,7.6,20,straight,1.8 V to U4 pin 2
+W29,yes,black,A51,bottom − rail row 51,5.1,17,straight,GND to U4 pin 3
+W30,yes,yellow,J27,J49,77.8,90,board edge,"1.8 V from the U1 supply strip to U4 pin 5, along the top edge"
+W31,yes,yellow,I49,I55,15.2,27,straight,1.8 V on to U3 pin 5
+W32,yes,blue,H51,C55,27.9,40,bent,"U4 pin 4 to U3 pin 1, down the gap between the two adapters"
+W34,yes,blue,J58,J48,44.1,56,board edge,"pass-through output toward the LINE terminal, hop along the top edge"
+W35,yes,black,J54,top − rail row 54,7.6,20,straight,GND for C4
+W36,yes,black,A57,bottom − rail row 57,5.1,17,straight,GND to U3 pin 3
+W37,yes,blue,B56,B59,7.6,20,straight,PWM IN on to row 59
+W38,yes,blue,E59,F59,7.6,20,straight,PWM IN across the centre channel
+W39,yes,blue,J60,J12,142.8,155,board edge,"GPU PWM capture to PA7, along the top edge"
+W40,yes,blue,E60,F60,7.6,20,straight,"GPU PWM capture across the centre channel, from RS2 to wire W39"
+W41,yes,bare,I44,I45,2.5,15,straight,"dummy load voltage to the next strip, for RD1: a staple between two neighbouring holes"

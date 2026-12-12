@@ -1,0 +1,15 @@
+{
+  "application": "qualification/development-20261212/board-a-fi-diag-candidate.bin",
+  "application_bytes": 72376,
+  "application_sha256": "f96b977fe5f3dff37e9d2048846f2c8af487d6cc3bee205d5e10c2ba175c1e81",
+  "exact_journal_preserved": true,
+  "journal": {
+    "free": 20,
+    "last_sequence": 2027,
+    "used": 2028
+  },
+  "previous": "qualification/development-20261212/board-a-post-extend-400-full-flash.bin",
+  "previous_journal_used": 2028,
+  "readback": "qualification/development-20261212/board-a-fi-diag-full-flash-first.bin",
+  "readback_sha256": "42044100c7367ba4995c67ebf76612699c24d2b8b2c3072dd964e3c2ad07761c"
+}

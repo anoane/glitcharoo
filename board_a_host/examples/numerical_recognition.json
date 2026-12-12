@@ -1,0 +1,115 @@
+{
+  "rules": [
+    {
+      "id": "edges",
+      "kind": "edge",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1,
+      "direction": "both"
+    },
+    {
+      "id": "classification",
+      "kind": "threshold",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "channel": "signal",
+      "low_v": 1.4,
+      "high_v": 1.9
+    },
+    {
+      "id": "pattern",
+      "kind": "pattern",
+      "channel": "signal",
+      "reference_values_v": [
+        2.237785252292473,
+        2.2629070536529765,
+        2.2874239897486897,
+        2.3113118653236517,
+        2.3345471059286886,
+        2.3571067811865474,
+        2.3789686274214112,
+        2.4001110696304595,
+        2.420513242775789,
+        2.44015501237569,
+        2.4590169943749474,
+        2.4770805742745616,
+        2.4943279255020148,
+        2.5107420270039436,
+        2.526306680043864,
+        2.5410065241883677
+      ],
+      "rmse_tolerance_v": 0.015
+    },
+    {
+      "id": "periodicity",
+      "kind": "periodic",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1,
+      "period_s": 0.2,
+      "tolerance_s": 0.002
+    },
+    {
+      "id": "sequence",
+      "kind": "sequence",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1,
+      "states": [
+        "high",
+        "low",
+        "high"
+      ],
+      "ignore_unknown": true,
+      "max_duration_s": 0.35
+    },
+    {
+      "id": "missing",
+      "kind": "missing",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1,
+      "expected_times_s": [
+        0.2,
+        0.3
+      ],
+      "tolerance_s": 0.01
+    },
+    {
+      "id": "unexpected",
+      "kind": "unexpected",
+      "channel": "signal",
+      "low_v": 1.2,
+      "high_v": 2.1,
+      "allowed_windows_s": [
+        [
+          0,
+          0.25
+        ]
+      ]
+    },
+    {
+      "id": "correlation",
+      "kind": "correlation",
+      "channel": "signal",
+      "other_channel": "monitor",
+      "window_samples": 32,
+      "max_lag_samples": 4,
+      "minimum_correlation": 0.95
+    },
+    {
+      "id": "anomaly",
+      "kind": "anomaly",
+      "channel": "signal",
+      "baseline_samples": 32,
+      "z_threshold": 4,
+      "minimum_sigma_v": 0.01
+    }
+  ]
+}

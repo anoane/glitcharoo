@@ -1,0 +1,132 @@
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_plan
+fi_plan C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_journal
+fi_journal C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_sweep
+fi_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_campaign
+fi_campaign C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pattern
+fi_pattern C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_analog
+fi_analog C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pmbus
+fi_pmbus C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_replay
+fi_replay C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_input
+fi_pwm_input C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_pwm_pulse
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_train
+fi_clone_train C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_clone_sweep
+fi_clone_sweep C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_train_log
+fi_train_log C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_store
+fi_store C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_config
+fi_config C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_parse_i32
+parse_i32 C89 tests passed
+ASAN_OPTIONS=detect_leaks=0 ./build/test_fi_stm32_i2c1
+fi_stm32_i2c1 register tests passed
+clang-format --dry-run --Werror fi_plan.c fi_journal.c fi_sweep.c fi_campaign.c fi_pattern.c fi_analog.c fi_pmbus.c fi_replay.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c fi_plan.h fi_journal.h fi_sweep.h fi_campaign.h fi_pattern.h fi_analog.h fi_pmbus.h fi_replay.h fi_pwm_input.h fi_pwm_pulse.h fi_clone_train.h fi_clone_sweep.h fi_train_log.h fi_store.h fi_config.h tests/test_fi_plan.c tests/test_fi_journal.c tests/test_fi_sweep.c tests/test_fi_campaign.c tests/test_fi_pattern.c tests/test_fi_analog.c tests/test_fi_pmbus.c tests/test_fi_replay.c tests/test_fi_pwm_input.c tests/test_fi_pwm_pulse.c tests/test_fi_clone_train.c tests/test_fi_clone_sweep.c tests/test_fi_train_log.c tests/test_fi_store.c tests/test_fi_config.c fi_stm32_flash.c fi_stm32_flash.h fi_stm32_dac.c fi_stm32_dac.h fi_stm32_i2c1.c fi_stm32_i2c1.h fi_stm32_pwm_high.c fi_stm32_pwm_high.h tests/stm32g474xx.h tests/test_fi_stm32_i2c1.c ../common/parse_i32.h tests/test_parse_i32.c
+clang-tidy fi_plan.c fi_journal.c fi_sweep.c fi_campaign.c fi_pattern.c fi_analog.c fi_pmbus.c fi_replay.c fi_pwm_input.c fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c fi_store.c fi_config.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -std=c89 -I.
+[1/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_plan.c.
+3 warnings generated.
+[2/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_journal.c.
+6 warnings generated.
+[3/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_sweep.c.
+9 warnings generated.
+[4/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_campaign.c.
+12 warnings generated.
+[5/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_pattern.c.
+15 warnings generated.
+[6/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_analog.c.
+18 warnings generated.
+[7/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_pmbus.c.
+21 warnings generated.
+[8/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_replay.c.
+24 warnings generated.
+[9/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_pwm_input.c.
+27 warnings generated.
+[10/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_pwm_pulse.c.
+30 warnings generated.
+[11/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_clone_train.c.
+33 warnings generated.
+[12/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_clone_sweep.c.
+36 warnings generated.
+[13/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_train_log.c.
+39 warnings generated.
+[14/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_store.c.
+42 warnings generated.
+[15/15] Processing file /Users/anon/Desktop/SideProjects/glitcharoo/board-a-fault-injection/fw-src/board_a_fault/fi_config.c.
+45 warnings generated.
+Suppressed 45 warnings (45 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_flash.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../ext/cmsis_device_g4/Include \
+	    -isystem ../ext/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_dac.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../ext/cmsis_device_g4/Include \
+	    -isystem ../ext/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_i2c1.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../ext/cmsis_device_g4/Include \
+	    -isystem ../ext/cmsis_core/CMSIS/Core/Include -I.
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+clang-tidy fi_stm32_pwm_high.c -warnings-as-errors='*' \
+	    -checks='-*,clang-analyzer-*,bugprone-*,cert-*,misc-*,-misc-include-cleaner' \
+	    -- -target armv7em-none-eabi -mcpu=cortex-m4 -mthumb -std=gnu11 \
+	    -DSTM32G474xx -isystem ../ext/cmsis_device_g4/Include \
+	    -isystem ../ext/cmsis_core/CMSIS/Core/Include -I. -I../common
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c89 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -Itests -I../common fi_journal.c fi_store.c fi_config.c fi_pmbus.c \
+	    fi_pwm_pulse.c fi_clone_train.c fi_clone_sweep.c fi_train_log.c \
+	    fi_stm32_i2c1.c ../common/parse_i32.h
+Checking fi_journal.c ...
+1/10 files checked 12% done
+Checking fi_store.c ...
+2/10 files checked 20% done
+Checking fi_config.c ...
+3/10 files checked 29% done
+Checking fi_pmbus.c ...
+4/10 files checked 43% done
+Checking fi_pwm_pulse.c ...
+5/10 files checked 49% done
+Checking fi_clone_train.c ...
+6/10 files checked 57% done
+Checking fi_clone_sweep.c ...
+7/10 files checked 68% done
+Checking fi_train_log.c ...
+8/10 files checked 77% done
+Checking fi_stm32_i2c1.c ...
+9/10 files checked 96% done
+Checking ../common/parse_i32.h ...
+10/10 files checked 100% done
+cppcheck --enable=warning,style,performance,portability --error-exitcode=1 \
+	    --std=c11 --suppress=missingIncludeSystem --suppress=variableScope \
+	    -I. -I../common fi_stm32_pwm_high.c
+Checking fi_stm32_pwm_high.c ...
+Checking fi_stm32_pwm_high.c: FAST_CCM=FAST_CCM...
+Checking fi_stm32_pwm_high.c: FAST_SRAM=FAST_SRAM...

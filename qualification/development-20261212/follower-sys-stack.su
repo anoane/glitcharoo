@@ -1,0 +1,14 @@
+platform/sys.c:9:6:SysTick_Handler	16	static
+platform/sys.c:15:10:millis	0	static
+platform/sys.c:17:6:delay_us	0	static
+platform/sys.c:22:6:delay_ms	8	static
+platform/sys.c:24:10:udiv64	28	static
+platform/sys.c:36:6:pin_mode	20	static
+platform/sys.c:42:6:pin_pull	8	static
+platform/sys.c:43:6:pin_od	8	static
+platform/sys.c:44:6:pin_read	0	static
+platform/sys.c:45:6:pin_write	0	static
+platform/sys.c:46:13:pin_mode_name	0	static
+platform/sys.c:57:6:sys_init	8	static
+platform/sys.c:99:7:memset	0	static
+platform/sys.c:100:7:memcpy	8	static

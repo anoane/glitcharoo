@@ -1,0 +1,8 @@
+# Preserve byte-exact vendor, hardware and historical evidence artifacts.
+board-a/firmware/vendor/** -whitespace
+hardware/v4.3/** -whitespace
+hardware/bench-history/** -whitespace
+qualification/** -whitespace
+releases/** -whitespace
+passive/evidence/** -whitespace
+board_a_host/examples/diagnostics-adc.csv -whitespace

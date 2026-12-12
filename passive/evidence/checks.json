@@ -1,0 +1,562 @@
+{
+  "assertion_controls": "C89 and C11 on native and Cortex-M4 passed",
+  "c_checks": {
+    "c11": {
+      "arm-gcc-analyzer": "-O0 -fanalyzer",
+      "clang-format": "pass",
+      "clang-tidy": "-*,clang-analyzer-*,bugprone-*,cert-*,portability-*",
+      "cppcheck": "pass",
+      "supplemental_2012_probe": [
+        "probe.c:1 knownConditionTrueFalse",
+        "probe.c:1 misra-c2012-8.4",
+        "probe.c:1 misra-c2012-14.4"
+      ],
+      "supplemental_2012_standalone": [
+        "board-a/observation.c:53 misra-c2012-8.7",
+        "board-a/observation.c:77 misra-c2012-8.7",
+        "board-a/observation.c:118 misra-c2012-8.7"
+      ],
+      "supplemental_2012_with_consumer": [
+        "tests/collector_test.c:20 misra-c2012-21.6",
+        "tests/collector_test.c:138 misra-c2012-21.6",
+        "tests/collector_test.c:21 misra-c2012-21.8"
+      ]
+    },
+    "c89": {
+      "arm-gcc-analyzer": "-O0 -fanalyzer",
+      "clang-format": "pass",
+      "clang-tidy": "-*,clang-analyzer-*,bugprone-*,cert-*,portability-*",
+      "cppcheck": "pass",
+      "supplemental_2012_probe": [
+        "probe.c:1 knownConditionTrueFalse",
+        "probe.c:1 misra-c2012-8.4",
+        "probe.c:1 misra-c2012-14.4"
+      ],
+      "supplemental_2012_standalone": [
+        "board-a/observation.c:53 misra-c2012-8.7",
+        "board-a/observation.c:77 misra-c2012-8.7",
+        "board-a/observation.c:118 misra-c2012-8.7"
+      ],
+      "supplemental_2012_with_consumer": [
+        "tests/collector_test.c:20 misra-c2012-21.6",
+        "tests/collector_test.c:138 misra-c2012-21.6",
+        "tests/collector_test.c:21 misra-c2012-21.8"
+      ]
+    }
+  },
+  "collector_coverage": {
+    "c11": {
+      "branches": {
+        "count": 44,
+        "covered": 44,
+        "notcovered": 0,
+        "percent": 100
+      },
+      "functions": {
+        "count": 7,
+        "covered": 7,
+        "percent": 100
+      },
+      "instantiations": {
+        "count": 7,
+        "covered": 7,
+        "percent": 100
+      },
+      "lines": {
+        "count": 122,
+        "covered": 122,
+        "percent": 100
+      },
+      "mcdc": {
+        "count": 0,
+        "covered": 0,
+        "notcovered": 0,
+        "percent": 0
+      },
+      "regions": {
+        "count": 68,
+        "covered": 68,
+        "notcovered": 0,
+        "percent": 100
+      }
+    },
+    "c89": {
+      "branches": {
+        "count": 44,
+        "covered": 44,
+        "notcovered": 0,
+        "percent": 100
+      },
+      "functions": {
+        "count": 7,
+        "covered": 7,
+        "percent": 100
+      },
+      "instantiations": {
+        "count": 7,
+        "covered": 7,
+        "percent": 100
+      },
+      "lines": {
+        "count": 122,
+        "covered": 122,
+        "percent": 100
+      },
+      "mcdc": {
+        "count": 0,
+        "covered": 0,
+        "notcovered": 0,
+        "percent": 0
+      },
+      "regions": {
+        "count": 68,
+        "covered": 68,
+        "notcovered": 0,
+        "percent": 100
+      }
+    }
+  },
+  "cortex_m4_simulation": {
+    "c11": {
+      "3.15.3": {
+        "cpu": "Cortex-M4",
+        "engine_python": "3.15.3",
+        "engine_version": "2.1.4",
+        "instruction_limit": 200000,
+        "mapped_peripherals": 0,
+        "result_bytes": 664,
+        "result_sha256": "08e2e96a6551983384673d1dfb145218699e866ddd0d70e7060f250cae6daa82",
+        "test_program_sha256": "63bc3035a4888a27e04a57804132d7bef80668c7d00283b3fbed779b8ac51150"
+      },
+      "3.9.25": {
+        "cpu": "Cortex-M4",
+        "engine_python": "3.9.25",
+        "engine_version": "2.1.4",
+        "instruction_limit": 200000,
+        "mapped_peripherals": 0,
+        "result_bytes": 664,
+        "result_sha256": "08e2e96a6551983384673d1dfb145218699e866ddd0d70e7060f250cae6daa82",
+        "test_program_sha256": "63bc3035a4888a27e04a57804132d7bef80668c7d00283b3fbed779b8ac51150"
+      }
+    },
+    "c89": {
+      "3.15.3": {
+        "cpu": "Cortex-M4",
+        "engine_python": "3.15.3",
+        "engine_version": "2.1.4",
+        "instruction_limit": 200000,
+        "mapped_peripherals": 0,
+        "result_bytes": 664,
+        "result_sha256": "08e2e96a6551983384673d1dfb145218699e866ddd0d70e7060f250cae6daa82",
+        "test_program_sha256": "63bc3035a4888a27e04a57804132d7bef80668c7d00283b3fbed779b8ac51150"
+      },
+      "3.9.25": {
+        "cpu": "Cortex-M4",
+        "engine_python": "3.9.25",
+        "engine_version": "2.1.4",
+        "instruction_limit": 200000,
+        "mapped_peripherals": 0,
+        "result_bytes": 664,
+        "result_sha256": "08e2e96a6551983384673d1dfb145218699e866ddd0d70e7060f250cae6daa82",
+        "test_program_sha256": "63bc3035a4888a27e04a57804132d7bef80668c7d00283b3fbed779b8ac51150"
+      }
+    }
+  },
+  "dependencies": [
+    "\"observation.h\"",
+    ".",
+    "<limits.h>",
+    "<stddef.h>",
+    "argparse",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "stat",
+    "struct",
+    "sys",
+    "typing",
+    "zlib"
+  ],
+  "host_checks": {
+    "bandit_product": 2,
+    "bandit_review_tools": 5,
+    "mypy_39": "Success: no issues found in 12 source files",
+    "pylint_EF": 12,
+    "ruff_format": 12,
+    "ruff_lint": 12
+  },
+  "identical_objects_two_builds_sha256": {
+    "cortex-m4-c11.o": "c47f962d96c305965b929afb48e45ad6d22a8f3ece98271bb31eb02ae839b0ec",
+    "cortex-m4-c89.o": "c47f962d96c305965b929afb48e45ad6d22a8f3ece98271bb31eb02ae839b0ec",
+    "native-c11.o": "f1116ee2b7614a42cffecdee6bff205bb1dd3c6caba3e982decab98e733daada",
+    "native-c89.o": "f1116ee2b7614a42cffecdee6bff205bb1dd3c6caba3e982decab98e733daada"
+  },
+  "identical_reports_sha256": {
+    "analysis/reference.pad": "1f45f22e5372946fdbc67e36d7493cfbbe6783e91107274c7892999d8118b34f",
+    "disconnected.pad": "47dd12fbb029e1c2264937a31d5d185b86d8b99792c9e68cc8a86cfef2543b73",
+    "evidence/board-a-20261212/after.pad": "87e0ff0edbca92c21601e102f0714ff752ce128f6815c5a57a42672f6353a9bd",
+    "evidence/board-a-20261212/before.pad": "7175b8627cb1b98d45024e26c5557c4d60e8f784e22458b9b621f70faa0634a8",
+    "full.pad": "be53e6434a8454d40a03cd7f664b8139bdac73797dbffebbc471c25f9b22109f",
+    "reference.pad": "8021a0a3f976d89f2812e65b36af3cec65f5d97ae0efc5466cf9ac84b8f47380",
+    "regression/reference.pad": "bfef23991389b790d96b3dc945a5a716de29fee36efb067c54d16b69188dd229",
+    "rollover.pad": "fc45d89e21636c1bcece6a8e9af66122fd014bc6af027b07e0653f5a89f3540e",
+    "stale.pad": "95d83b710e367c78d81a72fbfd9e881df36ce751a920cc887b3a9b9195af1d14",
+    "unavailable.pad": "1191f2b68ae41aec4f5a9481b3e322da13c4f199ed9627f76ab39b44cb1e266d",
+    "warm-1.pad": "e12148b17e333018603bcfff4fed4143794058ef56ce0ab92879a1bde0acf3d9",
+    "warm-2.pad": "5849ebf5a7055df5e281aefb60f1cf85273e4b4fbae7f84de3146c0ba76fdace"
+  },
+  "internal_temperature": {
+    "emulated": {
+      "calibration": {
+        "id": 43,
+        "samples": 0,
+        "state": 3
+      },
+      "clock": {
+        "id": 43,
+        "samples": 0,
+        "state": 3
+      },
+      "id-rollover": {
+        "id": 1,
+        "samples": 16,
+        "state": 1
+      },
+      "interrupted": {
+        "id": 43,
+        "samples": 3,
+        "state": 3
+      },
+      "normal": {
+        "id": 43,
+        "samples": 16,
+        "state": 1
+      },
+      "out-of-range": {
+        "id": 43,
+        "samples": 0,
+        "state": 3
+      },
+      "ready": {
+        "id": 43,
+        "samples": 0,
+        "state": 3
+      },
+      "tick": {
+        "id": 43,
+        "samples": 0,
+        "state": 3
+      }
+    },
+    "sha256": "e4cca2081e7f82d54c49a12deb07cf9c3d3921f05eb901be289274055a25371c",
+    "size": 1000,
+    "supplemental_2012": [
+      "board-a/internal_temperature.c:155 misra-c2012-8.7",
+      "board-a/internal_temperature.c:175 misra-c2012-8.7"
+    ]
+  },
+  "matches_recorded_board_image": true,
+  "object_flags": {
+    "arm": [
+      "-ffreestanding",
+      "-fno-builtin",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfloat-abi=soft"
+    ],
+    "common": [
+      "-O2",
+      "-pedantic-errors",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wconversion",
+      "-Wshadow",
+      "-Wcast-align",
+      "-Wstrict-prototypes",
+      "-Wmissing-prototypes",
+      "-Wundef",
+      "-Wformat=2",
+      "-fno-common"
+    ],
+    "native": [
+      "-ffreestanding",
+      "-fno-builtin"
+    ]
+  },
+  "platform": "darwin",
+  "product": [
+    "board-a/observation.c",
+    "board-a/observation.h",
+    "board-a/internal_temperature.c",
+    "board-a/internal_temperature.ld",
+    "board-a/idle.S",
+    "observation_report/__init__.py",
+    "observation_report/__main__.py"
+  ],
+  "pytest": [
+    {
+      "collected": 91,
+      "failed": 0,
+      "passed": 91,
+      "pytest": "8.4.2",
+      "python": "3.9.25",
+      "skip_reasons": [],
+      "skipped": 0,
+      "tests": [
+        "tests/test_inventory.py::test_snapshot",
+        "tests/test_inventory.py::test_different_build",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[phase]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[recording_id]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[samples]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[mailbox_sha256]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[recording_sha256]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[paired_reads_identical]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[readback]",
+        "tests/test_readback.py::test_stable_restarts[1-2]",
+        "tests/test_readback.py::test_stable_restarts[4294967295-1]",
+        "tests/test_readback.py::test_stale_or_invalid[reused]",
+        "tests/test_readback.py::test_stale_or_invalid[skipped]",
+        "tests/test_readback.py::test_stale_or_invalid[zero]",
+        "tests/test_readback.py::test_stale_or_invalid[maximum]",
+        "tests/test_readback.py::test_stale_or_invalid[timing]",
+        "tests/test_readback.py::test_stale_or_invalid[interrupted]",
+        "tests/test_readback.py::test_stale_or_invalid[truncated]",
+        "tests/test_readback.py::test_stale_or_invalid[unpublished]",
+        "tests/test_readback.py::test_stale_or_invalid[padding]",
+        "tests/test_readback.py::test_stale_or_invalid[inverse]",
+        "tests/test_readback.py::test_stale_or_invalid[different-boot]",
+        "tests/test_readback.py::test_stale_or_invalid[crc]",
+        "tests/test_readback.py::test_unstable_read",
+        "tests/test_readback.py::test_application_and_journal",
+        "tests/test_reference.py::test_limits[1000-1000-1000-True]",
+        "tests/test_reference.py::test_limits[1001-1000-1000-False]",
+        "tests/test_reference.py::test_limits[0-1001-1000-False]",
+        "tests/test_reference.py::test_limits[0-1000-1001-False]",
+        "tests/test_reference.py::test_bad_provenance[reference0]",
+        "tests/test_reference.py::test_bad_provenance[reference1]",
+        "tests/test_reference.py::test_bad_provenance[reference2]",
+        "tests/test_reference.py::test_bad_provenance[reference3]",
+        "tests/test_reference.py::test_bad_provenance[reference4]",
+        "tests/test_reference.py::test_bad_provenance[reference5]",
+        "tests/test_reference.py::test_bad_point[point0]",
+        "tests/test_reference.py::test_bad_point[point1]",
+        "tests/test_reference.py::test_bad_point[point2]",
+        "tests/test_reference.py::test_bad_point[point3]",
+        "tests/test_reference.py::test_bad_point[point4]",
+        "tests/test_reference.py::test_partial",
+        "tests/test_report.py::test_import_and_reference",
+        "tests/test_report.py::test_rollover",
+        "tests/test_report.py::test_interruptions[0-2-disconnected]",
+        "tests/test_report.py::test_interruptions[0-3-unavailable]",
+        "tests/test_report.py::test_interruptions[0-4-stale]",
+        "tests/test_report.py::test_interruptions[1-2-disconnected]",
+        "tests/test_report.py::test_interruptions[1-3-unavailable]",
+        "tests/test_report.py::test_interruptions[1-4-stale]",
+        "tests/test_report.py::test_interruptions[63-2-disconnected]",
+        "tests/test_report.py::test_interruptions[63-3-unavailable]",
+        "tests/test_report.py::test_interruptions[63-4-stale]",
+        "tests/test_report.py::test_full",
+        "tests/test_report.py::test_invalid[empty]",
+        "tests/test_report.py::test_invalid[trailing]",
+        "tests/test_report.py::test_invalid[concatenated]",
+        "tests/test_report.py::test_invalid[oversize]",
+        "tests/test_report.py::test_invalid[format]",
+        "tests/test_report.py::test_invalid[zero-id]",
+        "tests/test_report.py::test_invalid[empty-complete]",
+        "tests/test_report.py::test_invalid[open]",
+        "tests/test_report.py::test_invalid[empty-state]",
+        "tests/test_report.py::test_invalid[premature-full]",
+        "tests/test_report.py::test_invalid[capacity-not-full]",
+        "tests/test_report.py::test_invalid[code]",
+        "tests/test_report.py::test_invalid[duplicate]",
+        "tests/test_report.py::test_invalid[reordered]",
+        "tests/test_report.py::test_invalid[gap]",
+        "tests/test_report.py::test_invalid[clock-duplicate]",
+        "tests/test_report.py::test_invalid[clock-reversed]",
+        "tests/test_report.py::test_invalid[stale]",
+        "tests/test_report.py::test_every_truncation_and_one_bit_change",
+        "tests/test_report.py::test_cli",
+        "tests/test_report.py::test_nonregular",
+        "tests/test_report.py::test_replacement_and_short_read",
+        "tests/test_report.py::test_analysis_thresholds_filter_and_sample_resolution",
+        "tests/test_report.py::test_analysis_does_not_infer_steps_across_filtered_samples",
+        "tests/test_report.py::test_analysis_even_median_and_zero_variance",
+        "tests/test_report.py::test_analysis_empty_selection_and_interrupted_record",
+        "tests/test_report.py::test_invalid_analysis_options[settings0]",
+        "tests/test_report.py::test_invalid_analysis_options[settings1]",
+        "tests/test_report.py::test_invalid_analysis_options[settings2]",
+        "tests/test_report.py::test_invalid_analysis_options[settings3]",
+        "tests/test_report.py::test_invalid_analysis_options[settings4]",
+        "tests/test_report.py::test_invalid_analysis_options[settings5]",
+        "tests/test_report.py::test_invalid_analysis_options[settings6]",
+        "tests/test_report.py::test_invalid_analysis_options[settings7]",
+        "tests/test_report.py::test_invalid_analysis_options[settings8]",
+        "tests/test_report.py::test_regression_aligns_relative_ticks_and_applies_tolerance",
+        "tests/test_report.py::test_regression_rejects_misaligned_or_incomplete_capture",
+        "tests/test_report.py::test_cli_analysis_and_regression"
+      ]
+    },
+    {
+      "collected": 91,
+      "failed": 0,
+      "passed": 91,
+      "pytest": "9.2.0",
+      "python": "3.15.3",
+      "skip_reasons": [],
+      "skipped": 0,
+      "tests": [
+        "tests/test_inventory.py::test_snapshot",
+        "tests/test_inventory.py::test_different_build",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[phase]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[recording_id]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[samples]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[mailbox_sha256]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[recording_sha256]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[paired_reads_identical]",
+        "tests/test_inventory.py::test_inconsistent_capture_summary[readback]",
+        "tests/test_readback.py::test_stable_restarts[1-2]",
+        "tests/test_readback.py::test_stable_restarts[4294967295-1]",
+        "tests/test_readback.py::test_stale_or_invalid[reused]",
+        "tests/test_readback.py::test_stale_or_invalid[skipped]",
+        "tests/test_readback.py::test_stale_or_invalid[zero]",
+        "tests/test_readback.py::test_stale_or_invalid[maximum]",
+        "tests/test_readback.py::test_stale_or_invalid[timing]",
+        "tests/test_readback.py::test_stale_or_invalid[interrupted]",
+        "tests/test_readback.py::test_stale_or_invalid[truncated]",
+        "tests/test_readback.py::test_stale_or_invalid[unpublished]",
+        "tests/test_readback.py::test_stale_or_invalid[padding]",
+        "tests/test_readback.py::test_stale_or_invalid[inverse]",
+        "tests/test_readback.py::test_stale_or_invalid[different-boot]",
+        "tests/test_readback.py::test_stale_or_invalid[crc]",
+        "tests/test_readback.py::test_unstable_read",
+        "tests/test_readback.py::test_application_and_journal",
+        "tests/test_reference.py::test_limits[1000-1000-1000-True]",
+        "tests/test_reference.py::test_limits[1001-1000-1000-False]",
+        "tests/test_reference.py::test_limits[0-1001-1000-False]",
+        "tests/test_reference.py::test_limits[0-1000-1001-False]",
+        "tests/test_reference.py::test_bad_provenance[reference0]",
+        "tests/test_reference.py::test_bad_provenance[reference1]",
+        "tests/test_reference.py::test_bad_provenance[reference2]",
+        "tests/test_reference.py::test_bad_provenance[reference3]",
+        "tests/test_reference.py::test_bad_provenance[reference4]",
+        "tests/test_reference.py::test_bad_provenance[reference5]",
+        "tests/test_reference.py::test_bad_point[point0]",
+        "tests/test_reference.py::test_bad_point[point1]",
+        "tests/test_reference.py::test_bad_point[point2]",
+        "tests/test_reference.py::test_bad_point[point3]",
+        "tests/test_reference.py::test_bad_point[point4]",
+        "tests/test_reference.py::test_partial",
+        "tests/test_report.py::test_import_and_reference",
+        "tests/test_report.py::test_rollover",
+        "tests/test_report.py::test_interruptions[0-2-disconnected]",
+        "tests/test_report.py::test_interruptions[0-3-unavailable]",
+        "tests/test_report.py::test_interruptions[0-4-stale]",
+        "tests/test_report.py::test_interruptions[1-2-disconnected]",
+        "tests/test_report.py::test_interruptions[1-3-unavailable]",
+        "tests/test_report.py::test_interruptions[1-4-stale]",
+        "tests/test_report.py::test_interruptions[63-2-disconnected]",
+        "tests/test_report.py::test_interruptions[63-3-unavailable]",
+        "tests/test_report.py::test_interruptions[63-4-stale]",
+        "tests/test_report.py::test_full",
+        "tests/test_report.py::test_invalid[empty]",
+        "tests/test_report.py::test_invalid[trailing]",
+        "tests/test_report.py::test_invalid[concatenated]",
+        "tests/test_report.py::test_invalid[oversize]",
+        "tests/test_report.py::test_invalid[format]",
+        "tests/test_report.py::test_invalid[zero-id]",
+        "tests/test_report.py::test_invalid[empty-complete]",
+        "tests/test_report.py::test_invalid[open]",
+        "tests/test_report.py::test_invalid[empty-state]",
+        "tests/test_report.py::test_invalid[premature-full]",
+        "tests/test_report.py::test_invalid[capacity-not-full]",
+        "tests/test_report.py::test_invalid[code]",
+        "tests/test_report.py::test_invalid[duplicate]",
+        "tests/test_report.py::test_invalid[reordered]",
+        "tests/test_report.py::test_invalid[gap]",
+        "tests/test_report.py::test_invalid[clock-duplicate]",
+        "tests/test_report.py::test_invalid[clock-reversed]",
+        "tests/test_report.py::test_invalid[stale]",
+        "tests/test_report.py::test_every_truncation_and_one_bit_change",
+        "tests/test_report.py::test_cli",
+        "tests/test_report.py::test_nonregular",
+        "tests/test_report.py::test_replacement_and_short_read",
+        "tests/test_report.py::test_analysis_thresholds_filter_and_sample_resolution",
+        "tests/test_report.py::test_analysis_does_not_infer_steps_across_filtered_samples",
+        "tests/test_report.py::test_analysis_even_median_and_zero_variance",
+        "tests/test_report.py::test_analysis_empty_selection_and_interrupted_record",
+        "tests/test_report.py::test_invalid_analysis_options[settings0]",
+        "tests/test_report.py::test_invalid_analysis_options[settings1]",
+        "tests/test_report.py::test_invalid_analysis_options[settings2]",
+        "tests/test_report.py::test_invalid_analysis_options[settings3]",
+        "tests/test_report.py::test_invalid_analysis_options[settings4]",
+        "tests/test_report.py::test_invalid_analysis_options[settings5]",
+        "tests/test_report.py::test_invalid_analysis_options[settings6]",
+        "tests/test_report.py::test_invalid_analysis_options[settings7]",
+        "tests/test_report.py::test_invalid_analysis_options[settings8]",
+        "tests/test_report.py::test_regression_aligns_relative_ticks_and_applies_tolerance",
+        "tests/test_report.py::test_regression_rejects_misaligned_or_incomplete_capture",
+        "tests/test_report.py::test_cli_analysis_and_regression"
+      ]
+    }
+  ],
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "scope": "P1 offline software checks including replay of saved Board A measurements",
+  "staged_sha256": {
+    ".clang-format": "aa19772e0392a2767e30a97678029ae7e54aef7ec817d32bc552e65a14ca63d3",
+    "REQUIREMENTS.md": "1ff851c8e6b69183c5d9a693c926be16afa5b3eab01738922a8b7b77f06f4c7d",
+    "board-a/idle.S": "493ef3c16587be030dc61dd255e8c2dd99a39453b46214cea94177abdd60fad8",
+    "board-a/internal_temperature.c": "44164d547577b98f3682f1ac476bfa1aa74bb7728e30c88af18c23d5afb887d7",
+    "board-a/internal_temperature.ld": "1930f69c8acc7e5739abe758687a85bb8f1ad477369f7910d6656387ff8f95e1",
+    "board-a/observation.c": "a9725f9882dd8723eed4eb543e10a76e0651ed38dbfd5ee0be50cbd3f57341ac",
+    "board-a/observation.h": "c016fa25589d9288040fe4117a594f3fc497ca0f4aec65dbd55afe3618b83530",
+    "evidence/bench.json": "5a46d5523d02ea77504d0e500253f1316f55cba4e76964962544683008d85d65",
+    "evidence/board-a-20261212/after-1.ram": "a11770d0d07c3e09fabc6a259347f8b2debc365ab9dfa084ccb98eace5f98db5",
+    "evidence/board-a-20261212/after-2.ram": "a11770d0d07c3e09fabc6a259347f8b2debc365ab9dfa084ccb98eace5f98db5",
+    "evidence/board-a-20261212/after.pad": "28ba1e9a178ea99e447e1dbe43810aed50a60cc7d6864ef18bf540a7d258b66d",
+    "evidence/board-a-20261212/before-1.ram": "7586a41179d5feb026931f685cfb735a4155119b12de32fd84250581d1d399f0",
+    "evidence/board-a-20261212/before-2.ram": "7586a41179d5feb026931f685cfb735a4155119b12de32fd84250581d1d399f0",
+    "evidence/board-a-20261212/before.pad": "df35a1e14edfd90b26ece5f83a77bd8fa6784f9110734d7eddedf8d931a942f5",
+    "evidence/board-a-20261212/post-install.json": "5a8649c740a1a8c2adec8bc02faff850123e1c60ceffd6ab2449a0354e46236c",
+    "evidence/board-a-20261212/post-restart.json": "9f7085cc43addf1f873d1eb2e4756bcf1f87a7420a8514a277cf9bb3947893f1",
+    "evidence/board-a-20261212/recovery.log": "0c5879b75993dcf0fea6d027a90dddf5e8306e85fb4fa58efaaa08a456a724af",
+    "evidence/board-a-20261212/restart.log": "ff68e770866d1138c9ded73dc9b3f84579c6a1a72a66c77bcbc80623e63d0a41",
+    "inventory.py": "7fb3a672cd16a0d0d3e7604fa260b3e517e7b8e52535796c9c1cdffd08b803fe",
+    "observation_report/__init__.py": "ac9299b4100da718669a02e93abf554ac3b3e46e33b71d94d909bd7caa5f99ae",
+    "observation_report/__main__.py": "4fdcd84c040a0bb44ddd1af9f604487d02a34a5baf5bbfd5b6ed7b4cf767a0c9",
+    "pyproject.toml": "b95575314090a36a392a5aa1426a0ac0462fbdbdacde591718bee679480f4d0a",
+    "review_readback.py": "79d44de1e26ae6d7dc4caff71dc65f752a9dfb371bc9e155d407091c7571c97a",
+    "review_reference.py": "9397c2cf69792e01971d6054286d9622ac48086ab18485932faf314f22d6614a",
+    "tests/collector_test.c": "ed50f63f5e4d579e322a381ca199683b4963c634d6345ce65cb91aed49ac129a",
+    "tests/data/simulated_adc.pad": "99152b5bbc484bb7dfc7a36f66bc033ea76f62fda9c5f40cf631d154737f7957",
+    "tests/data/simulated_adc.txt": "5bead0d1400ec775ba814b0f7e8ac893239f9552a498f70e23258abc7b4dbff8",
+    "tests/run_m4.py": "ff7f82cb5feb2808522835cff5f40bc0ff98fa359e88e5b5f9235840e504744a",
+    "tests/temperature_m4.py": "7d28d3a273007237f1a61162d621f9cddf30bac36e314f3660cb5024edf4b6f1",
+    "tests/test_inventory.py": "1f175b8ff355930b0d869381f4441870117171b0e21ddbde4ecf1f06c5240119",
+    "tests/test_readback.py": "9b9b797d0c8a81237e348f1b990b81bee6f065df39fba4ffbad28168f9806c19",
+    "tests/test_reference.py": "c3df18060518c6f0180f9b7a6723e293a74009e49cc4d8c77d939651739c1b46",
+    "tests/test_report.py": "4d24cfde2aa7bbcaa3de4653e413da5dfb518065cf2fe0d04aa74033ffbca696",
+    "verify.py": "ffc88c6c8febbe90eb3d8be37768224bc03ce41f3dc7c99f70babec11d564031"
+  },
+  "test_stream_sha256": "08e2e96a6551983384673d1dfb145218699e866ddd0d70e7060f250cae6daa82",
+  "tools": {
+    "arm-none-eabi-gcc": "arm-none-eabi-gcc (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623",
+    "bandit": "bandit 1.9.4",
+    "clang": "Homebrew clang version 23.1.1",
+    "clang-format": "Homebrew clang-format version 23.1.1",
+    "clang-tidy": "Homebrew LLVM version 23.1.1",
+    "cppcheck": "Cppcheck 2.22.0",
+    "llvm-cov": "Homebrew LLVM version 23.1.1",
+    "llvm-nm": "llvm-nm, compatible with GNU nm Homebrew LLVM version 23.1.1",
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy Homebrew LLVM version 23.1.1",
+    "llvm-profdata": "Homebrew LLVM version 23.1.1",
+    "mypy": "mypy 1.18.2 (compiled: yes)",
+    "pylint": "pylint 4.1.4",
+    "ruff": "ruff 0.17.6"
+  },
+  "undefined_symbols": []
+}
